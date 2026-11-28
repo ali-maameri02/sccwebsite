@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/db.sqlite3
+backend/staticfiles/
+__pycache__/
+*.py[cod]
+.venv/
+.vercel/
+.DS_Store

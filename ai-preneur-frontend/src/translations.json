@@ -1,0 +1,858 @@
+{
+  "Language": [
+    "Langue",
+    "اللغة"
+  ],
+  "Switch to light theme": [
+    "Activer le thème clair",
+    "تفعيل المظهر الفاتح"
+  ],
+  "Switch to dark theme": [
+    "Activer le thème sombre",
+    "تفعيل المظهر الداكن"
+  ],
+  "Home": [
+    "Accueil",
+    "الرئيسية"
+  ],
+  "About SCC": [
+    "À propos de SCC",
+    "عن نادي SCC"
+  ],
+  "Program": [
+    "Programme",
+    "البرنامج"
+  ],
+  "Hackathon": [
+    "Hackathon",
+    "الهاكاثون"
+  ],
+  "Guests": [
+    "Intervenants",
+    "المتحدثون"
+  ],
+  "Live": [
+    "En direct",
+    "مباشر"
+  ],
+  "Live Activities": [
+    "Activités en direct",
+    "الأنشطة المباشرة"
+  ],
+  "Register": [
+    "S’inscrire",
+    "التسجيل"
+  ],
+  "Check in": [
+    "Pointer sa présence",
+    "تأكيد الحضور"
+  ],
+  "Toggle menu": [
+    "Ouvrir ou fermer le menu",
+    "فتح أو إغلاق القائمة"
+  ],
+  "Close dialog": [
+    "Fermer la fenêtre",
+    "إغلاق النافذة"
+  ],
+  "NEW ERA / 2026": [
+    "NOUVELLE ÈRE / 2026",
+    "عهد جديد / 2026"
+  ],
+  "PEOPLE’S DEMOCRATIC REPUBLIC OF ALGERIA": [
+    "RÉPUBLIQUE ALGÉRIENNE DÉMOCRATIQUE ET POPULAIRE",
+    "الجمهورية الجزائرية الديمقراطية الشعبية"
+  ],
+  "MINISTRY OF HIGHER EDUCATION AND SCIENTIFIC RESEARCH": [
+    "MINISTÈRE DE L’ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE",
+    "وزارة التعليم العالي والبحث العلمي"
+  ],
+  "Faculty of NTIC": [
+    "Faculté des NTIC",
+    "كلية التكنولوجيات الحديثة للمعلومات والاتصال"
+  ],
+  "3RD NATIONAL GATHERING OF COMPUTER SCIENCE CLUBS": [
+    "3e RENCONTRE NATIONALE DES CLUBS D’INFORMATIQUE",
+    "الملتقى الوطني الثالث لنوادي الإعلام الآلي"
+  ],
+  "Leading the AI revolution in entrepreneurship.": [
+    "L’IA au service de l’entrepreneuriat.",
+    "الذكاء الاصطناعي في خدمة ريادة الأعمال."
+  ],
+  "The era of tech startups, BankTech AI and Deep Tech — where Algeria’s next generation of technical founders gets its start.": [
+    "Startups technologiques, IA bancaire et Deep Tech. La nouvelle génération d’entrepreneurs algériens se retrouve ici.",
+    "شركات تقنية ناشئة وذكاء اصطناعي مصرفي وتقنيات متقدمة. هنا يلتقي الجيل الجديد من رواد الأعمال في الجزائر."
+  ],
+  "Register now": [
+    "S’inscrire maintenant",
+    "سجّل الآن"
+  ],
+  "Explore the event": [
+    "Découvrir l’événement",
+    "اكتشف الملتقى"
+  ],
+  "FOUR PROGRAM DAYS": [
+    "QUATRE JOURS DE PROGRAMME",
+    "أربعة أيام من الفعاليات"
+  ],
+  "CONSTANTINE, ALGERIA": [
+    "CONSTANTINE, ALGÉRIE",
+    "قسنطينة، الجزائر"
+  ],
+  "CONSTANTINE": [
+    "CONSTANTINE",
+    "قسنطينة"
+  ],
+  "EDITION": [
+    "ÉDITION",
+    "الطبعة"
+  ],
+  "THE COMMUNITY IS GROWING": [
+    "LA COMMUNAUTÉ GRANDIT",
+    "مجتمعنا ينمو"
+  ],
+  "One event. Real momentum.": [
+    "Un événement qui rassemble.",
+    "ملتقى يجمعنا."
+  ],
+  "Live participation from across Algeria’s universities and technology clubs.": [
+    "Suivez la participation des universités et clubs technologiques algériens.",
+    "تابع مشاركة الجامعات والنوادي التقنية الجزائرية."
+  ],
+  "REGISTERED PARTICIPANTS": [
+    "PARTICIPANTS INSCRITS",
+    "المشاركون المسجلون"
+  ],
+  "Confirmed registrations": [
+    "Inscriptions confirmées",
+    "التسجيلات المؤكدة"
+  ],
+  "VERIFIED ATTENDEES": [
+    "PRÉSENCES CONFIRMÉES",
+    "الحضور المؤكد"
+  ],
+  "Attendance rate pending": [
+    "Taux de présence en attente",
+    "نسبة الحضور قيد الحساب"
+  ],
+  "attendance rate": [
+    "de présence",
+    "نسبة حضور"
+  ],
+  "DAY": [
+    "JOUR",
+    "اليوم"
+  ],
+  "checked in": [
+    "présents",
+    "حاضرون"
+  ],
+  "MEET THE ORGANIZER": [
+    "LE CLUB ORGANISATEUR",
+    "النادي المنظّم"
+  ],
+  "We code. We connect. We create.": [
+    "Coder, se rencontrer, créer.",
+    "نبرمج ونتواصل ونبتكر."
+  ],
+  "Start Coding Club is a student-led community turning curiosity into capability at Université Constantine 2.": [
+    "Start Coding Club est un club étudiant de l’Université Constantine 2 où la curiosité se transforme en savoir-faire.",
+    "نادي Start Coding Club مجتمع طلابي بجامعة قسنطينة 2 يحوّل الفضول إلى مهارات عملية."
+  ],
+  "For this third national gathering, SCC brings computer science clubs, founders, researchers and industry leaders together around one shared conviction: technology matters most when it becomes impact.": [
+    "Pour cette troisième rencontre nationale, SCC réunit clubs d’informatique, entrepreneurs, chercheurs et professionnels afin de donner une portée concrète à la technologie.",
+    "يجمع النادي في هذا الملتقى الوطني الثالث نوادي الإعلام الآلي ورواد الأعمال والباحثين والمهنيين لتحويل التقنية إلى أثر ملموس."
+  ],
+  "Learn by building": [
+    "Apprendre par la pratique",
+    "التعلّم بالممارسة"
+  ],
+  "Practical skills beyond the classroom.": [
+    "Développez des compétences concrètes au-delà des cours.",
+    "اكتسب مهارات عملية خارج قاعة الدرس."
+  ],
+  "Connect the ecosystem": [
+    "Relier les acteurs du secteur",
+    "ربط الفاعلين في المجال"
+  ],
+  "Students, experts and ambitious founders.": [
+    "Étudiants, experts et entrepreneurs.",
+    "طلاب وخبراء ورواد أعمال."
+  ],
+  "EST. AT UC2": [
+    "FONDÉ À UC2",
+    "تأسس في جامعة قسنطينة 2"
+  ],
+  "Official Start Coding Club logo": [
+    "Logo officiel de Start Coding Club",
+    "الشعار الرسمي لنادي Start Coding Club"
+  ],
+  "FOUR DAYS OF POSSIBILITY": [
+    "QUATRE JOURS D’ÉCHANGES",
+    "أربعة أيام من التبادل"
+  ],
+  "The official program.": [
+    "Le programme officiel.",
+    "البرنامج الرسمي."
+  ],
+  "Conferences to expand your thinking. Workshops to sharpen your skills. A 48-hour national stage to test your boldest ideas.": [
+    "Conférences, ateliers pratiques et 48 heures pour éprouver vos idées lors d’un défi national.",
+    "محاضرات وورشات عملية و48 ساعة لاختبار أفكارك في تحدٍ وطني."
+  ],
+  "Delegation reception:": [
+    "Accueil des délégations :",
+    "استقبال الوفود:"
+  ],
+  "12 December, 14:00—17:00 at the Central Restaurant, Université Constantine 2.": [
+    "Le 12 décembre, de 14 h à 17 h, au restaurant central de l’Université Constantine 2.",
+    "12 ديسمبر، من 14:00 إلى 17:00 بالمطعم المركزي لجامعة قسنطينة 2."
+  ],
+  "Reserve your place": [
+    "Réserver sa place",
+    "احجز مكانك"
+  ],
+  "Previous": [
+    "Précédent",
+    "السابق"
+  ],
+  "Next": [
+    "Suivant",
+    "التالي"
+  ],
+  "Sessions for the selected day": [
+    "Sessions du jour sélectionné",
+    "جلسات اليوم المحدد"
+  ],
+  "No sessions are scheduled for this day.": [
+    "Aucune session prévue ce jour-là.",
+    "لا توجد جلسات مبرمجة لهذا اليوم."
+  ],
+  "THE 48-HOUR BUILD": [
+    "48 HEURES POUR CONSTRUIRE",
+    "48 ساعة للابتكار"
+  ],
+  "Two builders per club. One high-stakes challenge. Forty-eight hours to turn a real banking problem into a working, defensible prototype.": [
+    "Deux participants par club et 48 heures pour transformer une problématique bancaire réelle en prototype fonctionnel à présenter au jury.",
+    "مشاركان من كل نادٍ و48 ساعة لتحويل مشكلة مصرفية حقيقية إلى نموذج أولي قابل للعرض."
+  ],
+  "Enter the arena": [
+    "Participer au hackathon",
+    "شارك في الهاكاثون"
+  ],
+  "Challenge details": [
+    "Détails du défi",
+    "تفاصيل التحدي"
+  ],
+  "LIVE BUILD ARENA": [
+    "ESPACE HACKATHON",
+    "فضاء الهاكاثون"
+  ],
+  "Hackathon cover": [
+    "Visuel du hackathon",
+    "صورة الهاكاثون"
+  ],
+  "01 / DISCOVER": [
+    "01 / EXPLORER",
+    "01 / استكشاف"
+  ],
+  "02 / PROTOTYPE": [
+    "02 / PROTOTYPER",
+    "02 / تطوير النموذج"
+  ],
+  "03 / DEFEND": [
+    "03 / PRÉSENTER",
+    "03 / عرض الحل"
+  ],
+  "TEAM FORMAT": [
+    "COMPOSITION DE L’ÉQUIPE",
+    "تشكيلة الفريق"
+  ],
+  "02 builders / club": [
+    "2 participants par club",
+    "مشاركان لكل نادٍ"
+  ],
+  "VENUE": [
+    "LIEU",
+    "المكان"
+  ],
+  "REQUIRED": [
+    "MATÉRIEL REQUIS",
+    "المتطلبات"
+  ],
+  "Laptop + student ID": [
+    "Ordinateur portable et carte d’étudiant",
+    "حاسوب محمول وبطاقة طالب"
+  ],
+  "National clubs": [
+    "Clubs nationaux",
+    "نوادٍ وطنية"
+  ],
+  "Continuous sprint": [
+    "Défi continu",
+    "تحدٍ متواصل"
+  ],
+  "Winning solution": [
+    "Solution gagnante",
+    "حل فائز"
+  ],
+  "Founder energy": [
+    "Esprit entrepreneurial",
+    "روح ريادة الأعمال"
+  ],
+  "LIVE FROM AI-PRENEUR": [
+    "EN DIRECT D’AI-PRENEUR",
+    "مباشرة من AI-PRENEUR"
+  ],
+  "Happening now.": [
+    "En ce moment.",
+    "الآن."
+  ],
+  "Updated just now": [
+    "Mis à jour à l’instant",
+    "حُدّث الآن"
+  ],
+  "NOW ONGOING": [
+    "EN COURS",
+    "جارٍ الآن"
+  ],
+  "EVENT PROGRAM": [
+    "PROGRAMME",
+    "برنامج الملتقى"
+  ],
+  "No session in progress": [
+    "Aucune session en cours",
+    "لا توجد جلسة جارية"
+  ],
+  "See the official program for upcoming sessions.": [
+    "Consultez le programme officiel pour les prochaines sessions.",
+    "راجع البرنامج الرسمي للاطلاع على الجلسات القادمة."
+  ],
+  "SPEAKER": [
+    "INTERVENANT",
+    "المتحدث"
+  ],
+  "LOCATION": [
+    "LIEU",
+    "المكان"
+  ],
+  "UP NEXT": [
+    "À SUIVRE",
+    "التالي"
+  ],
+  "No upcoming session": [
+    "Aucune session à venir",
+    "لا توجد جلسات قادمة"
+  ],
+  "View activity": [
+    "Voir l’activité",
+    "عرض النشاط"
+  ],
+  "Meet the speakers": [
+    "Découvrez les intervenants",
+    "تعرّف على المتحدثين"
+  ],
+  "Scroll inside the card to browse speakers. Select a profile for session details.": [
+    "Faites défiler la carte pour parcourir les intervenants. Ouvrez un profil pour voir les détails de la session.",
+    "مرّر داخل البطاقة لتصفح المتحدثين، وافتح ملفًا للاطلاع على تفاصيل جلسته."
+  ],
+  "Speaker directory": [
+    "Répertoire des intervenants",
+    "دليل المتحدثين"
+  ],
+  "View speaker profile": [
+    "Voir le profil",
+    "عرض ملف المتحدث"
+  ],
+  "No speakers have been announced yet.": [
+    "Aucun intervenant n’a encore été annoncé.",
+    "لم يُعلن عن المتحدثين بعد."
+  ],
+  "FEATURED SESSION": [
+    "SESSION À L’AFFICHE",
+    "الجلسة الرئيسية"
+  ],
+  "View in program": [
+    "Voir dans le programme",
+    "عرض في البرنامج"
+  ],
+  "TIME": [
+    "HORAIRE",
+    "الوقت"
+  ],
+  "HOST / SPEAKER": [
+    "ANIMATION / INTERVENTION",
+    "المقدم / المتحدث"
+  ],
+  "Register for this activity": [
+    "S’inscrire à cette activité",
+    "التسجيل في هذا النشاط"
+  ],
+  "Your next big idea starts here.": [
+    "Votre prochaine idée prend forme ici.",
+    "فكرتك القادمة تبدأ هنا."
+  ],
+  "Four days. One ambitious national community. A new era waiting to be built.": [
+    "Quatre jours pour apprendre et créer avec une communauté nationale.",
+    "أربعة أيام للتعلم والابتكار مع مجتمع وطني."
+  ],
+  "Register for AI-PRENEUR": [
+    "S’inscrire à AI-PRENEUR",
+    "التسجيل في AI-PRENEUR"
+  ],
+  "Already at the venue? Check in here": [
+    "Déjà sur place ? Confirmez votre présence",
+    "وصلت إلى الملتقى؟ أكّد حضورك هنا"
+  ],
+  "Leading the AI revolution in entrepreneurship — Tech Startups, BankTech AI and Deep Tech.": [
+    "L’IA au service de l’entrepreneuriat : startups, IA bancaire et Deep Tech.",
+    "الذكاء الاصطناعي في خدمة ريادة الأعمال: الشركات الناشئة والذكاء الاصطناعي المصرفي والتقنيات المتقدمة."
+  ],
+  "EXPLORE": [
+    "DÉCOUVRIR",
+    "استكشف"
+  ],
+  "PARTICIPATE": [
+    "PARTICIPER",
+    "شارك"
+  ],
+  "Reception check-in": [
+    "Pointage à l’accueil",
+    "تأكيد الحضور عند الاستقبال"
+  ],
+  "Download program": [
+    "Télécharger le programme",
+    "تحميل البرنامج"
+  ],
+  "Staff control": [
+    "Espace équipe",
+    "لوحة الفريق"
+  ],
+  "STAY CONNECTED": [
+    "CONTACT",
+    "التواصل"
+  ],
+  "© 2026 Start Coding Club. All rights reserved.": [
+    "© 2026 Start Coding Club. Tous droits réservés.",
+    "© 2026 نادي Start Coding Club. جميع الحقوق محفوظة."
+  ],
+  "Under the Ministry of Higher Education & Scientific Research": [
+    "Sous l’égide du ministère de l’Enseignement supérieur et de la Recherche scientifique",
+    "تحت إشراف وزارة التعليم العالي والبحث العلمي"
+  ],
+  "Event data unavailable.": [
+    "Les données de l’événement sont indisponibles.",
+    "بيانات الملتقى غير متاحة."
+  ],
+  "Website": [
+    "Site web",
+    "الموقع الإلكتروني"
+  ],
+  "NTIC Library Hall": [
+    "Salle de la bibliothèque NTIC",
+    "قاعة مكتبة كلية التكنولوجيات الحديثة"
+  ],
+  "Exit registration": [
+    "Quitter l’inscription",
+    "الخروج من التسجيل"
+  ],
+  "Registration deadline": [
+    "Date limite d’inscription",
+    "آخر موعد للتسجيل"
+  ],
+  "Registration is currently closed.": [
+    "Les inscriptions sont actuellement closes.",
+    "التسجيل مغلق حاليًا."
+  ],
+  "Your details": [
+    "Vos coordonnées",
+    "بياناتك"
+  ],
+  "Choose activities": [
+    "Choisir les activités",
+    "اختر الأنشطة"
+  ],
+  "Full Event Pass": [
+    "Pass intégral",
+    "تصريح كامل للملتقى"
+  ],
+  "Conference & Exhibition": [
+    "Conférence et exposition",
+    "المؤتمر والمعرض"
+  ],
+  "Expert Workshops": [
+    "Ateliers spécialisés",
+    "ورشات متخصصة"
+  ],
+  "BankTech AI & Deep Tech Hackathon": [
+    "Hackathon BankTech AI et Deep Tech",
+    "هاكاثون الذكاء الاصطناعي المصرفي والتقنيات المتقدمة"
+  ],
+  "Full name": [
+    "Nom complet",
+    "الاسم الكامل"
+  ],
+  "Email address": [
+    "Adresse e-mail",
+    "البريد الإلكتروني"
+  ],
+  "Phone number": [
+    "Numéro de téléphone",
+    "رقم الهاتف"
+  ],
+  "University / Organization": [
+    "Université ou organisme",
+    "الجامعة أو المؤسسة"
+  ],
+  "Participation profile": [
+    "Profil de participation",
+    "صفة المشاركة"
+  ],
+  "Club delegate": [
+    "Délégué de club",
+    "ممثل نادٍ"
+  ],
+  "Hackathon participant": [
+    "Participant au hackathon",
+    "مشارك في الهاكاثون"
+  ],
+  "Student visitor": [
+    "Étudiant visiteur",
+    "طالب زائر"
+  ],
+  "Speaker / guest": [
+    "Intervenant ou invité",
+    "متحدث أو ضيف"
+  ],
+  "Computer science club": [
+    "Club d’informatique",
+    "نادي الإعلام الآلي"
+  ],
+  "National student ID": [
+    "Numéro de carte d’étudiant",
+    "رقم بطاقة الطالب"
+  ],
+  "Optional information": [
+    "Informations facultatives",
+    "معلومات اختيارية"
+  ],
+  "Choose at least one activity.": [
+    "Choisissez au moins une activité.",
+    "اختر نشاطًا واحدًا على الأقل."
+  ],
+  "I agree to receive event updates and accept the participant terms.": [
+    "J’accepte les conditions de participation et de recevoir les informations de l’événement.",
+    "أوافق على شروط المشاركة وتلقي مستجدات الملتقى."
+  ],
+  "Registering…": [
+    "Inscription en cours…",
+    "جارٍ التسجيل…"
+  ],
+  "Confirm my registration": [
+    "Confirmer mon inscription",
+    "تأكيد تسجيلي"
+  ],
+  "Could not complete registration.": [
+    "Impossible de terminer l’inscription.",
+    "تعذّر إتمام التسجيل."
+  ],
+  "Could not generate the QR code. Use the pass code below.": [
+    "Impossible de générer le QR code. Utilisez le code du pass ci-dessous.",
+    "تعذّر إنشاء رمز QR. استخدم رمز التصريح أدناه."
+  ],
+  "Registration confirmed": [
+    "Inscription confirmée",
+    "تم تأكيد التسجيل"
+  ],
+  "Your personal event pass is ready. Keep it on your phone and present it at reception.": [
+    "Votre pass est prêt. Gardez-le sur votre téléphone et présentez-le à l’accueil.",
+    "تصريحك جاهز. احتفظ به على هاتفك وقدّمه عند الاستقبال."
+  ],
+  "PARTICIPANT": [
+    "PARTICIPANT",
+    "المشارك"
+  ],
+  "EVENT DATES": [
+    "DATES DE L’ÉVÉNEMENT",
+    "تواريخ الملتقى"
+  ],
+  "Scannable event pass": [
+    "Pass avec QR code",
+    "تصريح برمز QR"
+  ],
+  "SCAN AT RECEPTION": [
+    "À SCANNER À L’ACCUEIL",
+    "يُمسح عند الاستقبال"
+  ],
+  "Save my pass": [
+    "Enregistrer mon pass",
+    "حفظ التصريح"
+  ],
+  "Back to event": [
+    "Retour à l’événement",
+    "العودة إلى الملتقى"
+  ],
+  "Keep your pass code for registration status and check-in.": [
+    "Gardez votre code pour vérifier votre inscription et pointer à l’accueil.",
+    "احتفظ بالرمز للتحقق من تسجيلك وتأكيد حضورك."
+  ],
+  "Exit check-in": [
+    "Quitter le pointage",
+    "الخروج من تأكيد الحضور"
+  ],
+  "Could not confirm attendance.": [
+    "Impossible de confirmer la présence.",
+    "تعذّر تأكيد الحضور."
+  ],
+  "EVENT RECEPTION": [
+    "ACCUEIL DE L’ÉVÉNEMENT",
+    "استقبال الملتقى"
+  ],
+  "Welcome to AI-PRENEUR.": [
+    "Bienvenue à AI-PRENEUR.",
+    "مرحبًا بك في AI-PRENEUR."
+  ],
+  "Let’s confirm your presence. Choose the option that applies to you.": [
+    "Pour confirmer votre présence, choisissez l’option qui vous correspond.",
+    "لتأكيد حضورك، اختر الخيار المناسب لك."
+  ],
+  "I registered online": [
+    "Je me suis inscrit en ligne",
+    "سجّلت عبر الإنترنت"
+  ],
+  "Use your registration ID": [
+    "Utilisez votre code d’inscription",
+    "استخدم رمز التسجيل"
+  ],
+  "I’m registering on-site": [
+    "Je m’inscris sur place",
+    "أريد التسجيل في الموقع"
+  ],
+  "Quick registration takes under a minute": [
+    "L’inscription prend moins d’une minute",
+    "يستغرق التسجيل أقل من دقيقة"
+  ],
+  "Secure attendance portal · Opening this page does not record attendance": [
+    "La présence est enregistrée après confirmation",
+    "يُسجّل حضورك بعد التأكيد"
+  ],
+  "Back": [
+    "Retour",
+    "رجوع"
+  ],
+  "REGISTERED PARTICIPANT": [
+    "PARTICIPANT INSCRIT",
+    "مشارك مسجّل"
+  ],
+  "Find your registration": [
+    "Retrouvez votre inscription",
+    "ابحث عن تسجيلك"
+  ],
+  "Enter the registration code and last name linked to your event pass.": [
+    "Saisissez le code d’inscription et le nom de famille associés à votre pass.",
+    "أدخل رمز التسجيل واللقب المرتبطين بتصريحك."
+  ],
+  "Registration code": [
+    "Code d’inscription",
+    "رمز التسجيل"
+  ],
+  "Code on your event pass": [
+    "Code indiqué sur votre pass",
+    "الرمز الموجود في تصريحك"
+  ],
+  "Last name": [
+    "Nom de famille",
+    "اللقب"
+  ],
+  "Your last name": [
+    "Votre nom de famille",
+    "لقبك"
+  ],
+  "Find & confirm attendance": [
+    "Trouver et confirmer la présence",
+    "البحث وتأكيد الحضور"
+  ],
+  "Check registration status": [
+    "Vérifier l’état de l’inscription",
+    "التحقق من حالة التسجيل"
+  ],
+  "QUICK ON-SITE REGISTRATION": [
+    "INSCRIPTION RAPIDE SUR PLACE",
+    "تسجيل سريع في الموقع"
+  ],
+  "Create your event pass": [
+    "Créez votre pass",
+    "أنشئ تصريحك"
+  ],
+  "Your full name": [
+    "Votre nom complet",
+    "اسمك الكامل"
+  ],
+  "Your institution": [
+    "Votre établissement",
+    "مؤسستك"
+  ],
+  "Register & confirm attendance": [
+    "S’inscrire et confirmer la présence",
+    "التسجيل وتأكيد الحضور"
+  ],
+  "Visit the reception team for walk-in registration.": [
+    "Adressez-vous à l’accueil pour vous inscrire sur place.",
+    "توجّه إلى فريق الاستقبال للتسجيل في الموقع."
+  ],
+  "Event control": [
+    "Gestion de l’événement",
+    "إدارة الملتقى"
+  ],
+  "ATTENDANCE CONFIRMED": [
+    "PRÉSENCE CONFIRMÉE",
+    "تم تأكيد الحضور"
+  ],
+  "You’re checked in.": [
+    "Votre pointage est confirmé.",
+    "تم تسجيل حضورك."
+  ],
+  "Your attendance has been recorded.": [
+    "Votre présence a été enregistrée.",
+    "سُجّل حضورك."
+  ],
+  "EVENT DAY": [
+    "JOUR DE L’ÉVÉNEMENT",
+    "يوم الملتقى"
+  ],
+  "CHECK-IN TIME": [
+    "HEURE DE POINTAGE",
+    "وقت تأكيد الحضور"
+  ],
+  "Explore today’s program": [
+    "Voir le programme du jour",
+    "اطّلع على برنامج اليوم"
+  ],
+  "ALREADY CHECKED IN": [
+    "PRÉSENCE DÉJÀ CONFIRMÉE",
+    "الحضور مؤكّد مسبقًا"
+  ],
+  "You’re all set.": [
+    "Tout est prêt.",
+    "تمّ كل شيء."
+  ],
+  "Attendance for this participant was already confirmed for this day.": [
+    "La présence de ce participant a déjà été confirmée pour cette journée.",
+    "سبق تأكيد حضور هذا المشارك لهذا اليوم."
+  ],
+  "Recorded": [
+    "Enregistrée",
+    "سُجّل في"
+  ],
+  "Return to event website": [
+    "Retour au site de l’événement",
+    "العودة إلى موقع الملتقى"
+  ],
+  "Registration status": [
+    "État de l’inscription",
+    "حالة التسجيل"
+  ],
+  "confirmed": [
+    "confirmée",
+    "مؤكد"
+  ],
+  "cancelled": [
+    "annulée",
+    "ملغى"
+  ],
+  "Conference": [
+    "Conférence",
+    "محاضرة"
+  ],
+  "Workshop": [
+    "Atelier",
+    "ورشة"
+  ],
+  "Exhibition": [
+    "Exposition",
+    "معرض"
+  ],
+  "Salon": [
+    "Salon",
+    "معرض"
+  ],
+  "Registration is closed.": [
+    "Les inscriptions sont closes.",
+    "التسجيل مغلق."
+  ],
+  "A registration already exists for this email.": [
+    "Une inscription existe déjà pour cette adresse e-mail.",
+    "يوجد تسجيل مسبق بهذا البريد الإلكتروني."
+  ],
+  "The event has reached capacity.": [
+    "L’événement est complet.",
+    "بلغ الملتقى سعته القصوى."
+  ],
+  "The event has reached its club limit.": [
+    "La limite de clubs participants est atteinte.",
+    "بلغ الملتقى الحد الأقصى للنوادي."
+  ],
+  "This club has reached its delegation limit.": [
+    "La délégation de ce club est complète.",
+    "بلغ وفد هذا النادي العدد الأقصى من المشاركين."
+  ],
+  "This club has reached its hackathon limit.": [
+    "Ce club a utilisé toutes ses places au hackathon.",
+    "استنفد هذا النادي مقاعده في الهاكاثون."
+  ],
+  "No matching pass was found.": [
+    "Aucun pass correspondant n’a été trouvé.",
+    "لم يُعثر على تصريح مطابق."
+  ],
+  "Enter a valid phone number.": [
+    "Saisissez un numéro de téléphone valide.",
+    "أدخل رقم هاتف صالحًا."
+  ],
+  "Enter the name of your computer science club.": [
+    "Saisissez le nom de votre club d’informatique.",
+    "أدخل اسم نادي الإعلام الآلي الخاص بك."
+  ],
+  "Accept the participant terms to continue.": [
+    "Acceptez les conditions de participation pour continuer.",
+    "وافق على شروط المشاركة للمتابعة."
+  ],
+  "Keynote speaker": [
+    "Conférencier principal",
+    "متحدث رئيسي"
+  ],
+  "Invited speaker": [
+    "Intervenant invité",
+    "متحدث ضيف"
+  ],
+  "Workshop host": [
+    "Animateur d’atelier",
+    "مشرف ورشة"
+  ],
+  "Opening": [
+    "Ouverture",
+    "الافتتاح"
+  ],
+  "Closing": [
+    "Clôture",
+    "الاختتام"
+  ],
+  "Departure": [
+    "Départ",
+    "المغادرة"
+  ],
+  "Partners": [
+    "Partenaires",
+    "الشركاء"
+  ],
+  "Guest clubs": [
+    "Clubs invités",
+    "النوادي الضيفة"
+  ],
+  "Participating clubs": [
+    "Clubs participants",
+    "النوادي المشاركة"
+  ],
+  "Event organizations": [
+    "Organisations de l’événement",
+    "الجهات المشاركة في الملتقى"
+  ]
+}

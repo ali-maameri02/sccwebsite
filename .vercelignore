@@ -1,0 +1,29 @@
+# SCC is the only frontend in this deployment.
+/ai-preneur-frontend/*
+!/ai-preneur-frontend/src/
+/ai-preneur-frontend/src/*
+!/ai-preneur-frontend/src/EventContentEditor.tsx
+!/ai-preneur-frontend/src/event-editor.css
+!/ai-preneur-frontend/src/event.ts
+!/ai-preneur-frontend/src/api.ts
+/imports/
+/scripts/
+
+# Local dependencies, build artifacts, and database files.
+node_modules/
+dist/
+.venv/
+.vercel/
+.git/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+/backend/staticfiles/
+
+# Local configuration and secrets.
+.env
+.env.*
+*.pem
+*.key
+.DS_Store

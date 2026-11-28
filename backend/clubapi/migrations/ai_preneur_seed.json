@@ -1,0 +1,189 @@
+{
+  "schedules": [
+    [
+      {
+        "time": "09:30",
+        "end": "10:00",
+        "type": "Opening",
+        "title": "Official Opening Ceremony",
+        "desc": "The official opening of the 3rd National Gathering of Computer Science Clubs.",
+        "speaker": "Ministry, University & SCC representatives",
+        "room": "Conference Hall · Faculty of Psychology"
+      },
+      {
+        "time": "10:00",
+        "end": "11:30",
+        "type": "Conference",
+        "title": "Who Signs When AI Pays?",
+        "desc": "Identity, mandate and responsibility when the client becomes an agent.",
+        "speaker": "Mehdi Layani · B4B Labs",
+        "room": "Conference Hall · Faculty of Psychology"
+      },
+      {
+        "time": "11:30",
+        "end": "12:30",
+        "type": "Conference",
+        "title": "AI & Entrepreneurship: Promise, Limits and Judgment",
+        "desc": "A grounded view of opportunity, limits and human judgment in AI entrepreneurship.",
+        "speaker": "Prof. Moncef Zerrouki",
+        "room": "Conference Hall · Faculty of Psychology"
+      },
+      {
+        "time": "14:30",
+        "end": "16:30",
+        "type": "Workshop",
+        "title": "Piloting an AI-Powered Prototype",
+        "desc": "From banking needs to a working demonstration with practical product decisions.",
+        "speaker": "Mehdi Layani",
+        "room": "IT Room · NTIC"
+      },
+      {
+        "time": "14:30",
+        "end": "16:30",
+        "type": "Workshop",
+        "title": "Beyond AI Agents",
+        "desc": "The future of web development and the developer’s responsibility.",
+        "speaker": "Ali Maamari",
+        "room": "Room 33 · NTIC"
+      },
+      {
+        "time": "20:00",
+        "end": "48H",
+        "type": "Hackathon",
+        "title": "BankTech AI & Deep Tech Hackathon",
+        "desc": "A 48-hour national challenge where teams build ambitious solutions for the future of banking.",
+        "speaker": "Start Coding Club",
+        "room": "NTIC Library Hall"
+      }
+    ],
+    [
+      {
+        "time": "09:30",
+        "end": "10:00",
+        "type": "Opening",
+        "title": "10th AI Media Salon Opening",
+        "desc": "Opening ceremony for the 10th edition of the AI Media Salon.",
+        "speaker": "Faculty of NTIC",
+        "room": "Faculty of NTIC"
+      },
+      {
+        "time": "10:00",
+        "end": "17:00",
+        "type": "Exhibition",
+        "title": "National Computer Science Clubs Exhibition",
+        "desc": "Participating clubs showcase their communities, research and technology projects.",
+        "speaker": "Participating clubs",
+        "room": "Faculty of NTIC"
+      },
+      {
+        "time": "10:00",
+        "end": "17:00",
+        "type": "Salon",
+        "title": "AI Media Salon Activities",
+        "desc": "A full day of demonstrations, conversations and AI media experiences.",
+        "speaker": "Faculty of NTIC",
+        "room": "Faculty of NTIC"
+      }
+    ],
+    [
+      {
+        "time": "09:30",
+        "end": "17:00",
+        "type": "Exhibition",
+        "title": "Computer Science Clubs Exhibition Continues",
+        "desc": "A second day to meet clubs and explore projects from across Algeria.",
+        "speaker": "Participating clubs",
+        "room": "Faculty of NTIC"
+      },
+      {
+        "time": "09:30",
+        "end": "17:00",
+        "type": "Salon",
+        "title": "AI Media Salon Continues",
+        "desc": "The 10th AI Media Salon continues with demonstrations and exchanges.",
+        "speaker": "Faculty of NTIC",
+        "room": "Faculty of NTIC"
+      }
+    ],
+    [
+      {
+        "time": "09:30",
+        "end": "11:00",
+        "type": "Conference",
+        "title": "AI in the Corporate World",
+        "desc": "How artificial intelligence is changing decisions, processes and opportunity inside organizations.",
+        "speaker": "Nacer Allah Metlali",
+        "room": "Conference Hall · Faculty of Psychology"
+      },
+      {
+        "time": "09:30",
+        "end": "11:30",
+        "type": "Workshop",
+        "title": "From Algorithm to Startup",
+        "desc": "Turning AI skills into business opportunities with an actionable founder roadmap.",
+        "speaker": "Malek Chenini & Imad Talbi",
+        "room": "IT Room · NTIC"
+      },
+      {
+        "time": "12:00",
+        "end": "13:00",
+        "type": "Closing",
+        "title": "Closing Ceremony & Hackathon Awards",
+        "desc": "The gathering concludes with the announcement and celebration of the winning teams.",
+        "speaker": "Official jury & organizers",
+        "room": "Conference Hall · Faculty of Psychology"
+      },
+      {
+        "time": "14:00",
+        "end": "14:30",
+        "type": "Departure",
+        "title": "Delegations Departure",
+        "desc": "Official departure of participating university delegations.",
+        "speaker": "Event reception team",
+        "room": "Université Constantine 2"
+      }
+    ]
+  ],
+  "speakers": [
+    {
+      "initials": "ML",
+      "name": "Mehdi Layani",
+      "role": "AI & BankTech Specialist",
+      "org": "B4B Labs",
+      "kind": "Keynote speaker",
+      "bio": "Mehdi explores identity, mandate and responsibility when autonomous agents enter financial systems.",
+      "session": "Who Signs When AI Pays?",
+      "time": "Day 02 · 10:00"
+    },
+    {
+      "initials": "MZ",
+      "name": "Prof. Moncef Zerrouki",
+      "role": "Researcher & Educator",
+      "org": "Academic guest",
+      "kind": "Invited speaker",
+      "bio": "Professor Zerrouki brings a critical lens to the promise, limits and judgment required in AI entrepreneurship.",
+      "session": "AI & Entrepreneurship",
+      "time": "Day 02 · 11:30"
+    },
+    {
+      "initials": "AM",
+      "name": "Ali Maamari",
+      "role": "Web Technology Expert",
+      "org": "Industry guest",
+      "kind": "Workshop host",
+      "bio": "Ali examines the future of web development beyond agents and the responsibilities developers inherit.",
+      "session": "Beyond AI Agents",
+      "time": "Day 02 · 14:30"
+    },
+    {
+      "initials": "MC",
+      "name": "Malek Chenini",
+      "role": "Startup Mentor",
+      "org": "Innovation ecosystem",
+      "kind": "Workshop host",
+      "bio": "Malek helps technical talent translate strong AI capabilities into focused, viable business opportunities.",
+      "session": "From Algorithm to Startup",
+      "time": "Day 05 · 09:30"
+    }
+  ]
+}
