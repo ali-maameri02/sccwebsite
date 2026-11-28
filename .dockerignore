@@ -1,0 +1,16 @@
+.git
+.venv
+.vercel
+.netlify
+**/node_modules
+**/dist
+**/__pycache__
+**/*.py[cod]
+**/*.sqlite3
+**/*.sqlite3-*
+backend/staticfiles
+imports
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

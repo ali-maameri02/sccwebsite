@@ -175,3 +175,44 @@ python scripts/prepare_vercel.py /tmp/scc-split-deploy --netlify --api-origin ht
 - Deploy the generated `django-api/` on Vercel. Set `DATABASE_URL` to persistent PostgreSQL and set `DJANGO_SECRET_KEY` and `DJANGO_DEBUG=false`. Add the API hostname and both frontend hostnames to `DJANGO_ALLOWED_HOSTS`. Set `CSRF_TRUSTED_ORIGINS` to both exact Netlify HTTPS origins. Run the Django migrations against the intended PostgreSQL database before serving traffic. For a new database, seed the default club content and set up the first administrator.
 - Deploy `club-frontend/` and `ai-preneur-frontend/` as separate Netlify sites. Each generated `netlify.toml` builds with Node 22 and publishes `dist`. For a manual upload, build each frontend and upload its `dist` directory. The generated `_redirects` proxies `/api/*` to Vercel before applying the SPA fallback.
 - Verify `/api/health/` and `/api/csrf/` through both Netlify domains, along with direct visits to `/portal` and `/control`. Test sign-in and a write on each site. Sessions are scoped to the frontend host, so staff sign in separately on each domain.
+
+## Docker, Render and Netlify
+
+### Run both frontends behind Nginx locally
+
+```bash
+git lfs pull
+docker compose up --build
+```
+
+Open the club site at `http://localhost:8080` and AI-PRENEUR at `http://localhost:8081`. Nginx serves each frontend and forwards Django routes to Gunicorn on the private Compose network. Compose starts a separate PostgreSQL database with a named volume. The backend applies migrations on startup. To seed the sample club content and create a local administrator, run:
+
+```bash
+docker compose exec backend python manage.py seed_club
+docker compose exec backend python manage.py createsuperuser
+```
+
+### Deploy Django to Render
+
+Connect this GitHub repository and deploy it as a Docker web service using the root `Dockerfile` and `/api/health/` as the health check path. The root `render.yaml` is also available as a Blueprint for the free web service with an existing PostgreSQL database. The container binds to Render’s `PORT`, applies database migrations at startup, and serves Django admin static files through WhiteNoise.
+
+| Render environment variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Connection string for your persistent PostgreSQL database. Use its internal URL when the database runs on Render in the same region. |
+| `DJANGO_SECRET_KEY` | Random secret of at least 50 characters. Generate it with `python -c "import secrets; print(secrets.token_urlsafe(64))"` and enter it directly in Render. |
+| `DJANGO_DEBUG` | `false` |
+| `CSRF_TRUSTED_ORIGINS` | Comma-separated exact HTTPS origins of both Netlify sites. Update this if either site's domain changes. |
+| `DJANGO_ALLOWED_HOSTS` | Netlify hostnames and any custom API hostname if used, without schemes. The default Render hostname is accepted automatically. |
+
+For a new production database, run `python manage.py createsuperuser` in the running container or from a trusted terminal connected to that database. Run `seed_club` there only if you want the sample club content.
+
+### Deploy the two sites to Netlify
+
+Create two Netlify sites linked to the same repository and branch. Leave the club site's base directory at the repository root. Set the AI-PRENEUR site's base directory to `ai-preneur-frontend`. Each site's `netlify.toml` configures Node 22 and publishes `dist`.
+
+Set these build environment variables in **both** Netlify sites before deploying:
+
+- `SCC_API_ORIGIN` to the Render HTTPS origin, for example `https://scc-django-api.onrender.com`.
+- `GIT_LFS_ENABLED=true` so Netlify downloads the image assets stored in Git LFS.
+
+The build generates a same-origin `/api/*` proxy to Render and a fallback for React routes. After deployment, check `/api/health/` through both Netlify sites and test staff sign-in at `/portal` and `/control`. Each site has its own session cookie.

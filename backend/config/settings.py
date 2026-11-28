@@ -5,9 +5,12 @@ import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'development-only-change-before-deploying')
 DEBUG = os.environ.get('DJANGO_DEBUG', 'false').lower() == 'true'
-if os.environ.get('VERCEL') and (not os.environ.get('DJANGO_SECRET_KEY') or len(SECRET_KEY) < 50 or DEBUG):
-    raise RuntimeError('Vercel requires a strong DJANGO_SECRET_KEY and DJANGO_DEBUG=false.')
+MANAGED_DEPLOYMENT = os.environ.get('VERCEL') or os.environ.get('RENDER')
+if MANAGED_DEPLOYMENT and (not os.environ.get('DJANGO_SECRET_KEY') or len(SECRET_KEY) < 50 or DEBUG):
+    raise RuntimeError('Deployment requires a strong DJANGO_SECRET_KEY and DJANGO_DEBUG=false.')
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app').split(',') if h.strip()]
+if render_hostname := os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
+    ALLOWED_HOSTS.append(render_hostname)
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -32,11 +35,11 @@ MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'whitenoise.middl
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': [], 'APP_DIRS': True, 'OPTIONS': {'context_processors': ['django.template.context_processors.debug', 'django.template.context_processors.request', 'django.contrib.auth.context_processors.auth', 'django.contrib.messages.context_processors.messages']}}]
 WSGI_APPLICATION = 'config.wsgi.application'
-if os.environ.get('VERCEL') and not os.environ.get('DATABASE_URL'):
-    raise RuntimeError('Vercel deployment requires DATABASE_URL pointing to persistent PostgreSQL.')
+if MANAGED_DEPLOYMENT and not os.environ.get('DATABASE_URL'):
+    raise RuntimeError('Deployment requires DATABASE_URL pointing to persistent PostgreSQL.')
 DATABASES = {'default': dj_database_url.config(default=f'sqlite:///{BASE_DIR / "db.sqlite3"}', conn_max_age=0, conn_health_checks=True)}
-if os.environ.get('VERCEL') and DATABASES['default']['ENGINE'] != 'django.db.backends.postgresql':
-    raise RuntimeError('Vercel deployment requires PostgreSQL.')
+if MANAGED_DEPLOYMENT and DATABASES['default']['ENGINE'] != 'django.db.backends.postgresql':
+    raise RuntimeError('Deployment requires PostgreSQL.')
 DATA_UPLOAD_MAX_MEMORY_SIZE = 4 * 1024 * 1024
 AUTH_PASSWORD_VALIDATORS = [{'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'}, {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'}, {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'}, {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'}]
 LANGUAGE_CODE = 'en-us'
