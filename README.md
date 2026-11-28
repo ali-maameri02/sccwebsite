@@ -204,7 +204,9 @@ Connect this GitHub repository and deploy it as a Docker web service using the r
 | `CSRF_TRUSTED_ORIGINS` | Comma-separated exact HTTPS origins of both Netlify sites. Update this if either site's domain changes. |
 | `DJANGO_ALLOWED_HOSTS` | Netlify hostnames and any custom API hostname if used, without schemes. The default Render hostname is accepted automatically. |
 
-For a new production database, run `python manage.py createsuperuser` in the running container or from a trusted terminal connected to that database. Run `seed_club` there only if you want the sample club content.
+To create the first Django admin during deployment, set `DJANGO_SUPERUSER_EMAIL` and a strong `DJANGO_SUPERUSER_PASSWORD` under the Render web service's environment variables. The username defaults to `admin`. Set `DJANGO_SUPERUSER_USERNAME` to use another name. The container creates the account after migrations and keeps existing credentials on later deploys. Once you can sign in at the Render service's `/admin/` page, remove `DJANGO_SUPERUSER_PASSWORD` from Render.
+
+If you want sample club content, run `seed_club` from a trusted terminal connected to the production database.
 
 ### Deploy the two sites to Netlify
 
