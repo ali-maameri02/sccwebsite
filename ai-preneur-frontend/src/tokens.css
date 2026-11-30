@@ -1,0 +1,111 @@
+/* Official AI-PRENEUR identity: docs/brand-guidelines.pdf, pages 14–16.
+   Derived blue tones support contrast; they do not replace the official palette. */
+:root {
+  --brand-navy: #00032C;
+  --brand-blue: #165DFF;
+  --brand-white: #FFFFFF;
+  --brand-black: #000000;
+  --blue-50: #F4F7FF;
+  --blue-100: #E8EFFF;
+  --blue-200: #CDDDFF;
+  --blue-300: #A9C5FF;
+  --blue-400: #8EB2FF;
+  --blue-500: var(--brand-blue);
+  --blue-600: #104BD1;
+  --blue-700: #123A91;
+  --blue-800: #142B60;
+  --blue-900: #0C1947;
+  --blue-950: var(--brand-navy);
+
+  --font-latin: 'Space Grotesk', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+  --font-ui: var(--font-latin);
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --leading-body: 1.65;
+  --leading-heading: 1.08;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-sm: .5rem;
+  --radius-control: .75rem;
+  --radius-card: 1rem;
+  --radius-dialog: 1.35rem;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --motion-control: 160ms ease;
+
+  color-scheme: light;
+  --color-page: var(--brand-white);
+  --color-surface: var(--brand-white);
+  --color-surface-subtle: var(--blue-50);
+  --color-text: var(--brand-navy);
+  --color-text-muted: #465779;
+  --color-border: var(--blue-200);
+  --color-action: var(--brand-blue);
+  --color-action-hover: var(--blue-600);
+  --color-on-action: var(--brand-white);
+  --color-link: var(--blue-600);
+  --color-focus: var(--brand-blue);
+  --color-chrome: color-mix(in srgb, var(--brand-white) 95%, transparent);
+  --color-error: #A32140;
+  --color-error-surface: #FFF0F3;
+  --color-success: #13734F;
+  --color-success-surface: #E8F6EF;
+  --color-warning: #835400;
+  --color-warning-surface: #FFF4D9;
+  --shadow-surface: 0 18px 55px color-mix(in srgb, var(--brand-navy) 9%, transparent);
+  --shadow-action: 0 12px 35px color-mix(in srgb, var(--brand-blue) 22%, transparent);
+
+  /* Compatibility aliases keep existing components and layout rules stable. */
+  --paper: var(--color-page);
+  --ink: var(--color-text);
+  --surface: var(--color-surface);
+  --surface-2: var(--color-surface-subtle);
+  --muted-ink: var(--color-text-muted);
+  --line: var(--color-border);
+  --violet: var(--color-link);
+  --indigo: var(--brand-blue);
+  --navy: var(--brand-navy);
+  --peri: var(--blue-400);
+  --lav: var(--blue-100);
+  --mint: #65F5C1;
+  --chrome: var(--color-chrome);
+  --lift: var(--shadow-surface);
+  --error: var(--color-error);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: var(--brand-navy);
+  --color-surface: var(--blue-900);
+  --color-surface-subtle: var(--blue-800);
+  --color-text: var(--brand-white);
+  --color-text-muted: var(--blue-200);
+  --color-border: #405987;
+  --color-link: var(--blue-400);
+  --color-focus: var(--blue-400);
+  --color-chrome: color-mix(in srgb, var(--brand-navy) 95%, transparent);
+  --color-error: #FFADC0;
+  --color-error-surface: #3D1730;
+  --color-success: #8AE0B9;
+  --color-success-surface: #103B35;
+  --color-warning: #FFD487;
+  --color-warning-surface: #3D3018;
+  --shadow-surface: 0 18px 55px color-mix(in srgb, var(--brand-black) 32%, transparent);
+}
+
+:root[dir="rtl"] { --font-ui: var(--font-arabic); }

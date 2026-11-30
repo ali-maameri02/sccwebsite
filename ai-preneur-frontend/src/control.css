@@ -1,18 +1,18 @@
 .control-shell { width: min(1120px, 94%); margin: 0 auto; padding: 2rem 0 4rem; }
-.control-shell h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; margin: .5rem 0 1.5rem; }
+.control-shell h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: var(--weight-bold); margin: .5rem 0 1.5rem; }
 .control-tabs, .control-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .control-tabs { margin-bottom: 1.25rem; }
-.control-panel { display: grid; gap: 1rem; color: #221b36; min-width: 0; }
-.control-panel h2 { font-size: 1.6rem; font-weight: 800; }
-.control-panel h3 { font-weight: 750; }
-.control-grid, .control-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
-.control-counts div { background: #eee7fc; border-radius: 1rem; padding: 1rem; }
+.control-panel { display: grid; gap: var(--space-4); color: var(--blue-900); min-width: 0; }
+.control-panel h2 { font-size: 1.6rem; font-weight: var(--weight-bold); }
+.control-panel h3 { font-weight: var(--weight-bold); }
+.control-grid, .control-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-4); }
+.control-counts div { background: var(--blue-50); border-radius: var(--radius-card); padding: var(--space-4); }
 .control-counts b, .control-counts small { display: block; }
 .control-counts b { font-size: 1.75rem; }
 .control-table { overflow-x: auto; }
 .control-table table { width: 100%; border-collapse: collapse; text-align: left; }
-.control-table th, .control-table td { padding: .75rem; border-bottom: 1px solid #e7e1ee; }
-.control-panel [role="alert"], .control-notice { border-radius: .75rem; padding: .75rem; background: #f0e8ff; color: #311853; }
-.control-panel input, .control-panel select, .control-panel textarea { color: #1f1733; }
-.control-panel textarea { width: 100%; border: 1px solid #dfd5ec; border-radius: .75rem; padding: .7rem; }
-.control-shell .event-content-editor + .control-panel { margin-top: 1rem; }
+.control-table th, .control-table td { padding: var(--space-3); border-bottom: 1px solid var(--blue-100); }
+.control-panel [role="alert"], .control-notice { border-radius: .75rem; padding: var(--space-3); background: var(--blue-50); color: var(--blue-800); }
+.control-panel input, .control-panel select, .control-panel textarea { color: var(--blue-900); }
+.control-panel textarea { width: 100%; border: 1px solid var(--blue-100); border-radius: .75rem; padding: .7rem; }
+.control-shell .event-content-editor + .control-panel { margin-top: var(--space-4); }
