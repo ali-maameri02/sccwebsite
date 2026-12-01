@@ -10,7 +10,9 @@ import { EventAtGlance } from './components/EventAtGlance'
 import { AboutSCC } from './components/AboutSCC'
 import { EventProgram } from './components/EventProgram'
 import { HackathonSection } from './components/HackathonSection'
+import { EventDashboard } from './components/EventDashboard'
 import { PartnersSection } from './components/PartnersSection'
+import type { StatisticsState } from './components/eventDashboardData'
 import { programEndKind } from './components/programSchedule'
 import './landing.css'
 
@@ -297,11 +299,12 @@ export default function App() {
   const [event, setEvent] = useState<EventInfo>()
   const [program, setProgram] = useState<ProgramItem[]>([])
   const [speakers, setSpeakers] = useState<Speaker[]>([])
-  const [stats, setStats] = useState<Stats>()
+  const [statistics, setStatistics] = useState<StatisticsState>({ status: 'loading' })
   const [loadError, setLoadError] = useState('')
   const [now, setNow] = useState(new Date())
   function refreshStats() {
-    eventApi<Stats>('statistics/').then(setStats).catch(() => setStats(undefined))
+    setStatistics(previous => previous.status === 'error' ? { status: 'loading' } : previous)
+    eventApi<Stats>('statistics/').then(data => setStatistics({ status: 'ready', data, updatedAt: new Date() })).catch(() => setStatistics({ status: 'error' }))
   }
   useEffect(() => {
     Promise.all([eventApi<EventInfo>('event/'), eventApi<ProgramItem[]>('program/'), eventApi<Speaker[]>('speakers/')])
@@ -313,12 +316,6 @@ export default function App() {
   }, [])
   const days = event ? eventDays(event) : []
   const hasOrganizations = !!(event?.partner_logos?.length || event?.guest_clubs?.length || event?.participating_clubs?.length)
-  const registered = stats?.registered
-  const attendees = stats?.attendees
-  const localDay = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Africa/Algiers' }).format(now)
-  const localTime = new Intl.DateTimeFormat('en-GB', { timeStyle: 'short', timeZone: 'Africa/Algiers' }).format(now)
-  const current = program.find(item => item.day === localDay && item.time <= localTime && /^\d\d:\d\d$/.test(item.end) && localTime < item.end)
-  const next = program.find(item => item.day > localDay || (item.day === localDay && item.time > localTime))
   const challenge = program.find(item => item.type.toLowerCase() === 'hackathon')
   const speakerSessions = new Map<number, ProgramItem>()
   for (const item of program) {
@@ -366,33 +363,7 @@ export default function App() {
 
     <HackathonSection challenge={challenge} cover={event?.hackathon_cover} canRegister={!!event} onRegister={() => openRegistration(hackathon)} onDetails={() => setSession(challenge ?? null)} />
 
-    <section className="live-section" id="live">
-      <div className="section-shell"><div className="live-heading"><div><span className="eyebrow mint"><i /> {t("LIVE FROM AI-PRENEUR")}</span><h2>{t("Happening now.")}</h2></div><span className="updated"><Icon name="clock" /> {t("Updated just now")}</span></div>
-        <div className="live-grid">
-          <div className="now-card"><div className="now-top"><span className="status ongoing"><i /> {t(current ? 'NOW ONGOING' : 'EVENT PROGRAM')}</span><span>{current && `${current.time}—${current.end}`}</span></div><div className="now-content">
-            <h3>{current?.title ?? t('No session in progress')}</h3><p>{current?.desc ?? t('See the official program for upcoming sessions.')}</p>
-            {current && <div className="live-meta"><span><small>{t("SPEAKER")}</small><strong>{current.speaker}</strong></span><span><small>{t("LOCATION")}</small><strong>{current.room}</strong></span></div>}
-          </div><div className="live-geometry"><i /><i /><i /><i /></div></div>
-          <div className="next-card"><span className="status upcoming">{t("UP NEXT")} {next && `· ${next.time}`}</span><h3>{next?.title ?? t('No upcoming session')}</h3>{next && <><p>{next.desc}</p><span className="next-location"><Icon name="location" /> {next.room}</span><button onClick={() => setSession(next)}>{t("View activity")} <Icon name="arrow" /></button></>}</div>
-        </div>
-      </div>
-    </section>
-
-    <section className="stats-section">
-      <div className="section-shell">
-        <div className="stats-intro"><span className="eyebrow violet">{t("THE COMMUNITY IS GROWING")}</span><h2>{t("One event. Real momentum.")}</h2><p>{t("Live participation from across Algeria’s universities and technology clubs.")}</p></div>
-        <div className="stats-main">
-          <div className="stat-card violet-card"><span className="stat-icon"><Icon name="ticket" /></span><small>{t("REGISTERED PARTICIPANTS")}</small><strong>{registered?.toLocaleString(language) ?? '—'}</strong><span className="trend">{t("Confirmed registrations")}</span><div className="stat-orb" /></div>
-          <div className="stat-card dark-card"><span className="stat-icon"><Icon name="people" /></span><small>{t("VERIFIED ATTENDEES")}</small><strong>{attendees?.toLocaleString(language) ?? '—'}</strong><span className="trend">{registered ? `${Math.round((stats?.confirmed_attendees ?? 0) / registered * 100)}% ${t('attendance rate')}` : t('Attendance rate pending')}</span><div className="stat-orb" /></div>
-        </div>
-        <div className="day-progress">
-          {days.map((date, i) => {
-            const count = stats?.by_day.find(row => row.day === date)?.total ?? 0
-            return <div key={date}><span><b>{t("DAY")} {String(i + 2).padStart(2, '0')}</b><small>{formatDay(date, language)}</small></span><strong>{stats ? count : '—'} <small>{t("checked in")}</small></strong><em style={{ '--p': `${registered ? Math.min(100, count / registered * 100) : 0}%` } as React.CSSProperties} /></div>
-          })}
-        </div>
-      </div>
-    </section>
+    <EventDashboard event={event} days={days} program={program} speakers={speakerById} now={now} statistics={statistics} eventLoadError={!!loadError} onSelect={setSession} onRetry={refreshStats} />
 
     <section className="guests-section" id="guests">
       <div className="section-shell">

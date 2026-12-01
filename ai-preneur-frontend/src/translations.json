@@ -963,6 +963,82 @@
     "Calendrier du hackathon",
     "جدول الهاكاثون"
   ],
+  "Follow the event in real time.": [
+    "Suivez l’événement en temps réel.",
+    "تابع الفعالية لحظة بلحظة."
+  ],
+  "Event upcoming": [
+    "Événement à venir",
+    "الفعالية قادمة"
+  ],
+  "Sessions in progress": [
+    "Sessions en cours",
+    "جلسات جارية"
+  ],
+  "Event completed": [
+    "Événement terminé",
+    "انتهت الفعالية"
+  ],
+  "Between sessions": [
+    "Entre deux sessions",
+    "بين الجلسات"
+  ],
+  "Schedule unavailable": [
+    "Programme indisponible",
+    "البرنامج غير متاح"
+  ],
+  "The event is coming up.": [
+    "L’événement approche.",
+    "الفعالية قادمة قريبًا."
+  ],
+  "The event has concluded.": [
+    "L’événement est terminé.",
+    "اختُتمت الفعالية."
+  ],
+  "Current session": [
+    "Session en cours",
+    "الجلسة الحالية"
+  ],
+  "Upcoming activity": [
+    "Prochaine activité",
+    "النشاط القادم"
+  ],
+  "Participation statistics": [
+    "Statistiques de participation",
+    "إحصاءات المشاركة"
+  ],
+  "Participation updated": [
+    "Participation mise à jour",
+    "آخر تحديث للمشاركة"
+  ],
+  "Loading participation data…": [
+    "Chargement des données de participation…",
+    "جارٍ تحميل بيانات المشاركة…"
+  ],
+  "Participation data unavailable.": [
+    "Données de participation indisponibles.",
+    "بيانات المشاركة غير متاحة."
+  ],
+  "Retry statistics": [
+    "Réessayer les statistiques",
+    "إعادة تحميل الإحصاءات"
+  ],
+  "Attendance rate": [
+    "Taux de présence",
+    "نسبة الحضور"
+  ],
+  "No registrations yet.": [
+    "Aucune inscription pour le moment.",
+    "لا توجد تسجيلات بعد."
+  ],
+  "Attendance rate unavailable.": [
+    "Taux de présence indisponible.",
+    "نسبة الحضور غير متاحة."
+  ],
+  "Daily attendance": [
+    "Présence par jour",
+    "الحضور اليومي"
+  ],
   "OUR ECOSYSTEM": [
     "NOTRE ÉCOSYSTÈME",
     "منظومتنا"
