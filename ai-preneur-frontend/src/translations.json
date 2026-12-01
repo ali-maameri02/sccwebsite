@@ -926,5 +926,37 @@
   "Shared vision": [
     "Vision commune",
     "رؤية مشتركة"
+  ],
+  "Built by students. Driven by innovation.": [
+    "Créé par des étudiants. Porté par l’innovation.",
+    "بأيدي الطلبة. بروح الابتكار."
+  ],
+  "Program dates": [
+    "Dates du programme",
+    "تواريخ البرنامج"
+  ],
+  "Start time": [
+    "Début",
+    "البداية"
+  ],
+  "End time / duration": [
+    "Fin / durée",
+    "النهاية / المدة"
+  ],
+  "Time to be announced": [
+    "Horaire à annoncer",
+    "سيُعلن التوقيت لاحقًا"
+  ],
+  "Loading program…": [
+    "Chargement du programme…",
+    "جارٍ تحميل البرنامج…"
+  ],
+  "End time": [
+    "Fin",
+    "النهاية"
+  ],
+  "Duration": [
+    "Durée",
+    "المدة"
   ]
 }

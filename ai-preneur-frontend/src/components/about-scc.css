@@ -1,0 +1,106 @@
+/* Organizer editorial layout. Official SCC artwork is displayed without effects. */
+.about-scc {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  padding-block: var(--space-12);
+}
+.about-scc-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  width: min(1180px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.about-scc-story { min-width: 0; }
+.about-scc-kicker {
+  color: var(--color-link);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: .08em;
+  line-height: 1.5;
+  margin: 0 0 var(--space-3);
+}
+.about-scc .about-scc-story > .about-scc-title {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: 0 0 var(--space-5);
+}
+.about-scc-lead {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: var(--leading-body);
+  margin: 0 0 var(--space-3);
+}
+.about-scc-description {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  margin: 0;
+}
+.about-scc-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: var(--space-6) 0 0;
+}
+.about-scc-values > div {
+  min-width: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+  padding-block-start: var(--space-4);
+}
+.about-scc-values dt { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); align-items: baseline; gap: var(--space-2); font-size: var(--text-base); font-weight: var(--weight-medium); }
+.about-scc-values dt > span[aria-hidden] { flex-shrink: 0; color: var(--color-link); font-family: var(--font-latin); font-size: var(--text-xs); }
+.about-scc-value-title { min-width: 0; }
+.about-scc-values dd { margin: var(--space-2) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.6; }
+.about-scc-identity { display: grid; justify-items: center; gap: var(--space-5); min-width: 0; margin: 0; }
+.about-scc-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  padding: var(--space-10);
+}
+.about-scc-emblem img { display: block; width: 100%; max-width: 220px; height: auto; object-fit: contain; }
+.about-scc-emblem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+  border-inline-end: var(--border-width) solid var(--color-border);
+  border-start-end-radius: 85%;
+  pointer-events: none;
+}
+.about-scc-emblem::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-block-end: var(--border-width) solid var(--brand-blue);
+  border-inline-start: var(--border-width) solid var(--brand-blue);
+  pointer-events: none;
+}
+.about-scc-identity figcaption { display: grid; gap: var(--space-1); width: min(100%, 320px); border-block-start: var(--border-width) solid var(--color-border); padding-block-start: var(--space-4); text-align: center; }
+.about-scc-identity strong { font-family: var(--font-latin); font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.about-scc-identity figcaption > span, .about-scc-identity small { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
+[dir="rtl"] .about-scc .about-scc-title, [dir="rtl"] .about-scc-kicker { letter-spacing: 0; }
+[dir="rtl"] .about-scc .about-scc-title { line-height: 1.3; }
+@media (max-width: 800px) {
+  .about-scc-shell { grid-template-columns: minmax(0, 1fr); width: calc(100% - 2 * var(--space-5)); gap: var(--space-8); }
+  .about-scc-emblem { width: min(100%, 260px); padding: var(--space-8); }
+  .about-scc-identity figcaption { width: min(100%, 300px); }
+}
+@media (max-width: 520px) {
+  .about-scc { padding-block: var(--space-8); }
+  .about-scc .about-scc-story > .about-scc-title { margin-block-end: var(--space-4); }
+  .about-scc-values { gap: var(--space-4); margin-block-start: var(--space-5); }
+  .about-scc-values dt { font-size: var(--text-sm); }
+  .about-scc-emblem { width: 220px; max-width: 100%; padding: var(--space-8); }
+  .about-scc-identity { gap: var(--space-4); }
+}

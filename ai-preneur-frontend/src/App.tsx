@@ -7,6 +7,9 @@ import { Icon } from './components/Icon'
 import { EventHeader } from './components/EventHeader'
 import { EventHero } from './components/EventHero'
 import { EventAtGlance } from './components/EventAtGlance'
+import { AboutSCC } from './components/AboutSCC'
+import { EventProgram } from './components/EventProgram'
+import { programEndKind } from './components/programSchedule'
 import './landing.css'
 
 function Logo({ dark = false }: { dark?: boolean }) {
@@ -17,7 +20,7 @@ function Logo({ dark = false }: { dark?: boolean }) {
   </button>
 }
 
-function Modal({ children, onClose, title, wide = false }: { children: React.ReactNode; onClose: () => void; title: string; wide?: boolean }) {
+function Modal({ children, onClose, title, wide = false, className = '' }: { children: React.ReactNode; onClose: () => void; title: string; wide?: boolean; className?: string }) {
   const { t } = usePreferences()
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -29,7 +32,7 @@ function Modal({ children, onClose, title, wide = false }: { children: React.Rea
     dialog.current?.close()
     onClose()
   }
-  return <dialog ref={dialog} className={`modal ${wide ? 'modal-wide' : ''}`} aria-label={title}
+  return <dialog ref={dialog} className={`modal ${wide ? 'modal-wide' : ''} ${className}`} aria-label={title}
     onCancel={e => { e.preventDefault(); dismiss() }}
     onClick={e => { if (e.target === e.currentTarget) dismiss() }}>
     <div className="modal-content">
@@ -282,48 +285,6 @@ function SpeakerLinks({ profile }: { profile: Speaker }) {
   </div>
 }
 
-function ProgramCards({ items, speakers, cover, onSelect }: {
-  items: ProgramItem[]; speakers: Map<number, Speaker>; cover?: string; onSelect: (item: ProgramItem) => void
-}) {
-  const { t, language } = usePreferences()
-  const track = useRef<HTMLDivElement>(null)
-  function move(direction: number) {
-    const element = track.current
-    const card = element?.firstElementChild
-    if (element && card) element.scrollBy({
-      left: (language === 'ar' ? -direction : direction) * (card.getBoundingClientRect().width + (parseFloat(getComputedStyle(element).columnGap) || 0)),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    })
-  }
-  if (!items.length) return <p className="program-empty">{t("No sessions are scheduled for this day.")}</p>
-  return <>
-    {items.length > 1 && <div className="program-controls">
-      <button onClick={() => move(-1)}>{t("Previous")}</button><button onClick={() => move(1)}>{t("Next")}</button>
-    </div>}
-    <div className="program-track" ref={track} tabIndex={0} role="region" aria-label={t("Sessions for the selected day")}>
-      {items.map(item => {
-        const profiles = (item.speakers ?? []).flatMap(id => speakers.get(id) ?? [])
-        const hackathonCover = item.type.toLowerCase() === 'hackathon' ? cover : undefined
-        return <article className="program-card-slot" key={item.id}>
-          <button className="program-card" onClick={() => onSelect(item)}>
-            <span className={hackathonCover ? 'program-card-art' : 'program-card-art program-card-portraits'}>
-              {hackathonCover ? <img className="portrait-image" loading="lazy" src={hackathonCover} alt="" /> :
-                profiles.slice(0, 2).map(profile => <span className="program-card-portrait" key={profile.id}><Portrait profile={profile} /></span>)}
-              {!hackathonCover && !profiles.length && <span className="program-card-symbol"><Icon name="spark" size={48} /></span>}
-            </span>
-            <span className="program-card-body">
-              <span className="program-card-meta"><span className="type">{t(item.type)}</span><bdi>{item.time}–{item.end}</bdi></span>
-              <strong>{item.title}</strong>
-              <span>{profiles.length ? profiles.map(profile => profile.name).join(' · ') : item.speaker}</span>
-              <small>{item.room}</small>
-            </span>
-          </button>
-        </article>
-      })}
-    </div>
-  </>
-}
-
 function OrganizationCard({ entry }: { entry: OrganizationLogo }) {
   const [failed, setFailed] = useState(false)
   return <div className="organization-card">
@@ -430,30 +391,9 @@ export default function App() {
 
     <EventAtGlance />
 
-    <section className="about-section" id="about">
-      <div className="section-shell about-grid">
-        <div className="about-visual">
-          <div className="scc-identity">
-            <div className="scc-orbit" aria-hidden="true" />
-            <img src={`${import.meta.env.BASE_URL}scc-mark.webp`} alt={t("Official Start Coding Club logo")} width="1081" height="981" loading="lazy" />
-          </div>
-          <div className="floating-tag"><Icon name="spark" /><span><b>{t("EST. AT UC2")}</b><small>{t("Faculty of NTIC")}</small></span></div>
-        </div>
-        <div className="about-copy"><span className="eyebrow violet">{t("MEET THE ORGANIZER")}</span><h2>{t("We code. We connect. We create.")}</h2><p className="lead">{t("Start Coding Club is a student-led community turning curiosity into capability at Université Constantine 2.")}</p><p>{t("For this third national gathering, SCC brings computer science clubs, founders, researchers and industry leaders together around one shared conviction: technology matters most when it becomes impact.")}</p>
-          <div className="mission-points"><div><b>01</b><span><strong>{t("Learn by building")}</strong><small>{t("Practical skills beyond the classroom.")}</small></span></div><div><b>02</b><span><strong>{t("Connect the ecosystem")}</strong><small>{t("Students, experts and ambitious founders.")}</small></span></div></div>
+    <AboutSCC />
 
-        </div>
-      </div>
-    </section>
-
-    <section className="program-section" id="program">
-      <div className="section-shell">
-        <div className="section-heading split"><div><span className="eyebrow lavender">{t("FOUR DAYS OF POSSIBILITY")}</span><h2>{t("The official program.")}</h2></div><p>{t("Conferences to expand your thinking. Workshops to sharpen your skills. A 48-hour national stage to test your boldest ideas.")}</p></div>
-        <div className="day-tabs">{days.map((date, i) => <button key={date} className={day === i ? 'active' : ''} aria-pressed={day === i} onClick={() => setDay(i)}>{formatDay(date, language)}</button>)}</div>
-        {event && <ProgramCards key={day} items={program.filter(item => item.day === days[day])} speakers={speakerById} cover={event.hackathon_cover} onSelect={setSession} />}
-        <div className="program-note"><Icon name="spark" /><span><strong>{t("Delegation reception:")}</strong> {t("12 December, 14:00—17:00 at the Central Restaurant, Université Constantine 2.")}</span><button disabled={!event} onClick={() => openRegistration()}>{t("Reserve your place")}</button></div>
-      </div>
-    </section>
+    <EventProgram days={days} selectedDay={day} onDayChange={setDay} items={program} speakers={speakerById} onSelect={setSession} canRegister={!!event} onRegister={() => openRegistration()} />
 
     <section className="hackathon-section" id="hackathon">
       <div className="hack-grid" aria-hidden="true" />
@@ -523,7 +463,7 @@ export default function App() {
 
     <footer><div className="footer-main"><div className="footer-brand"><Logo /><p>{t("Leading the AI revolution in entrepreneurship — Tech Startups, BankTech AI and Deep Tech.")}</p><span><Icon name="calendar" size={17} />{event ? eventDates(event, language) : '—'}</span><span><Icon name="location" size={17} />{event?.venue ?? 'Université Constantine 2 — Abdelhamid Mehri'}</span></div><div><strong>{t("EXPLORE")}</strong>{['Home','About SCC','Program','Hackathon','Live Activities', ...(hasOrganizations ? ['Event organizations'] : [])].map((x, i) => <button key={x} onClick={() => go(['home','about','program','hackathon','live','organizations'][i])}>{t(x)}</button>)}</div><div><strong>{t("PARTICIPATE")}</strong><button disabled={!event} onClick={() => openRegistration()}>{t("Register")}</button><button onClick={() => setView('checkin')}>{t("Reception check-in")}</button><button disabled={!program.length} onClick={downloadProgram}>{t("Download program")}</button><a href="/control">{t("Staff control")}</a></div><div><strong>{t("STAY CONNECTED")}</strong><a href="mailto:dascs.uc2@univ-constantine2.dz">dascs.uc2@univ-constantine2.dz</a></div></div><div className="footer-bottom"><span>{t("© 2026 Start Coding Club. All rights reserved.")}</span><span>{t("Under the Ministry of Higher Education & Scientific Research")}</span></div></footer>
 
-    {session && <Modal title={session.title} onClose={() => setSession(null)}><span className={`type type-${session.type.toLowerCase()}`}>{t(session.type)}</span><h2>{session.title}</h2><p className="modal-lead">{session.desc}</p><div className="modal-details"><div><Icon name="clock" /><span><small>{t("TIME")}</small><strong>{session.time}—{session.end}</strong></span></div><div><Icon name="location" /><span><small>{t("LOCATION")}</small><strong>{session.room}</strong></span></div><div><Icon name="people" /><span><small>{t("HOST / SPEAKER")}</small><strong>{sessionSpeakers.map(profile => profile.name).join(' · ') || session.speaker}</strong></span></div></div>{sessionSpeakers.length > 0 && <div className="session-speakers">{sessionSpeakers.map(profile =>
+    {session && <Modal className="activity-modal" title={session.title} onClose={() => setSession(null)}><span className={`type type-${session.type.toLowerCase()}`}>{t(session.type)}</span><h2>{session.title}</h2><p className="modal-lead">{session.desc}</p><div className="modal-details"><div><Icon name="clock" /><span><small>{t("TIME")}</small><strong><bdi>{session.time || '—'}</bdi>{session.end && <>{programEndKind(session.end) === 'end' ? ' — ' : ` · ${t(programEndKind(session.end) === 'duration' ? 'Duration' : 'End time / duration')}: `}<bdi>{session.end}</bdi></>}</strong></span></div><div><Icon name="location" /><span><small>{t("LOCATION")}</small><strong>{session.room}</strong></span></div><div><Icon name="people" /><span><small>{t("HOST / SPEAKER")}</small><strong>{sessionSpeakers.map(profile => profile.name).join(' · ') || session.speaker}</strong></span></div></div>{sessionSpeakers.length > 0 && <div className="session-speakers">{sessionSpeakers.map(profile =>
       <div key={profile.id}><span className="session-avatar"><Portrait profile={profile} /></span><div><strong>{profile.name}</strong><SpeakerLinks profile={profile} /></div></div>
     )}</div>}<button className="primary full" disabled={!event} onClick={() => { setSession(null); openRegistration(sessionActivity || undefined) }}>{t(sessionActivity ? 'Register for this activity' : 'Register for AI-PRENEUR')} <Icon name="arrow" /></button></Modal>}
     {speaker && <Modal title={speaker.name} onClose={() => setSpeaker(null)} wide><div className="profile-modal"><div className="profile-avatar"><Portrait profile={speaker} /></div><div><span className="speaker-kind">{t(speaker.kind)}</span><h2>{speaker.name}</h2><p className="profile-role">{speaker.role} · {speaker.org}</p><p className="modal-lead">{speaker.bio}</p><SpeakerLinks profile={speaker} />{(featuredSession || speaker.session || speaker.time) && <div className="profile-session"><small>{t("FEATURED SESSION")}</small><strong>{featuredSession?.title || speaker.session}</strong><span><Icon name="calendar" size={17} /> {featuredSession ? <>{formatDay(featuredSession.day, language)} <bdi>{featuredSession.time}–{featuredSession.end}</bdi></> : speaker.time}</span>{featuredSession?.room && <span><Icon name="location" size={17} /> {featuredSession.room}</span>}</div>}<button className="primary" onClick={() => {
