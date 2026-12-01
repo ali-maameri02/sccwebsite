@@ -11,6 +11,7 @@ import { AboutSCC } from './components/AboutSCC'
 import { EventProgram } from './components/EventProgram'
 import { HackathonSection } from './components/HackathonSection'
 import { EventDashboard } from './components/EventDashboard'
+import { SpeakersSection } from './components/SpeakersSection'
 import { PartnersSection } from './components/PartnersSection'
 import type { StatisticsState } from './components/eventDashboardData'
 import { programEndKind } from './components/programSchedule'
@@ -227,56 +228,6 @@ function Portrait({ profile }: { profile: Speaker }) {
     : <span aria-hidden="true">{profile.initials}</span>
 }
 
-function SpeakerMemory({ speakers, sessions, onSelect }: {
-  speakers: Speaker[]; sessions: Map<number, ProgramItem>; onSelect: (speaker: Speaker) => void
-}) {
-  const { t, language } = usePreferences()
-  const viewport = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(0)
-  if (!speakers.length) return <p className="speaker-empty">{t('No speakers have been announced yet.')}</p>
-
-  function move(index: number) {
-    const element = viewport.current
-    if (element) element.scrollTo({
-      top: index * element.clientHeight,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-    })
-  }
-
-  return <div className="memory-stage">
-    <div className="speaker-memory">
-      <div className="memory-topline"><span><Icon name="people" size={17} /> {t('Speaker directory')}</span><span dir="ltr" role="status">{active + 1} / {speakers.length}</span></div>
-      <div className="memory-viewport" ref={viewport} tabIndex={0} role="region" aria-label={t('Speaker directory')}
-        onScroll={e => setActive(Math.min(speakers.length - 1, Math.round(e.currentTarget.scrollTop / e.currentTarget.clientHeight)))}>
-        {speakers.map(profile => {
-          const session = sessions.get(profile.id)
-          return <article className="memory-slide" key={profile.id}>
-            <div className="memory-portrait"><Portrait profile={profile} /></div>
-            <div className="memory-copy">
-              {profile.kind && <span className="speaker-kind">{t(profile.kind)}</span>}
-              <h3>{profile.name}</h3>
-              <p>{[profile.role, profile.org].filter(Boolean).join(' · ')}</p>
-              {(session || profile.session || profile.time) && <div className="memory-session">
-                <strong>{session?.title || profile.session}</strong>
-                <span><Icon name="clock" size={16} />{session ? <>{formatDay(session.day, language)} <bdi>{session.time}–{session.end}</bdi></> : profile.time}</span>
-                {session?.room && <span><Icon name="location" size={16} />{session.room}</span>}
-              </div>}
-              <button className="memory-profile" onClick={() => onSelect(profile)}>{t('View speaker profile')} <Icon name="arrow" size={17} /></button>
-            </div>
-          </article>
-        })}
-      </div>
-      <div className="memory-footer">
-        <div className="memory-contacts" aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <i key={index} />)}</div>
-        <div className="memory-buttons">
-          <button type="button" disabled={active === 0} onClick={() => move(active - 1)} aria-label={t('Previous')}>↑</button>
-          <button type="button" disabled={active === speakers.length - 1} onClick={() => move(active + 1)} aria-label={t('Next')}>↓</button>
-        </div>
-      </div>
-    </div>
-  </div>
-}
-
 function SpeakerLinks({ profile }: { profile: Speaker }) {
   const { t } = usePreferences()
   const links = [
@@ -365,12 +316,7 @@ export default function App() {
 
     <EventDashboard event={event} days={days} program={program} speakers={speakerById} now={now} statistics={statistics} eventLoadError={!!loadError} onSelect={setSession} onRetry={refreshStats} />
 
-    <section className="guests-section" id="guests">
-      <div className="section-shell">
-        <div className="section-heading"><h2>{t('Meet the speakers')}</h2><p>{t('Scroll inside the card to browse speakers. Select a profile for session details.')}</p></div>
-        <SpeakerMemory speakers={speakers} sessions={speakerSessions} onSelect={setSpeaker} />
-      </div>
-    </section>
+    <SpeakersSection speakers={speakers} sessions={speakerSessions} onSelect={setSpeaker} loading={!event && !loadError} error={!!loadError} />
 
     {event && hasOrganizations && <PartnersSection event={event} />}
 
