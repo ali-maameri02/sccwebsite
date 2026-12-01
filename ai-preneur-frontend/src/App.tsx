@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import QR from 'qrcode'
 import { PreferenceControls, usePreferences } from './preferences'
 import { eventApi, eventDates, eventDays, fields, formatDay } from './event'
-import type { Access, CheckInResult, EventInfo, Pass, OrganizationLogo, ProgramItem, Speaker, Stats } from './event'
+import type { Access, CheckInResult, EventInfo, Pass, ProgramItem, Speaker, Stats } from './event'
 import { Icon } from './components/Icon'
 import { EventHeader } from './components/EventHeader'
 import { EventHero } from './components/EventHero'
@@ -10,6 +10,7 @@ import { EventAtGlance } from './components/EventAtGlance'
 import { AboutSCC } from './components/AboutSCC'
 import { EventProgram } from './components/EventProgram'
 import { HackathonSection } from './components/HackathonSection'
+import { PartnersSection } from './components/PartnersSection'
 import { programEndKind } from './components/programSchedule'
 import './landing.css'
 
@@ -286,39 +287,6 @@ function SpeakerLinks({ profile }: { profile: Speaker }) {
   </div>
 }
 
-function OrganizationCard({ entry }: { entry: OrganizationLogo }) {
-  const [failed, setFailed] = useState(false)
-  return <div className="organization-card">
-    {entry.logo && !failed && <img src={entry.logo} alt="" loading="lazy" onError={() => setFailed(true)} />}
-    <span dir="auto">{entry.name}</span>
-  </div>
-}
-
-function EventOrganizations({ event }: { event: EventInfo }) {
-  const { t } = usePreferences()
-  const partners = event.partner_logos ?? []
-  const clubGroups = [
-    { title: 'Guest clubs', entries: event.guest_clubs ?? [] },
-    { title: 'Participating clubs', entries: event.participating_clubs ?? [] },
-  ].filter(group => group.entries.length > 0)
-  return <section className="partners-section" id="organizations" aria-label={t('Event organizations')}>
-    {partners.length > 0 && <div className="organization-group">
-      <h2>{t('Partners')}</h2>
-      <div className="logo-marquee"><div>
-        {[false, true].map(duplicate => <div className="logo-marquee-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-          {partners.map((entry, index) => <OrganizationCard key={index} entry={entry} />)}
-        </div>)}
-      </div></div>
-    </div>}
-    {clubGroups.map(({ title, entries }) => <div className="section-shell organization-group" key={title}>
-      <h2>{t(title)}</h2>
-      <ul className="organization-grid">
-        {entries.map((entry, index) => <li key={index}><OrganizationCard entry={entry} /></li>)}
-      </ul>
-    </div>)}
-  </section>
-}
-
 export default function App() {
   const { t, language } = usePreferences()
   const [view, setView] = useState<'home' | 'register' | 'checkin'>('home')
@@ -433,7 +401,7 @@ export default function App() {
       </div>
     </section>
 
-    {event && hasOrganizations && <EventOrganizations event={event} />}
+    {event && hasOrganizations && <PartnersSection event={event} />}
 
     <section className="cta-section"><div className="cta-architecture"><i /><i /><i /><i /><i /></div><span className="eyebrow lavender">{event ? eventDates(event, language) : '—'} · {t("CONSTANTINE")}</span><h2>{t("Your next big idea starts here.")}</h2><p>{t("Four days. One ambitious national community. A new era waiting to be built.")}</p><button className="primary light-button" disabled={!event} onClick={() => openRegistration()}>{t("Register for AI-PRENEUR")} <Icon name="arrow" /></button><button className="checkin-shortcut" onClick={() => setView('checkin')}><Icon name="qr" /> {t("Already at the venue? Check in here")}</button></section>
 
