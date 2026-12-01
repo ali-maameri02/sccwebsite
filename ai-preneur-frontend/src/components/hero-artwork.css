@@ -1,0 +1,58 @@
+/* The artwork's original transparency blends directly into both page themes. */
+.hero-artwork {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  max-inline-size: 720px;
+  min-inline-size: 0;
+  justify-self: center;
+  align-self: center;
+  pointer-events: none;
+  user-select: none;
+}
+/* A faint ambient pool; the asset retains its original colors and transparency. */
+.hero-artwork::before {
+  content: '';
+  position: absolute;
+  inset: 10% 6%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, var(--brand-blue), transparent 70%);
+  opacity: .065;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .hero-artwork::before { opacity: .12; }
+
+/* Paint-only enlargement keeps the grid row and event information in place.
+   Anchor the outer edge so the image never extends beyond the page gutter. */
+@media (min-width: 1200px) {
+  .hero-artwork {
+    scale: 1.18;
+    transform-origin: right center;
+  }
+  [dir="rtl"] .hero-artwork { transform-origin: left center; }
+}
+.hero-artwork img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+/* Translation only: embedded lettering is never reflected, including in RTL. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-artwork img {
+    animation: hero-artwork-arrive 700ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+}
+@keyframes hero-artwork-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 800px) {
+  .hero-artwork { max-inline-size: 640px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-artwork img { animation: none; }
+}

@@ -3,42 +3,10 @@ import QR from 'qrcode'
 import { PreferenceControls, usePreferences } from './preferences'
 import { eventApi, eventDates, eventDays, fields, formatDay } from './event'
 import type { Access, CheckInResult, EventInfo, Pass, OrganizationLogo, ProgramItem, Speaker, Stats } from './event'
-import heroImage from './assets/ai-preneur-hero.png'
-
-type IconName =
-  | 'arrow'
-  | 'calendar'
-  | 'check'
-  | 'clock'
-  | 'close'
-  | 'download'
-  | 'location'
-  | 'mail'
-  | 'menu'
-  | 'people'
-  | 'qr'
-  | 'spark'
-  | 'ticket'
-
-const icons: Record<IconName, React.ReactNode> = {
-  arrow: <><path d="M5 12h14M14 7l5 5-5 5" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></>,
-  check: <path d="m5 12 4 4L19 6" />,
-  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-  close: <path d="m6 6 12 12M18 6 6 18" />,
-  download: <><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" /></>,
-  location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
-  mail: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></>,
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  people: <><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.75" /></>,
-  qr: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM19 14h2v7h-7v-2M17 17h4" /></>,
-  spark: <><path d="m12 3 1.4 4.6L18 9l-4.6 1.4L12 15l-1.4-4.6L6 9l4.6-1.4L12 3Z" /><path d="m19 16 .6 1.9 1.9.6-1.9.6L19 22l-.6-1.9-1.9-.6 1.9-.6L19 16Z" /></>,
-  ticket: <><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2V8Z" /><path d="M13 7v2M13 11v2M13 15v2" /></>,
-}
-
-function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  return <svg className={name === 'arrow' ? 'directional-arrow' : undefined} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[name]}</svg>
-}
+import { Icon } from './components/Icon'
+import { EventHeader } from './components/EventHeader'
+import { EventHero } from './components/EventHero'
+import './landing.css'
 
 function Logo({ dark = false }: { dark?: boolean }) {
   const { t } = usePreferences()
@@ -393,8 +361,6 @@ export default function App() {
   const [view, setView] = useState<'home' | 'register' | 'checkin'>('home')
   const [day, setDay] = useState(0)
   const [registrationActivity, setRegistrationActivity] = useState(activities[0])
-  const [menu, setMenu] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [session, setSession] = useState<ProgramItem | null>(null)
   const [speaker, setSpeaker] = useState<Speaker | null>(null)
   const [event, setEvent] = useState<EventInfo>()
@@ -447,50 +413,19 @@ export default function App() {
     window.setTimeout(() => URL.revokeObjectURL(address), 1000)
   }
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [view])
-  const go = (id: string) => { setMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }) }
+  const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }) }
   function openRegistration(activity = activities[0]) {
     setRegistrationActivity(activity)
-    setMenu(false)
     setView('register')
   }
   if (view === 'register' && event) return <Registration event={event} initialActivity={registrationActivity} onExit={() => setView('home')} onRegistered={refreshStats} />
   if (view === 'checkin') return <CheckIn onExit={() => setView('home')} onCheckedIn={refreshStats} />
   return <div className="site">
     {loadError && <p role="alert" className="load-error">{t("Event data unavailable.")} {loadError}</p>}
-    <div className="official-bar"><div><span className="official-seal">DZ</span><span><strong>{t("PEOPLE’S DEMOCRATIC REPUBLIC OF ALGERIA")}</strong><small>{t("MINISTRY OF HIGHER EDUCATION AND SCIENTIFIC RESEARCH")}</small></span></div><div className="official-institutions"><span>Université Constantine 2</span><i /> <span>{t("Faculty of NTIC")}</span></div></div>
-    <nav className={scrolled ? 'nav scrolled' : 'nav'}>
-      <Logo />
-      <div id="event-navigation" className={menu ? 'nav-links open' : 'nav-links'}>
-        {['Home','About SCC','Program','Hackathon','Guests','Live'].map((x, i) => <button key={x} onClick={() => go(['home','about','program','hackathon','guests','live'][i])}>{t(x)}</button>)}
-      </div>
-      <div className="nav-actions"><PreferenceControls /><button className="reception-link" onClick={() => setView('checkin')}><Icon name="qr" /> {t("Check in")}</button><button className="nav-register" disabled={!event} onClick={() => openRegistration()}>{t("Register")} <Icon name="arrow" size={17} /></button><button className="menu-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="event-navigation" aria-label={t("Toggle menu")}><Icon name={menu ? 'close' : 'menu'} /></button></div>
-    </nav>
-
-    <section className="hero" id="home">
-      <img src={heroImage} alt="" className="hero-image" />
-      <div className="hero-grid" /><div className="hero-noise" />
-      <div className="hero-machine" aria-hidden="true"><div className="machine-frame frame-a" /><div className="machine-frame frame-b" /><div className="glass-blade blade-a" /><div className="glass-blade blade-b" /><div className="glass-blade blade-c" /><div className="data-rail"><i /><i /><i /><i /></div></div>
-      <div className="hero-content">
-        <div className="hero-copy">
-          <span className="hero-kicker"><i /> {t("3RD NATIONAL GATHERING OF COMPUTER SCIENCE CLUBS")}</span>
-          <h1 dir="ltr"><span>AI</span>-PRENEUR</h1><h2>{t("Leading the AI revolution in entrepreneurship.")}</h2>
-          <p>{t("The era of tech startups, BankTech AI and Deep Tech — where Algeria’s next generation of technical founders gets its start.")}</p>
-          <div className="hero-actions"><button className="primary" disabled={!event} onClick={() => openRegistration()}>{t("Register now")} <Icon name="arrow" /></button><button className="ghost" onClick={() => go('program')}>{t("Explore the event")} <span>↓</span></button></div>
-        </div>
-        <div className="hero-details">
-          <div><Icon name="calendar" /><span><small>{t("FOUR PROGRAM DAYS")}</small><strong><bdi>{event ? eventDates(event, language) : '—'}</bdi></strong></span></div>
-          <div><Icon name="location" /><span><small>{t("CONSTANTINE, ALGERIA")}</small><strong>{event?.venue ?? 'Université Constantine 2'}</strong></span></div>
-        </div>
-      </div>
-      <div className="edition-stamp"><span>03</span><small>{t("EDITION")}<br />2026</small></div>
-    </section>
+    <EventHeader canRegister={!!event} onNavigate={go} onRegister={() => openRegistration()} onCheckIn={() => setView('checkin')} />
+    <EventHero event={event} onRegister={() => openRegistration()} onExplore={() => go('program')} />
 
     <section className="stats-section">
       <div className="section-shell">

@@ -854,5 +854,57 @@
   "Event organizations": [
     "Organisations de l’événement",
     "الجهات المشاركة في الملتقى"
+  ],
+  "AI-PRENEUR home": [
+    "Accueil AI-PRENEUR",
+    "الصفحة الرئيسية لـ AI-PRENEUR"
+  ],
+  "National gathering": [
+    "Rencontre nationale",
+    "الملتقى الوطني"
+  ],
+  "Main navigation": [
+    "Navigation principale",
+    "التنقل الرئيسي"
+  ],
+  "Mobile navigation": [
+    "Navigation mobile",
+    "التنقل على الهاتف"
+  ],
+  "Open navigation": [
+    "Ouvrir le menu",
+    "فتح قائمة التنقل"
+  ],
+  "Close navigation": [
+    "Fermer le menu",
+    "إغلاق قائمة التنقل"
+  ],
+  "Explore AI-PRENEUR": [
+    "Découvrir AI-PRENEUR",
+    "استكشف AI-PRENEUR"
+  ],
+  "Leading the AI Revolution in Entrepreneurship": [
+    "À la tête de la révolution de l’IA dans l’entrepreneuriat",
+    "نقود ثورة الذكاء الاصطناعي في ريادة الأعمال"
+  ],
+  "The Era of Tech-Startups, BankTech AI & Deep Tech!": [
+    "L’ère des startups technologiques, de l’IA bancaire et de la Deep Tech !",
+    "عصر الشركات الناشئة التقنية والذكاء الاصطناعي البنكي والتكنولوجيا العميقة!"
+  ],
+  "LEARN": [
+    "APPRENDRE",
+    "تعلّم"
+  ],
+  "CREATE": [
+    "CRÉER",
+    "ابتكر"
+  ],
+  "Event dates": [
+    "Dates de l’événement",
+    "تواريخ الفعالية"
+  ],
+  "Event pillars": [
+    "Les piliers de l’événement",
+    "ركائز الفعالية"
   ]
 }
