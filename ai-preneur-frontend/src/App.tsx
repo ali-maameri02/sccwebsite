@@ -6,6 +6,7 @@ import type { Access, CheckInResult, EventInfo, Pass, OrganizationLogo, ProgramI
 import { Icon } from './components/Icon'
 import { EventHeader } from './components/EventHeader'
 import { EventHero } from './components/EventHero'
+import { EventAtGlance } from './components/EventAtGlance'
 import './landing.css'
 
 function Logo({ dark = false }: { dark?: boolean }) {
@@ -427,21 +428,7 @@ export default function App() {
     <EventHeader canRegister={!!event} onNavigate={go} onRegister={() => openRegistration()} onCheckIn={() => setView('checkin')} />
     <EventHero event={event} onRegister={() => openRegistration()} onExplore={() => go('program')} />
 
-    <section className="stats-section">
-      <div className="section-shell">
-        <div className="stats-intro"><span className="eyebrow violet">{t("THE COMMUNITY IS GROWING")}</span><h2>{t("One event. Real momentum.")}</h2><p>{t("Live participation from across Algeria’s universities and technology clubs.")}</p></div>
-        <div className="stats-main">
-          <div className="stat-card violet-card"><span className="stat-icon"><Icon name="ticket" /></span><small>{t("REGISTERED PARTICIPANTS")}</small><strong>{registered?.toLocaleString(language) ?? '—'}</strong><span className="trend">{t("Confirmed registrations")}</span><div className="stat-orb" /></div>
-          <div className="stat-card dark-card"><span className="stat-icon"><Icon name="people" /></span><small>{t("VERIFIED ATTENDEES")}</small><strong>{attendees?.toLocaleString(language) ?? '—'}</strong><span className="trend">{registered ? `${Math.round((stats?.confirmed_attendees ?? 0) / registered * 100)}% ${t('attendance rate')}` : t('Attendance rate pending')}</span><div className="stat-orb" /></div>
-        </div>
-        <div className="day-progress">
-          {days.map((date, i) => {
-            const count = stats?.by_day.find(row => row.day === date)?.total ?? 0
-            return <div key={date}><span><b>{t("DAY")} {String(i + 2).padStart(2, '0')}</b><small>{formatDay(date, language)}</small></span><strong>{stats ? count : '—'} <small>{t("checked in")}</small></strong><em style={{ '--p': `${registered ? Math.min(100, count / registered * 100) : 0}%` } as React.CSSProperties} /></div>
-          })}
-        </div>
-      </div>
-    </section>
+    <EventAtGlance />
 
     <section className="about-section" id="about">
       <div className="section-shell about-grid">
@@ -503,6 +490,22 @@ export default function App() {
             {current && <div className="live-meta"><span><small>{t("SPEAKER")}</small><strong>{current.speaker}</strong></span><span><small>{t("LOCATION")}</small><strong>{current.room}</strong></span></div>}
           </div><div className="live-geometry"><i /><i /><i /><i /></div></div>
           <div className="next-card"><span className="status upcoming">{t("UP NEXT")} {next && `· ${next.time}`}</span><h3>{next?.title ?? t('No upcoming session')}</h3>{next && <><p>{next.desc}</p><span className="next-location"><Icon name="location" /> {next.room}</span><button onClick={() => setSession(next)}>{t("View activity")} <Icon name="arrow" /></button></>}</div>
+        </div>
+      </div>
+    </section>
+
+    <section className="stats-section">
+      <div className="section-shell">
+        <div className="stats-intro"><span className="eyebrow violet">{t("THE COMMUNITY IS GROWING")}</span><h2>{t("One event. Real momentum.")}</h2><p>{t("Live participation from across Algeria’s universities and technology clubs.")}</p></div>
+        <div className="stats-main">
+          <div className="stat-card violet-card"><span className="stat-icon"><Icon name="ticket" /></span><small>{t("REGISTERED PARTICIPANTS")}</small><strong>{registered?.toLocaleString(language) ?? '—'}</strong><span className="trend">{t("Confirmed registrations")}</span><div className="stat-orb" /></div>
+          <div className="stat-card dark-card"><span className="stat-icon"><Icon name="people" /></span><small>{t("VERIFIED ATTENDEES")}</small><strong>{attendees?.toLocaleString(language) ?? '—'}</strong><span className="trend">{registered ? `${Math.round((stats?.confirmed_attendees ?? 0) / registered * 100)}% ${t('attendance rate')}` : t('Attendance rate pending')}</span><div className="stat-orb" /></div>
+        </div>
+        <div className="day-progress">
+          {days.map((date, i) => {
+            const count = stats?.by_day.find(row => row.day === date)?.total ?? 0
+            return <div key={date}><span><b>{t("DAY")} {String(i + 2).padStart(2, '0')}</b><small>{formatDay(date, language)}</small></span><strong>{stats ? count : '—'} <small>{t("checked in")}</small></strong><em style={{ '--p': `${registered ? Math.min(100, count / registered * 100) : 0}%` } as React.CSSProperties} /></div>
+          })}
         </div>
       </div>
     </section>

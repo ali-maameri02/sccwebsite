@@ -1,0 +1,67 @@
+/* Scoped editorial facts: the same page surface and gutters as the approved hero. */
+.event-at-glance {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  padding-block: var(--space-6) var(--space-8);
+}
+.event-at-glance-shell {
+  width: min(1320px, calc(100% - 64px));
+  margin-inline: auto;
+  border-block-start: var(--border-width) solid var(--color-border);
+  padding-block-start: var(--space-6);
+}
+.event-at-glance > .event-at-glance-shell > .event-at-glance-heading {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.event-at-glance-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+.event-at-glance-fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-inline: var(--space-6);
+}
+.event-at-glance-fact:first-child { padding-inline-start: 0; }
+.event-at-glance-fact + .event-at-glance-fact {
+  border-inline-start: var(--border-width) solid var(--color-border);
+}
+.event-at-glance-fact dt {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.event-at-glance-fact dd {
+  order: -1;
+  align-self: flex-start;
+  margin: 0;
+  color: var(--brand-blue);
+  font-family: var(--font-latin);
+  font-size: clamp(3rem, 4.8vw, 4.5rem);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+@media (max-width: 800px) {
+  .event-at-glance-shell { width: calc(100% - 2 * var(--space-5)); }
+  .event-at-glance-fact { padding-inline: var(--space-4); }
+}
+@media (max-width: 600px) {
+  .event-at-glance { padding-block: var(--space-4) var(--space-6); }
+  .event-at-glance-shell { padding-block-start: var(--space-4); }
+  .event-at-glance > .event-at-glance-shell > .event-at-glance-heading { margin-block-end: var(--space-2); }
+  .event-at-glance-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .event-at-glance-fact { padding-block: var(--space-4); }
+  .event-at-glance-fact:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
+  .event-at-glance-fact:nth-child(n + 3) { border-block-start: var(--border-width) solid var(--color-border); }
+}
