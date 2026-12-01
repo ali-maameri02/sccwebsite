@@ -1,0 +1,53 @@
+/* Flagship competition: solid official color, finance geometry, practical information. */
+.hackathon-feature { background: var(--color-page); color: var(--color-text); font-family: var(--font-ui); padding-block: var(--space-12); }
+.hackathon-feature-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; width: min(1180px, calc(100% - 64px)); margin-inline: auto; border-block-start: var(--border-width) solid var(--color-border); padding-block-start: var(--space-10); }
+.hackathon-feature-copy, .hackathon-feature-context { min-width: 0; }
+.hackathon-feature-kicker { margin: 0 0 var(--space-4); color: var(--color-link); font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: .08em; }
+.hackathon-feature-duration { display: flex; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-5); font-family: var(--font-latin); color: var(--brand-blue); text-align: start; }
+.hackathon-feature-duration > span:first-child { font-size: clamp(6rem, 10vw, 9rem); font-weight: var(--weight-medium); letter-spacing: -.09em; line-height: .85; }
+.hackathon-feature-duration > span:last-child { font-size: 2rem; font-weight: var(--weight-medium); line-height: 1; }
+.hackathon-feature .hackathon-feature-copy > h2 { font-size: clamp(2rem, 3.3vw, 3rem); font-weight: var(--weight-medium); line-height: 1.1; letter-spacing: -.04em; margin: 0 0 var(--space-5); text-wrap: balance; }
+.hackathon-feature-description { margin: 0; color: var(--color-text-muted); font-size: var(--text-base); line-height: var(--leading-body); }
+.hackathon-feature-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-block-start: var(--space-6); }
+.hackathon-feature-actions button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); font-family: var(--font-ui); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.hackathon-feature-enter { border: var(--border-width) solid var(--brand-blue); background: var(--brand-blue); color: var(--brand-white); }
+.hackathon-feature-enter:hover:not(:disabled) { background: var(--color-action-hover); }
+.hackathon-feature-details { border: var(--border-width) solid var(--color-border); background: transparent; color: var(--color-link); }
+.hackathon-feature-details:hover:not(:disabled) { border-color: var(--color-link); }
+.hackathon-feature-actions svg { flex-shrink: 0; }
+.hackathon-feature-art { display: block; width: 100%; height: auto; margin-block-end: var(--space-6); }
+/* Illustration-only palette and consistent strokes; no layout or motion changes. */
+.hackathon-feature-art .hackathon-art-line { stroke-linejoin: round; stroke-linecap: round; }
+.hackathon-feature-art .hackathon-art-orbit { fill: var(--brand-blue); }
+.hackathon-feature-art .hackathon-art-guide { stroke: var(--color-link); stroke-width: 1; stroke-opacity: .28; }
+.hackathon-feature-art .hackathon-art-shadow { fill: var(--color-border); fill-opacity: .35; stroke: none; }
+.hackathon-feature-art .hackathon-art-surface { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.5; }
+.hackathon-feature-art .hackathon-art-plane { fill: var(--color-surface-subtle); stroke: var(--color-link); stroke-width: 1.5; }
+.hackathon-feature-art .hackathon-art-side { fill: var(--brand-navy); stroke: var(--color-link); stroke-width: 1.5; }
+.hackathon-feature-art .hackathon-art-accent, .hackathon-feature-art .hackathon-art-column { fill: var(--brand-blue); stroke: var(--brand-blue); stroke-width: 1.5; }
+.hackathon-feature-art .hackathon-art-edge { stroke: var(--brand-white); stroke-width: 1.5; stroke-opacity: .75; }
+.hackathon-feature-art .hackathon-art-detail { stroke: var(--color-link); stroke-width: 1.5; }
+.hackathon-feature-art .hackathon-art-accent + .hackathon-art-detail { stroke: var(--brand-white); }
+.hackathon-feature-art .hackathon-art-trace { stroke: var(--color-link); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hackathon-feature-art .hackathon-art-ink { stroke: var(--color-text); stroke-width: 1.5; }
+.hackathon-feature-art .hackathon-art-ai { fill: var(--color-text); font-family: var(--font-latin); font-size: 17px; font-weight: var(--weight-medium); }
+.hackathon-feature-art .hackathon-art-nodes { fill: var(--brand-blue); }
+.hackathon-feature-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); margin: 0; }
+.hackathon-feature-facts > div { min-width: 0; border-block-start: var(--border-width) solid var(--color-border); padding-block-start: var(--space-3); }
+.hackathon-feature-facts dt { margin-block-end: var(--space-2); color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.45; font-weight: var(--weight-medium); }
+.hackathon-feature-facts dd { margin: 0; font-size: var(--text-sm); line-height: 1.6; font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.hackathon-feature-time { display: block; margin-block-start: var(--space-1); color: var(--color-text-muted); font-weight: var(--weight-regular); }
+.hackathon-feature-cover { margin: var(--space-5) 0 0; }
+.hackathon-feature-cover img { display: block; max-width: 100%; max-height: 160px; width: auto; height: auto; object-fit: contain; }
+[dir="rtl"] .hackathon-feature-kicker, [dir="rtl"] .hackathon-feature .hackathon-feature-copy > h2 { letter-spacing: 0; }
+[dir="rtl"] .hackathon-feature .hackathon-feature-copy > h2 { line-height: 1.3; }
+@media (max-width: 800px) {
+  .hackathon-feature-shell { grid-template-columns: minmax(0, 1fr); width: calc(100% - 2 * var(--space-5)); gap: var(--space-6); padding-block-start: var(--space-6); }
+  .hackathon-feature-art { max-width: 480px; margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  .hackathon-feature { padding-block: var(--space-8); }
+  .hackathon-feature-duration { margin-block-end: var(--space-4); }
+  .hackathon-feature-actions { gap: var(--space-2); margin-block-start: var(--space-5); }
+  .hackathon-feature-facts { gap: var(--space-4); }
+}

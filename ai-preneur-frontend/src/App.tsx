@@ -9,6 +9,7 @@ import { EventHero } from './components/EventHero'
 import { EventAtGlance } from './components/EventAtGlance'
 import { AboutSCC } from './components/AboutSCC'
 import { EventProgram } from './components/EventProgram'
+import { HackathonSection } from './components/HackathonSection'
 import { programEndKind } from './components/programSchedule'
 import './landing.css'
 
@@ -395,32 +396,7 @@ export default function App() {
 
     <EventProgram days={days} selectedDay={day} onDayChange={setDay} items={program} speakers={speakerById} onSelect={setSession} canRegister={!!event} onRegister={() => openRegistration()} />
 
-    <section className="hackathon-section" id="hackathon">
-      <div className="hack-grid" aria-hidden="true" />
-      <div className="hack-code" aria-hidden="true"><span>MODEL.TRAIN()</span><span>DEPLOY / VALIDATE / ITERATE</span><span>BANKTECH_PROTOCOL_026</span></div>
-      <div className="section-shell hackathon-layout">
-        <div className="hackathon-copy">
-          <span className="eyebrow mint"><i /> {t("THE 48-HOUR BUILD")}</span>
-          <div className="hackathon-number">48<span>H</span></div>
-          <h2>{t("BankTech AI & Deep Tech Hackathon")}</h2>
-          <p>{t("Two builders per club. One high-stakes challenge. Forty-eight hours to turn a real banking problem into a working, defensible prototype.")}</p>
-          <div className="hackathon-actions"><button className="primary" disabled={!event} onClick={() => openRegistration(hackathon)}>{t("Enter the arena")} <Icon name="arrow" /></button><button className="hack-rules" disabled={!challenge} onClick={() => setSession(challenge ?? null)}>{t("Challenge details")}</button></div>
-        </div>
-        <div className="arena-stage">
-          <div className="arena-topline"><span>{t("LIVE BUILD ARENA")}</span><strong>{challenge && `${formatDay(challenge.day, language)} · ${challenge.time}`}</strong></div>
-          <div className="arena-visual">
-            {event?.hackathon_cover && <img className="arena-cover" src={event.hackathon_cover} alt={t("Hackathon cover")} loading="lazy" />}
-            <div className="arena-animation" aria-hidden="true">
-              <div className="arena-tower"><i /><i /><i /><i /></div>
-              <div className="arena-beam" />
-            </div>
-            <span className="arena-label label-1">{t("01 / DISCOVER")}</span><span className="arena-label label-2">{t("02 / PROTOTYPE")}</span><span className="arena-label label-3">{t("03 / DEFEND")}</span>
-          </div>
-          <div className="arena-specs"><div><small>{t("TEAM FORMAT")}</small><strong>{t("02 builders / club")}</strong></div><div><small>{t("VENUE")}</small><strong>{challenge?.room ?? t('NTIC Library Hall')}</strong></div><div><small>{t("REQUIRED")}</small><strong>{t("Laptop + student ID")}</strong></div></div>
-        </div>
-      </div>
-      <div className="hackathon-perks section-shell"><span><b>20</b> {t("National clubs")}</span><span><b>48h</b> {t("Continuous sprint")}</span><span><b>01</b> {t("Winning solution")}</span><span><b>∞</b> {t("Founder energy")}</span></div>
-    </section>
+    <HackathonSection challenge={challenge} cover={event?.hackathon_cover} canRegister={!!event} onRegister={() => openRegistration(hackathon)} onDetails={() => setSession(challenge ?? null)} />
 
     <section className="live-section" id="live">
       <div className="section-shell"><div className="live-heading"><div><span className="eyebrow mint"><i /> {t("LIVE FROM AI-PRENEUR")}</span><h2>{t("Happening now.")}</h2></div><span className="updated"><Icon name="clock" /> {t("Updated just now")}</span></div>
