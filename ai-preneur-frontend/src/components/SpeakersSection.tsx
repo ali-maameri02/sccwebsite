@@ -13,7 +13,7 @@ type SpeakersProps = {
   error: boolean
 }
 
-function SpeakerPortrait({ profile }: { profile: Speaker }) {
+export function SpeakerPortrait({ profile }: { profile: Speaker }) {
   const [failedSource, setFailedSource] = useState('')
   const photo = profile.photo?.trim()
   const initials = profile.initials?.trim() || (profile.name?.trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join('') ?? '')
