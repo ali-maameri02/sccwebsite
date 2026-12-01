@@ -67,3 +67,24 @@ export function eventSessionState(event: EventInfo | undefined, program: Program
   if (today > event.ends_on || scheduleFinished) return { state: 'completed' as const, active: [], next: undefined }
   return { state: 'between' as const, active: [], next }
 }
+
+/** Earliest recorded start on the event's opening date; never guess midnight. */
+export function eventOpeningTime(event: EventInfo | undefined, program: ProgramItem[]): number | null {
+  if (!event || !/^\d{4}-\d{2}-\d{2}$/.test(event.starts_on)) return null
+  const date = new Date(event.starts_on + 'T12:00:00Z')
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== event.starts_on) return null
+  const starts = program.filter(item => item.day === event.starts_on).map(sessionWindow)
+    .filter((row): row is NonNullable<typeof row> => row !== null).map(row => row.start)
+  return starts.length ? Math.min(...starts) : null
+}
+
+export function openingCountdown(target: number | null, now: number) {
+  if (target === null || !Number.isFinite(target) || !Number.isFinite(now)) return null
+  const totalSeconds = Math.max(0, Math.ceil((target - now) / 1000))
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor(totalSeconds % 86400 / 3600),
+    minutes: Math.floor(totalSeconds % 3600 / 60),
+    seconds: totalSeconds % 60,
+  }
+}

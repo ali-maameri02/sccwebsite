@@ -1039,6 +1039,30 @@
     "Présence par jour",
     "الحضور اليومي"
   ],
+  "Countdown to opening": [
+    "Compte à rebours avant l’ouverture",
+    "العد التنازلي للافتتاح"
+  ],
+  "Opening in": [
+    "Ouverture dans",
+    "متبقٍ على الافتتاح"
+  ],
+  "Days": [
+    "Jours",
+    "أيام"
+  ],
+  "Hours": [
+    "Heures",
+    "ساعات"
+  ],
+  "Minutes": [
+    "Minutes",
+    "دقائق"
+  ],
+  "Seconds": [
+    "Secondes",
+    "ثوانٍ"
+  ],
   "OUR ECOSYSTEM": [
     "NOTRE ÉCOSYSTÈME",
     "منظومتنا"

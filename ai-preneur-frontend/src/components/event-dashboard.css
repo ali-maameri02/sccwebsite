@@ -56,3 +56,17 @@
   .event-dashboard-days { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .event-dashboard-session-meta { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 }
+
+/* Only the pre-opening panel and metric paint change in this refinement. */
+.event-dashboard-metrics dd { color: var(--brand-blue); }
+:root[data-theme="dark"] .event-dashboard-metrics dd { color: var(--color-link); }
+.event-dashboard-countdown > p { margin: var(--space-3) 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.event-dashboard-countdown dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.event-dashboard-countdown dl > div { display: flex; flex-direction: column; min-width: 0; }
+.event-dashboard-countdown dt { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.5; overflow-wrap: anywhere; }
+.event-dashboard-countdown dd { order: -1; margin: 0 0 var(--space-1); color: var(--color-link); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+.event-dashboard-countdown > time { display: block; margin-block-start: var(--space-4); color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.5; }
+@media (max-width: 520px) {
+  .event-dashboard-countdown dl { gap: var(--space-2); }
+  .event-dashboard-countdown dt { font-size: .6875rem; }
+}

@@ -1,7 +1,7 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { formatDay, type EventInfo, type ProgramItem, type Speaker } from '../event'
 import { usePreferences } from '../preferences'
-import { attendanceProgress, dailyAttendance, eventSessionState, participationMetrics, type StatisticsState } from './eventDashboardData'
+import { attendanceProgress, dailyAttendance, eventOpeningTime, eventSessionState, openingCountdown, participationMetrics, type StatisticsState } from './eventDashboardData'
 import { programEndKind } from './programSchedule'
 import { Icon } from './Icon'
 import './event-dashboard.css'
@@ -23,10 +23,39 @@ function DashboardActivity({ item, speakers, onSelect }: { item: ProgramItem; sp
   </article>
 }
 
+function OpeningCountdown({ target, remaining }: { target: number; remaining: NonNullable<ReturnType<typeof openingCountdown>> }) {
+  const { t, language } = usePreferences()
+  const number = new Intl.NumberFormat(language, { minimumIntegerDigits: 2, useGrouping: false })
+  return <div className="event-dashboard-countdown" role="timer" aria-label={t('Countdown to opening')} aria-live="off">
+    <p>{t('Opening in')}</p>
+    <dl>{([['Days', remaining.days], ['Hours', remaining.hours], ['Minutes', remaining.minutes], ['Seconds', remaining.seconds]] as const).map(([label, value]) =>
+      <div key={label}><dt>{t(label)}</dt><dd>{number.format(value)}</dd></div>
+    )}</dl>
+    <time dateTime={new Date(target).toISOString()}>{new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Algiers', timeZoneName: 'short' }).format(new Date(target))}</time>
+  </div>
+}
+
 export function EventDashboard({ event, days, program, speakers, now, statistics, eventLoadError, onSelect, onRetry }: DashboardProps) {
   const { t, language } = usePreferences()
   const titleId = useId()
-  const state = eventSessionState(event, program, now)
+  const [countdownNow, setCountdownNow] = useState(() => now.getTime())
+  const clock = Math.max(now.getTime(), countdownNow)
+  const opening = eventOpeningTime(event, program)
+  const state = eventSessionState(event, program, new Date(clock))
+  const countingDown = state.state === 'upcoming' && opening !== null && opening > clock
+  const remaining = countingDown ? openingCountdown(opening, clock) : null
+  useEffect(() => {
+    if (!countingDown) return
+    const tick = () => setCountdownNow(Date.now())
+    tick()
+    const timer = window.setInterval(tick, 1000)
+    const syncWhenVisible = () => { if (document.visibilityState === 'visible') tick() }
+    document.addEventListener('visibilitychange', syncWhenVisible)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', syncWhenVisible)
+    }
+  }, [opening, countingDown])
   const data = statistics.status === 'ready' ? statistics.data : undefined
   const metrics = participationMetrics(data)
   const number = (value: number | null) => value === null ? '—' : value.toLocaleString(language)
@@ -37,7 +66,7 @@ export function EventDashboard({ event, days, program, speakers, now, statistics
     <div className="event-dashboard-shell">
       <header className="event-dashboard-heading"><h2 id={titleId}>{t('Follow the event in real time.')}</h2><span className="event-dashboard-state" data-active={state.state === 'ongoing'}>{t(!event && !eventLoadError ? 'Loading program…' : stateLabels[state.state])}</span></header>
       <div className="event-dashboard-sessions">
-        <section className="event-dashboard-panel"><h3>{t('Current session')}</h3>{state.active.length ? state.active.map(item => <DashboardActivity key={item.id} item={item} speakers={speakers} onSelect={onSelect} />) : <p className="event-dashboard-empty" role="status">{t(emptyLabels[state.state])}</p>}</section>
+        <section className="event-dashboard-panel"><h3>{t('Current session')}</h3>{countingDown && remaining && opening !== null ? <OpeningCountdown target={opening} remaining={remaining} /> : state.active.length ? state.active.map(item => <DashboardActivity key={item.id} item={item} speakers={speakers} onSelect={onSelect} />) : <p className="event-dashboard-empty" role="status">{t(emptyLabels[state.state])}</p>}</section>
         <section className="event-dashboard-panel"><h3>{t('Upcoming activity')}</h3>{state.next ? <DashboardActivity item={state.next} speakers={speakers} onSelect={onSelect} /> : <p className="event-dashboard-empty">{t(state.state === 'unavailable' ? emptyLabels.unavailable : state.state === 'completed' ? 'The event has concluded.' : 'No upcoming session')}</p>}</section>
       </div>
       <section className="event-dashboard-participation" aria-label={t('Participation statistics')} aria-busy={statistics.status === 'loading'}>
