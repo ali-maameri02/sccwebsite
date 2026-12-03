@@ -145,3 +145,21 @@ test('step validation keeps participation, personal details and consent separate
   assert.equal(firstRegistrationErrorStep({ non_field_errors: ['Review'] }), 2)
   assert.deepEqual(registrationErrorsForStep(validateRegistration({ profile: profiles[0] }, [activities[0]]), 0), {})
 })
+
+test('participant pass authorization fails closed for cancelled, unknown and malformed data', async () => {
+  const { pathToFileURL } = await import('node:url')
+  const { createRequire } = await import('node:module')
+  const require = createRequire(import.meta.url)
+  const source = readFileSync(new URL('../src/components/registration/passQRCode.ts', import.meta.url), 'utf8')
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } })
+  const module = await import(`data:text/javascript;base64,${Buffer.from(outputText.replace("from 'qrcode'", `from '${pathToFileURL(require.resolve('qrcode')).href}'`)).toString('base64')}`)
+  const pass = { code: '12345678-ABCD-4234-8234-123456789ABC', name: 'Test Participant', status: 'confirmed' }
+  assert.equal(module.canDisplayParticipantPass(pass), true)
+  for (const candidate of [{ ...pass, status: 'cancelled' }, { ...pass, status: 'pending' }, { ...pass, code: '' }, { ...pass, code: 'not-a-uuid' }, { ...pass, name: ' ' }]) assert.equal(module.canDisplayParticipantPass(candidate), false)
+  assert.deepEqual(module.passQROptions, { width: 672, margin: 4, errorCorrectionLevel: 'M', color: { dark: '#000000FF', light: '#FFFFFFFF' } })
+  const image = await module.generatePassQR(pass.code)
+  assert.ok(image.startsWith('data:image/png;base64,'))
+  const png = Buffer.from(image.split(',')[1], 'base64')
+  assert.equal(png.readUInt32BE(16), 672)
+  assert.equal(png.readUInt32BE(20), 672)
+})

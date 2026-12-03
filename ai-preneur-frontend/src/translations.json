@@ -1286,5 +1286,101 @@
   "Edit": [
     "Modifier",
     "تعديل"
+  ],
+  "Digital participant pass": [
+    "Pass numérique du participant",
+    "بطاقة المشارك الرقمية"
+  ],
+  "Registration QR code for reception": [
+    "QR code d’inscription à présenter à l’accueil",
+    "رمز التسجيل QR لتقديمه عند الاستقبال"
+  ],
+  "Present this QR code at reception.": [
+    "Présentez ce QR code à l’accueil.",
+    "قدّم رمز QR هذا عند الاستقبال."
+  ],
+  "Your registration is confirmed, but the QR code could not be generated. Use the readable registration code on your pass.": [
+    "Votre inscription est confirmée, mais le QR code n’a pas pu être généré. Utilisez le code d’inscription lisible sur votre pass.",
+    "تم تأكيد تسجيلك، لكن تعذّر إنشاء رمز QR. استخدم رمز التسجيل المكتوب على بطاقتك."
+  ],
+  "Generating your QR code…": [
+    "Génération de votre QR code…",
+    "جارٍ إنشاء رمز QR الخاص بك…"
+  ],
+  "Retry QR code": [
+    "Réessayer le QR code",
+    "إعادة إنشاء رمز QR"
+  ],
+  "Present this pass at reception. The reception team will confirm your attendance.": [
+    "Présentez ce pass à l’accueil. L’équipe d’accueil confirmera votre présence.",
+    "قدّم هذه البطاقة عند الاستقبال. سيؤكد فريق الاستقبال حضورك."
+  ],
+  "Registration confirmation is not attendance confirmation. Reception checks the current registration status.": [
+    "La confirmation d’inscription ne confirme pas la présence. L’accueil vérifie le statut actuel de l’inscription.",
+    "تأكيد التسجيل لا يعني تأكيد الحضور. يتحقق فريق الاستقبال من حالة التسجيل الحالية."
+  ],
+  "Registration code copied.": [
+    "Code d’inscription copié.",
+    "تم نسخ رمز التسجيل."
+  ],
+  "Could not copy the code. Select and copy the readable registration code on your pass.": [
+    "Impossible de copier le code. Sélectionnez et copiez le code d’inscription lisible sur votre pass.",
+    "تعذّر نسخ الرمز. حدّد رمز التسجيل المكتوب على بطاقتك وانسخه يدويًا."
+  ],
+  "Use your browser’s print dialog to print or save as PDF. Closing the dialog does not confirm that a file was saved.": [
+    "Utilisez la boîte de dialogue du navigateur pour imprimer ou enregistrer en PDF. Fermer cette boîte ne confirme pas l’enregistrement d’un fichier.",
+    "استخدم نافذة الطباعة في متصفحك للطباعة أو الحفظ بصيغة PDF. إغلاق النافذة لا يؤكد حفظ ملف."
+  ],
+  "Printing could not be started. Use your browser’s print menu.": [
+    "Impossible de lancer l’impression. Utilisez le menu d’impression de votre navigateur.",
+    "تعذّر بدء الطباعة. استخدم قائمة الطباعة في متصفحك."
+  ],
+  "Copying…": [
+    "Copie…",
+    "جارٍ النسخ…"
+  ],
+  "Copy registration code": [
+    "Copier le code d’inscription",
+    "نسخ رمز التسجيل"
+  ],
+  "Download QR code (PNG)": [
+    "Télécharger le QR code (PNG)",
+    "تنزيل رمز QR بصيغة PNG"
+  ],
+  "Print / Save as PDF": [
+    "Imprimer / Enregistrer en PDF",
+    "طباعة / حفظ بصيغة PDF"
+  ],
+  "QR download and printing become available when the QR code is ready. You can copy your registration code now.": [
+    "Le téléchargement et l’impression seront disponibles dès que le QR code sera prêt. Vous pouvez déjà copier votre code d’inscription.",
+    "سيتاح تنزيل رمز QR والطباعة عندما يصبح الرمز جاهزًا. يمكنك نسخ رمز التسجيل الآن."
+  ],
+  "Registration cancelled": [
+    "Inscription annulée",
+    "التسجيل ملغى"
+  ],
+  "Participant pass unavailable": [
+    "Pass participant indisponible",
+    "بطاقة المشارك غير متاحة"
+  ],
+  "Your registration has been recorded. Save your pass before leaving this page.": [
+    "Votre inscription a été enregistrée. Enregistrez votre pass avant de quitter cette page.",
+    "تم تسجيل مشاركتك. احفظ بطاقتك قبل مغادرة هذه الصفحة."
+  ],
+  "This registration is cancelled. It cannot be used for check-in.": [
+    "Cette inscription est annulée. Elle ne permet pas de confirmer une présence.",
+    "هذا التسجيل ملغى ولا يمكن استخدامه لتأكيد الحضور."
+  ],
+  "The participant pass could not be validated. Contact the event organizers before attempting another registration.": [
+    "Le pass participant n’a pas pu être validé. Contactez les organisateurs avant de tenter une nouvelle inscription.",
+    "تعذّر التحقق من بيانات بطاقة المشارك. تواصل مع منظمي الفعالية قبل محاولة التسجيل مجددًا."
+  ],
+  "Keep your pass private.": [
+    "Gardez votre pass confidentiel.",
+    "احتفظ ببطاقتك بشكل خاص."
+  ],
+  "Save the QR image, print the complete pass, or copy your registration code before leaving. This page does not email or store your pass, and cannot recover it after you leave.": [
+    "Enregistrez le QR code, imprimez le pass complet ou copiez votre code d’inscription avant de quitter la page. Cette page n’envoie pas votre pass par e-mail, ne le conserve pas et ne permet pas de le récupérer après votre départ.",
+    "احفظ صورة QR، أو اطبع البطاقة كاملة، أو انسخ رمز التسجيل قبل المغادرة. لا ترسل هذه الصفحة بطاقتك بالبريد الإلكتروني ولا تخزنها، ولا يمكنها استرجاعها بعد المغادرة."
   ]
 }

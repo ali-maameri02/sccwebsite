@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import QR from 'qrcode'
 import { ApiError, type FieldErrors } from '../../api'
 import { eventApi, formatDay, type EventInfo, type Pass } from '../../event'
 import { useEventResource } from '../../hooks/useEventResource'
@@ -36,7 +35,6 @@ export function RegistrationFlow({ event: initialEvent, initialActivity, onExit,
   const [busy, setBusy] = useState(false)
   const [uncertain, setUncertain] = useState(attempt.state === 'uncertain')
   const [pass, setPass] = useState<Pass>()
-  const [qr, setQr] = useState('')
   const [focusVersion, setFocusVersion] = useState(0)
   const focusTarget = useRef<string>(attempt.state === 'uncertain' ? 'summary' : 'heading')
   const heading = useRef<HTMLHeadingElement>(null)
@@ -97,8 +95,6 @@ export function RegistrationFlow({ event: initialEvent, initialActivity, onExit,
       if (!result || typeof result.code !== 'string' || typeof result.name !== 'string' || result.status !== 'confirmed') throw new ApiError('The server response could not be read.', 'uncertain')
       setPass(result)
       onRegistered()
-      try { setQr(await QR.toDataURL(result.code, { width: 360, margin: 2 })) }
-      catch { setError('Could not generate the QR code. Use the pass code below.') }
       attempt.finish()
     } catch (reason) {
       const unknownOutcome = !(reason instanceof ApiError) || reason.outcome === 'uncertain'
@@ -114,7 +110,7 @@ export function RegistrationFlow({ event: initialEvent, initialActivity, onExit,
     } finally { setBusy(false) }
   }
 
-  if (pass) return <RegistrationConfirmation event={event} pass={pass} qr={qr} error={error} onExit={onExit} />
+  if (pass) return <RegistrationConfirmation event={event} pass={pass} onExit={onExit} />
   return <div className="registration-journey">
     <RegistrationHeader event={event} busy={busy} onExit={onExit} />
     <main className="registration-journey-shell">
