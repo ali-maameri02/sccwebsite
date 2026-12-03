@@ -48,3 +48,21 @@ export class RegistrationAttempt {
   }
   finish(uncertain = false) { this.state = uncertain ? 'uncertain' : 'idle' }
 }
+
+export type RegistrationStep = 0 | 1 | 2
+export type RegistrationDetails = { name: string; email: string; phone: string; organization: string; club: string; student_id: string }
+export const registrationSteps = ['Participation', 'Personal details', 'Review and confirm']
+
+export function registrationStepForField(field: string): RegistrationStep {
+  if (field === 'profile' || field === 'activities') return 0
+  if (['name', 'email', 'phone', 'organization', 'club', 'student_id'].includes(field)) return 1
+  return 2
+}
+
+export function registrationErrorsForStep(errors: FieldErrors, step: RegistrationStep): FieldErrors {
+  return Object.fromEntries(Object.entries(errors).filter(([field]) => registrationStepForField(field) === step))
+}
+
+export function firstRegistrationErrorStep(errors: FieldErrors): RegistrationStep {
+  return Math.min(2, ...Object.keys(errors).map(registrationStepForField)) as RegistrationStep
+}

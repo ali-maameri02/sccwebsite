@@ -1,0 +1,125 @@
+/* Registration-only presentation. The Phase 4.2 ticket keeps its existing styles. */
+.registration-journey { min-height: 100vh; background: var(--color-page); color: var(--color-text); font-family: var(--font-ui); }
+.registration-journey *, .registration-journey *::before, .registration-journey *::after { box-sizing: border-box; }
+.registration-journey-header { background: var(--color-surface); border-block-end: var(--border-width) solid var(--color-border); }
+.registration-journey-header-shell, .registration-journey-shell { width: min(1024px, calc(100% - 64px)); margin-inline: auto; }
+.registration-journey-topline { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-5); }
+.registration-journey-brand { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.registration-journey-brand img { display: block; width: 56px; height: 56px; flex-shrink: 0; object-fit: contain; background: var(--brand-white); }
+.registration-journey-brand strong, .registration-journey-brand small { display: block; }
+.registration-journey-brand strong { font: var(--weight-bold) var(--text-base) var(--font-latin); letter-spacing: .035em; }
+.registration-journey-brand small { margin-block-start: var(--space-1); color: var(--color-text-muted); font-size: var(--text-xs); }
+.registration-journey-tools { display: flex; align-items: center; gap: var(--space-5); flex-shrink: 0; }
+.registration-journey-tools > button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-muted); font-size: var(--text-sm); text-align: start; }
+.registration-journey-tools > button:hover:not(:disabled) { color: var(--color-link); }
+.registration-journey-tools svg { flex-shrink: 0; }
+.registration-journey-tools .preference-controls :is(button, select) { min-height: 44px; }
+.registration-journey-tools .preference-controls button { width: 44px; }
+.registration-journey-event { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); padding-block: 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.6; }
+.registration-journey-event > span { display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.registration-journey-event svg { flex-shrink: 0; margin-block-start: 2px; }
+.registration-journey-event span span { overflow-wrap: anywhere; }
+.registration-journey-shell { padding-block: var(--space-10) var(--space-12); }
+.registration-journey-intro { position: relative; isolation: isolate; overflow: hidden; padding-block-end: var(--space-8); }
+.registration-journey-intro > p:first-of-type { margin: 0 0 var(--space-3); color: var(--color-link); font-size: var(--text-xs); letter-spacing: .08em; font-weight: var(--weight-medium); }
+.registration-journey-intro h1 { position: relative; max-width: 22ch; margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: var(--weight-medium); line-height: 1.15; letter-spacing: -.04em; text-wrap: balance; }
+.registration-journey-deadline { display: flex; gap: var(--space-2); align-items: flex-start; margin: var(--space-4) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.6; }
+.registration-journey-deadline svg { flex-shrink: 0; margin-block-start: 3px; }
+.registration-journey-curves { position: absolute; z-index: -1; inset-inline-end: -50px; inset-block-start: -15px; width: 300px; height: 180px; stroke: var(--brand-blue); stroke-width: 1.5; opacity: .16; pointer-events: none; }
+.registration-journey-progress { margin-block-end: var(--space-8); }
+.registration-journey-progress ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); list-style: none; padding: 0; margin: 0; }
+.registration-journey-progress li { min-width: 0; border-block-end: 2px solid var(--color-border); }
+.registration-journey-progress li[data-state="current"] { border-color: var(--brand-blue); }
+.registration-journey-progress li[data-state="complete"] { border-color: var(--color-link); }
+.registration-journey-progress button { display: flex; width: 100%; min-height: 64px; align-items: center; gap: var(--space-3); padding: 0 0 var(--space-4); background: transparent; border: 0; font-size: var(--text-sm); font-weight: var(--weight-medium); text-align: start; color: var(--color-text); line-height: 1.4; }
+.registration-journey .registration-journey-progress button:disabled { opacity: 1; cursor: default; color: var(--color-text-muted); }
+.registration-journey-step-number { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: var(--radius-sm); background: var(--color-surface-subtle); color: var(--color-link); font-size: var(--text-xs); }
+.registration-journey-progress [data-state="current"] .registration-journey-step-number { background: var(--brand-blue); color: var(--brand-white); }
+.registration-journey-panel { padding: var(--space-8); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.registration-journey-step-heading { padding-block-end: var(--space-6); }
+.registration-journey-step-heading > p:first-child { margin: 0 0 var(--space-2); color: var(--color-link); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+.registration-journey-step-heading h2 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: var(--weight-medium); line-height: 1.25; letter-spacing: -.025em; }
+.registration-journey-step-heading > p:last-child { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-text-muted); }
+.registration-journey-form[hidden] { display: none; }
+.registration-journey-form-fields { min-width: 0; border: 0; margin: 0; padding: 0; }
+.registration-journey-step-content { display: grid; gap: var(--space-6); }
+.registration-journey-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: var(--space-2); min-width: 0; color: var(--color-text); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.5; }
+.registration-journey-required { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-regular); }
+.registration-journey-field > :is(input, select, .registration-journey-help, .registration-field-error) { grid-column: 1 / -1; }
+.registration-journey-field :is(input, select) { display: block; width: 100%; min-width: 0; min-height: 48px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-page); color: var(--color-text); padding: var(--space-3); font-family: var(--font-ui); font-size: var(--text-base); font-weight: var(--weight-regular); }
+.registration-journey-help { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: var(--weight-regular); line-height: 1.6; }
+.registration-journey-activities { min-width: 0; padding: 0; margin: 0; border: 0; }
+.registration-journey-activities legend { padding: 0; margin-block-end: var(--space-2); font-size: var(--text-base); font-weight: var(--weight-medium); }
+.registration-journey-activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-block: var(--space-4) 0; }
+.registration-journey-activity { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; padding: var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-page); cursor: pointer; transition: border-color var(--motion-control); }
+.registration-journey-activity[data-selected="true"] { border-color: var(--color-link); background: var(--color-surface-subtle); }
+.registration-journey-activity:hover { border-color: var(--color-link); }
+.registration-journey-activity input, .registration-journey-consent input { width: 18px; height: 18px; flex-shrink: 0; margin: 3px 0 0; accent-color: var(--brand-blue); }
+.registration-journey-activity strong { display: block; font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.5; }
+.registration-journey-activity small { display: block; margin-block-start: var(--space-2); color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.6; }
+.registration-journey-activity .registration-journey-included { color: var(--color-link); }
+.registration-journey-club-note { display: flex; gap: var(--space-3); align-items: flex-start; margin: 0; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.6; }
+.registration-journey-club-note svg { flex-shrink: 0; margin-block-start: 2px; color: var(--color-link); }
+.registration-journey-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+.registration-journey-optional { padding-block-start: var(--space-6); border-block-start: var(--border-width) solid var(--color-border); }
+.registration-journey-review + .registration-journey-review { padding-block-start: var(--space-6); border-block-start: var(--border-width) solid var(--color-border); }
+.registration-journey-review-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); margin-block-end: var(--space-4); }
+.registration-journey-review h3 { min-width: 0; margin: 0; line-height: 1.5; font-size: var(--text-base); font-weight: var(--weight-medium); }
+.registration-journey-review-heading button { min-height: 44px; padding: var(--space-2) 0; background: transparent; border: 0; color: var(--color-link); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: .25em; text-align: start; white-space: nowrap; }
+.registration-journey-review dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); margin: 0; }
+.registration-journey-review dl > div { min-width: 0; }
+.registration-journey-review dt { color: var(--color-text-muted); font-size: var(--text-xs); }
+.registration-journey-review dd { margin: var(--space-2) 0 0; font-size: var(--text-sm); line-height: 1.6; overflow-wrap: anywhere; text-align: start; }
+.registration-journey-review ul { margin: 0; padding-inline-start: var(--space-4); }
+.registration-journey-review li + li { margin-block-start: var(--space-2); }
+.registration-journey-consent { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); line-height: 1.7; cursor: pointer; min-height: 44px; }
+.registration-journey-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-4); margin-block-start: var(--space-8); padding-block-start: var(--space-5); border-block-start: var(--border-width) solid var(--color-border); }
+.registration-journey-primary, .registration-journey-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: 48px; padding: var(--space-3) var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.5; text-decoration: none; }
+.registration-journey-primary { background: var(--color-action); color: var(--color-on-action); border-color: transparent; }
+.registration-journey-primary:hover:not(:disabled) { background: var(--color-action-hover); }
+.registration-journey-secondary { background: var(--color-surface); color: var(--color-link); }
+.registration-journey-secondary:hover:not(:disabled) { background: var(--color-surface-subtle); }
+.registration-journey-actions > .registration-journey-secondary { margin-inline-end: auto; }
+.registration-journey-actions > .registration-journey-secondary svg { transform: scaleX(-1); }
+.registration-journey-actions svg { flex-shrink: 0; }
+.registration-journey-status { padding: var(--space-4); margin-block: 0 var(--space-5); background: var(--color-surface-subtle); border-inline-start: 2px solid var(--color-link); color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7; }
+.registration-journey-status p { margin-block: 0 var(--space-3); }
+.registration-journey [aria-invalid="true"] { border-color: var(--color-error); }
+.registration-journey :is(button, input, select, [tabindex]):focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.registration-journey-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+[dir="rtl"] .registration-journey :is(h1, h2), [dir="rtl"] .registration-journey-intro > p:first-of-type { letter-spacing: 0; }
+[dir="rtl"] .registration-journey :is(h1, h2) { line-height: 1.4; }
+[dir="rtl"] .registration-journey-curves, [dir="rtl"] .registration-journey-primary svg { transform: scaleX(-1); }
+[dir="rtl"] .registration-journey-actions > .registration-journey-secondary svg { transform: none; }
+@media (min-width: 801px) {
+  .registration-journey-field, .registration-journey-step-heading > p:last-child, .registration-journey-review dd { font-size: var(--text-base); }
+  .registration-journey-activity small, .registration-journey-required, .registration-journey-review dt { font-size: var(--text-sm); }
+}
+@media (max-width: 800px) {
+  .registration-journey-header-shell, .registration-journey-shell { width: calc(100% - 2 * var(--space-5)); }
+  .registration-journey-panel { padding: var(--space-6); }
+}
+@media (max-width: 600px) {
+  .registration-journey-topline { flex-wrap: wrap; gap: var(--space-3); padding-block: var(--space-4); }
+  .registration-journey-tools { width: 100%; justify-content: space-between; gap: var(--space-3); }
+  .registration-journey-tools > button { max-width: 140px; font-size: var(--text-xs); }
+  .registration-journey-tools .preference-controls select { width: 64px; }
+  .registration-journey-event { flex-direction: column; gap: var(--space-2); padding-block-end: var(--space-3); }
+  .registration-journey-shell { padding-block-start: var(--space-4); }
+  .registration-journey-intro { padding-block-end: var(--space-6); }
+  .registration-journey-intro > p:first-of-type { margin-block-end: var(--space-2); }
+  .registration-journey-deadline { margin-block-start: var(--space-3); }
+  .registration-journey-progress { margin-block-end: var(--space-6); }
+  .registration-journey-progress ol { gap: var(--space-3); }
+  .registration-journey-progress button { flex-direction: column; align-items: flex-start; gap: var(--space-2); min-height: 88px; font-size: var(--text-xs); }
+  .registration-journey-step-number { width: 32px; height: 32px; }
+  .registration-journey-panel { padding: var(--space-4); }
+  .registration-journey-activity-grid, .registration-journey-fields, .registration-journey-review dl { grid-template-columns: minmax(0, 1fr); }
+  .registration-journey-activity { padding: var(--space-4); }
+  .registration-journey-actions { flex-direction: column-reverse; align-items: stretch; gap: var(--space-3); }
+  .registration-journey-actions > .registration-journey-secondary { margin-inline-end: 0; }
+  .registration-journey-primary, .registration-journey-secondary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .registration-journey * { transition: none; }
+}

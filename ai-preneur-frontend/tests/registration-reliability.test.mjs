@@ -130,3 +130,18 @@ test('synchronous submission lock blocks rapid duplicates and remains locked aft
   assert.equal(attempt.begin(), false)
   assert.equal(attempt.state, 'uncertain')
 })
+
+test('step validation keeps participation, personal details and consent separate', async () => {
+  const { validateRegistration, registrationErrorsForStep, registrationStepForField, firstRegistrationErrorStep, activities, profiles } = await sourceModule('registration')
+  const errors = validateRegistration({ profile: profiles[0] }, [])
+  assert.deepEqual(Object.keys(registrationErrorsForStep(errors, 0)), ['activities'])
+  assert.deepEqual(Object.keys(registrationErrorsForStep(errors, 1)), ['name', 'email', 'phone', 'organization'])
+  assert.deepEqual(Object.keys(registrationErrorsForStep(errors, 2)), ['consent'])
+  assert.equal(registrationStepForField('club'), 1)
+  assert.equal(registrationStepForField('student_id'), 1)
+  assert.equal(registrationStepForField('non_field_errors'), 2)
+  assert.equal(firstRegistrationErrorStep({ email: ['Invalid'], profile: ['Invalid'] }), 0)
+  assert.equal(firstRegistrationErrorStep({ email: ['Invalid'], consent: ['Required'] }), 1)
+  assert.equal(firstRegistrationErrorStep({ non_field_errors: ['Review'] }), 2)
+  assert.deepEqual(registrationErrorsForStep(validateRegistration({ profile: profiles[0] }, [activities[0]]), 0), {})
+})

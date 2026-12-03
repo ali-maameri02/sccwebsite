@@ -1182,5 +1182,109 @@
   "Enter a valid email address.": [
     "Saisissez une adresse e-mail valide.",
     "أدخل عنوان بريد إلكتروني صحيحًا."
+  ],
+  "Registration": [
+    "Inscription",
+    "التسجيل"
+  ],
+  "Registration progress": [
+    "Progression de l’inscription",
+    "مراحل التسجيل"
+  ],
+  "Participation": [
+    "Participation",
+    "المشاركة"
+  ],
+  "Personal details": [
+    "Informations personnelles",
+    "البيانات الشخصية"
+  ],
+  "Review and confirm": [
+    "Vérification et confirmation",
+    "المراجعة والتأكيد"
+  ],
+  "Completed": [
+    "Terminé",
+    "مكتمل"
+  ],
+  "Required": [
+    "Obligatoire",
+    "مطلوب"
+  ],
+  "Optional": [
+    "Facultatif",
+    "اختياري"
+  ],
+  "Step": [
+    "Étape",
+    "الخطوة"
+  ],
+  "Tell us how you would like to take part.": [
+    "Indiquez comment vous souhaitez participer.",
+    "حدّد كيف ترغب في المشاركة."
+  ],
+  "Add the details needed for your event registration.": [
+    "Renseignez les informations nécessaires à votre inscription.",
+    "أدخل البيانات اللازمة للتسجيل في الفعالية."
+  ],
+  "Check your details and selections before sending your registration.": [
+    "Vérifiez vos informations et vos choix avant d’envoyer votre inscription.",
+    "راجع بياناتك واختياراتك قبل إرسال التسجيل."
+  ],
+  "Choose the profile that best describes your participation.": [
+    "Choisissez le profil qui correspond le mieux à votre participation.",
+    "اختر الصفة التي تصف مشاركتك بشكل أفضل."
+  ],
+  "Select at least one category. Your selection from the event page is kept.": [
+    "Sélectionnez au moins une catégorie. Votre choix sur la page de l’événement est conservé.",
+    "اختر فئة واحدة على الأقل. يتم الاحتفاظ باختيارك من صفحة الفعالية."
+  ],
+  "General event participation category.": [
+    "Catégorie de participation générale à l’événement.",
+    "فئة المشاركة العامة في الفعالية."
+  ],
+  "Conference and exhibition participation category.": [
+    "Catégorie de participation aux conférences et à l’exposition.",
+    "فئة المشاركة في المؤتمرات والمعرض."
+  ],
+  "Workshop participation category. Individual sessions are not selected in this form.": [
+    "Catégorie de participation aux ateliers. Ce formulaire ne permet pas de choisir une séance individuelle.",
+    "فئة المشاركة في الورشات. لا يتم اختيار جلسات محددة في هذه الاستمارة."
+  ],
+  "Hackathon participation category. A computer science club is required.": [
+    "Catégorie de participation au Hackathon. Un club d’informatique est requis.",
+    "فئة المشاركة في الهاكاثون. يلزم الانتماء إلى نادٍ للإعلام الآلي."
+  ],
+  "Required for your participation profile": [
+    "Requis pour votre profil de participation",
+    "مطلوب لصفة مشاركتك"
+  ],
+  "A computer science club is required for this selection. You will enter it in the next step.": [
+    "Un club d’informatique est requis pour ce choix. Vous le renseignerez à l’étape suivante.",
+    "يتطلب هذا الاختيار اسم نادي الإعلام الآلي. ستُدخله في الخطوة التالية."
+  ],
+  "Your selected profile or activities require a computer science club.": [
+    "Le profil ou les activités choisis nécessitent un club d’informatique.",
+    "تتطلب صفة المشاركة أو الأنشطة المختارة اسم نادي الإعلام الآلي."
+  ],
+  "Edit participation": [
+    "Modifier la participation",
+    "تعديل المشاركة"
+  ],
+  "Edit personal details": [
+    "Modifier les informations personnelles",
+    "تعديل البيانات الشخصية"
+  ],
+  "Continue to personal details": [
+    "Continuer vers les informations personnelles",
+    "المتابعة إلى البيانات الشخصية"
+  ],
+  "Continue to review": [
+    "Continuer vers la vérification",
+    "المتابعة إلى المراجعة"
+  ],
+  "Edit": [
+    "Modifier",
+    "تعديل"
   ]
 }
