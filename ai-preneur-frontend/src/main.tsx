@@ -8,6 +8,6 @@ import { PreferencesProvider } from './preferences'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {window.location.pathname.replace(/\/$/,'') === '/control' ? <Control /> : <PreferencesProvider><App /></PreferencesProvider>}
+    {window.location.pathname.replace(/\/$/,'') === '/control' ? <PreferencesProvider><Control /></PreferencesProvider> : <PreferencesProvider><App /></PreferencesProvider>}
   </React.StrictMode>,
 )

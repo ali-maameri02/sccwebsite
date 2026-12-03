@@ -1,0 +1,106 @@
+/* Reception-only styling; other staff management panels retain their layout. */
+.control-page .control-header { gap: var(--space-3); min-height: 76px; height: auto; padding-block: var(--space-3); flex-wrap: wrap; }
+.control-header .preference-controls :is(button, select) { min-height: 44px; }
+.control-header .preference-controls button { width: 44px; }
+.control-header > .text-button { min-height: 44px; font-size: var(--text-sm); }
+.reception-workspace { margin-block: var(--space-6); padding: var(--space-6); background: var(--color-surface); color: var(--color-text); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); font-family: var(--font-ui); }
+.reception-heading > p:first-child { margin: 0 0 var(--space-2); color: var(--color-link); font-size: var(--text-xs); letter-spacing: .08em; }
+.reception-workspace h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: -.03em; }
+.reception-workspace h3 { margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: var(--weight-medium); line-height: 1.4; }
+.reception-workspace h4 { font-size: var(--text-base); font-weight: var(--weight-medium); }
+.reception-workspace p { font-size: var(--text-sm); line-height: 1.7; margin-block: var(--space-3); }
+.reception-heading > p:last-child, .reception-camera > p, .reception-help { color: var(--color-text-muted); }
+.reception-day { margin-block: var(--space-6); padding: var(--space-5); background: var(--color-surface-subtle); border-inline-start: 3px solid var(--color-link); }
+.reception-day > strong { display: block; margin-block-start: var(--space-4); color: var(--color-text); font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.reception-day p { color: var(--color-text-muted); }
+.reception-workspace label { display: grid; gap: var(--space-2); font-size: var(--text-sm); line-height: 1.5; min-width: 0; }
+.reception-workspace :is(input, select) { min-width: 0; width: 100%; min-height: 48px; padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text); background: var(--color-page); font: var(--text-base) var(--font-ui); }
+.reception-day label { max-width: 32rem; }
+.reception-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.reception-grid > * { min-width: 0; }
+.reception-camera-view { position: relative; overflow: hidden; width: 100%; min-width: 0; aspect-ratio: 16 / 10; background: var(--brand-navy); color: var(--brand-white); border-radius: var(--radius-sm); display: grid; place-items: center; }
+.reception-camera-view video { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+.reception-camera-view > span { z-index: 1; padding: var(--space-4); text-align: center; font-size: var(--text-sm); }
+.reception-camera-view:not([data-camera-state="scanning"]) video { visibility: hidden; }
+.reception-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-4); }
+.reception-primary, .reception-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-ui); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.5; text-align: center; }
+.reception-primary { background: var(--color-action); color: var(--color-on-action); border-color: transparent; }
+.reception-primary:hover:not(:disabled) { background: var(--color-action-hover); }
+.reception-secondary { background: var(--color-surface); color: var(--color-link); }
+.reception-secondary:hover:not(:disabled) { background: var(--color-surface-subtle); }
+.reception-workspace button:disabled { cursor: not-allowed; opacity: .55; }
+.reception-manual { display: grid; gap: var(--space-3); margin-block-start: var(--space-6); padding-block-start: var(--space-5); border-block-start: var(--border-width) solid var(--color-border); }
+.reception-preview { padding: var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); }
+.reception-preview > button { margin-block: var(--space-2); margin-inline-end: var(--space-2); }
+.reception-status { padding-block-end: var(--space-3); }
+.reception-status[data-phase="error"], .reception-status[data-phase="uncertain"] { color: var(--color-error); }
+.reception-status[data-phase="recorded"] h3 { color: var(--color-success); }
+.reception-preview dl { display: grid; gap: var(--space-4); margin: var(--space-4) 0; }
+.reception-preview dt { color: var(--color-text-muted); font-size: var(--text-xs); }
+.reception-preview dd { margin: var(--space-2) 0 0; font-size: var(--text-base); overflow-wrap: anywhere; }
+.reception-preview dl > div:first-child dd { font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.reception-result-day { padding-block: var(--space-3); border-block: var(--border-width) solid var(--color-border); }
+.reception-overview { margin-block-start: var(--space-8); padding-block-start: var(--space-6); border-block-start: var(--border-width) solid var(--color-border); }
+.reception-section-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.reception-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-block: var(--space-5); }
+.reception-metrics > div { border-inline-start: var(--border-width) solid var(--color-border); padding-inline-start: var(--space-4); }
+.reception-metrics span, .reception-metrics strong { display: block; }
+.reception-metrics span { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.6; }
+.reception-metrics strong { color: var(--color-link); font-size: 2rem; font-weight: var(--weight-medium); margin-block-start: var(--space-2); }
+.reception-recent { padding: 0; margin: 0; list-style: none; }
+.reception-recent li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); border-block-end: var(--border-width) solid var(--color-border); font-size: var(--text-sm); }
+.reception-recent li > span { min-width: 0; overflow-wrap: anywhere; }
+.reception-recent time { color: var(--color-text-muted); flex-shrink: 0; }
+.reception-walkin { margin-block-start: var(--space-6); padding-block-start: var(--space-5); border-block-start: var(--border-width) solid var(--color-border); }
+.reception-walkin summary { cursor: pointer; color: var(--color-link); min-height: 44px; padding-block: var(--space-3); font-size: var(--text-base); }
+.reception-walkin fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.reception-walkin fieldset > button { align-self: end; }
+.reception-workspace :is(button, input, select, summary, [tabindex]):focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+[dir="rtl"] .reception-heading > p:first-child, [dir="rtl"] .reception-workspace h2 { letter-spacing: 0; }
+@media (max-width: 760px) {
+  .reception-workspace { padding: var(--space-4); }
+  .reception-grid { grid-template-columns: minmax(0, 1fr); }
+  .reception-day, .reception-preview { padding: var(--space-4); }
+  .reception-section-heading { align-items: flex-start; flex-direction: column; }
+  .reception-walkin fieldset { grid-template-columns: minmax(0, 1fr); }
+  .reception-preview > button { width: 100%; margin-inline-end: 0; }
+}
+
+/* Result text and symbols distinguish outcomes independently of color. */
+.reception-status-heading { display: flex; gap: var(--space-3); align-items: flex-start; }
+.reception-status-heading h3 { margin: 0; }
+.reception-status-icon { display: grid; place-items: center; flex: 0 0 32px; min-height: 32px; border: 1px solid currentColor; border-radius: 50%; font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1; }
+.reception-preview[data-result="success"] .reception-status { color: var(--color-success); }
+.reception-preview[data-result="duplicate"] .reception-status { color: var(--color-link); }
+.reception-preview[data-result="error"] .reception-status { color: var(--color-error); }
+.reception-preview[data-result="warning"] .reception-status { color: var(--color-error); }
+.reception-preview[data-result="duplicate"] .reception-status h3 { color: inherit; }
+.reception-preview[data-result="success"] { border-inline-start: 3px solid var(--color-success); }
+.reception-preview[data-result="error"] { border-inline-start: 3px solid var(--color-error); }
+.reception-preview[data-result="duplicate"] { border-inline-start: 3px solid var(--color-link); }
+.reception-camera-state { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); }
+.reception-camera-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.reception-camera-state[data-state="scanning"] { color: var(--color-link); }
+.reception-camera-state[data-state="error"] { color: var(--color-error); }
+.reception-scan-frame { position: absolute; width: 48%; aspect-ratio: 1; pointer-events: none; color: var(--brand-blue); opacity: .45; }
+.reception-scan-frame i { position: absolute; width: 24px; height: 24px; border: 2px solid currentColor; }
+.reception-scan-frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.reception-scan-frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.reception-scan-frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.reception-scan-frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.reception-camera-view[data-camera-state="scanning"] .reception-scan-frame { opacity: 1; }
+.reception-camera-view[data-camera-state="error"] .reception-scan-frame { display: none; }
+@media (max-width: 760px) {
+  .reception-workspace { margin-block: var(--space-4); }
+  .reception-heading > p:last-child { margin-block: var(--space-2); }
+  .reception-day { margin-block: var(--space-4); padding-block: var(--space-3); }
+  .reception-day > strong { margin-block-start: var(--space-2); }
+  .reception-day p { margin-block-end: 0; }
+  .reception-grid { gap: var(--space-4); }
+  .reception-camera-view { aspect-ratio: 16 / 8; }
+  .reception-buttons { margin-block: var(--space-3); gap: var(--space-2); }
+  .reception-manual { margin-block-start: var(--space-4); padding-block-start: var(--space-3); }
+  .reception-preview { scroll-margin-block: var(--space-4); }
+  .reception-preview dl { gap: var(--space-3); }
+  .reception-overview { margin-block-start: var(--space-5); padding-block-start: var(--space-4); }
+}

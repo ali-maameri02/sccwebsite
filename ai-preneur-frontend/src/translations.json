@@ -1382,5 +1382,345 @@
   "Save the QR image, print the complete pass, or copy your registration code before leaving. This page does not email or store your pass, and cannot recover it after you leave.": [
     "Enregistrez le QR code, imprimez le pass complet ou copiez votre code d’inscription avant de quitter la page. Cette page n’envoie pas votre pass par e-mail, ne le conserve pas et ne permet pas de le récupérer après votre départ.",
     "احفظ صورة QR، أو اطبع البطاقة كاملة، أو انسخ رمز التسجيل قبل المغادرة. لا ترسل هذه الصفحة بطاقتك بالبريد الإلكتروني ولا تخزنها، ولا يمكنها استرجاعها بعد المغادرة."
+  ],
+  "A decoded QR is not proof of a valid registration. No attendance is recorded until you confirm.": [
+    "Un QR décodé ne prouve pas la validité de l’inscription. Aucune présence n’est enregistrée avant votre confirmation.",
+    "قراءة رمز QR لا تثبت صحة التسجيل. لا يُسجَّل الحضور حتى تؤكده."
+  ],
+  "Already checked in": [
+    "Présence déjà enregistrée",
+    "تم تسجيل الحضور مسبقًا"
+  ],
+  "Attendance for this day is verified in the latest participant record.": [
+    "La présence pour cette date figure dans le dernier dossier du participant.",
+    "تم التحقق من حضور هذا اليوم في أحدث سجل للمشارك."
+  ],
+  "Attendance outcome unknown.": [
+    "Résultat du pointage incertain.",
+    "نتيجة تسجيل الحضور غير مؤكدة."
+  ],
+  "Attendance outcome unknown. Check the latest participant record before another attempt.": [
+    "Résultat du pointage incertain. Vérifiez le dernier dossier du participant avant toute nouvelle tentative.",
+    "نتيجة تسجيل الحضور غير مؤكدة. تحقّق من أحدث سجل للمشارك قبل أي محاولة أخرى."
+  ],
+  "Attendance overview could not be refreshed. Previous values may be out of date.": [
+    "Impossible d’actualiser le bilan des présences. Les valeurs précédentes peuvent être obsolètes.",
+    "تعذّر تحديث ملخص الحضور. قد تكون القيم السابقة غير محدّثة."
+  ],
+  "Attendance recorded": [
+    "Présence enregistrée",
+    "تم تسجيل الحضور"
+  ],
+  "Attendance was saved, but the overview could not be refreshed.": [
+    "La présence a été enregistrée, mais le bilan n’a pas pu être actualisé.",
+    "تم حفظ الحضور، لكن تعذّر تحديث الملخص."
+  ],
+  "Camera": [
+    "Caméra",
+    "الكاميرا"
+  ],
+  "Camera access requires HTTPS and a supported browser. Use manual UUID entry.": [
+    "L’accès à la caméra nécessite HTTPS et un navigateur compatible. Saisissez l’UUID manuellement.",
+    "يتطلب الوصول إلى الكاميرا اتصال HTTPS ومتصفحًا متوافقًا. أدخل معرّف UUID يدويًا."
+  ],
+  "Camera frames stay on this device. Scanning never records attendance automatically.": [
+    "Les images restent sur cet appareil. Le scan n’enregistre jamais automatiquement une présence.",
+    "تبقى صور الكاميرا على هذا الجهاز. لا تؤدي القراءة إلى تسجيل الحضور تلقائيًا."
+  ],
+  "Camera permission denied. Enable camera access in browser settings or use manual UUID entry.": [
+    "Accès à la caméra refusé. Autorisez-le dans les paramètres du navigateur ou saisissez l’UUID manuellement.",
+    "تم رفض إذن الكاميرا. اسمح بالوصول إليها من إعدادات المتصفح أو أدخل UUID يدويًا."
+  ],
+  "Camera permission was not completed. Retry or enter the UUID manually.": [
+    "L’autorisation de la caméra n’a pas abouti. Réessayez ou saisissez l’UUID manuellement.",
+    "لم تكتمل الموافقة على إذن الكاميرا. حاول مجددًا أو أدخل UUID يدويًا."
+  ],
+  "Camera scanner": [
+    "Scanner caméra",
+    "القراءة بالكاميرا"
+  ],
+  "Camera stopped": [
+    "Caméra arrêtée",
+    "الكاميرا متوقفة"
+  ],
+  "Check-in": [
+    "Pointage",
+    "تسجيل الحضور"
+  ],
+  "Checking session…": [
+    "Vérification de la session…",
+    "جارٍ التحقق من الجلسة…"
+  ],
+  "Confirm attendance": [
+    "Confirmer la présence",
+    "تأكيد الحضور"
+  ],
+  "Confirmed registration found": [
+    "Inscription confirmée trouvée",
+    "تم العثور على تسجيل مؤكد"
+  ],
+  "Confirming attendance…": [
+    "Confirmation de la présence…",
+    "جارٍ تأكيد الحضور…"
+  ],
+  "Create a walk-in registration and confirm attendance for the selected day.": [
+    "Créez une inscription sur place et confirmez la présence pour la date sélectionnée.",
+    "أنشئ تسجيلًا بعين المكان وأكّد الحضور للتاريخ المحدد."
+  ],
+  "Dates and times use Africa/Algiers.": [
+    "Dates et heures : fuseau Africa/Algiers.",
+    "التواريخ والأوقات حسب المنطقة الزمنية Africa/Algiers."
+  ],
+  "Enter a valid registration UUID. QR links and other content are not accepted.": [
+    "Saisissez un UUID d’inscription valide. Les liens QR et autres contenus ne sont pas acceptés.",
+    "أدخل معرّف تسجيل UUID صحيحًا. لا تُقبل روابط QR أو المحتويات الأخرى."
+  ],
+  "Event management": [
+    "Gestion de l’événement",
+    "إدارة الفعالية"
+  ],
+  "Latest 100 event check-ins only. This is not a complete daily register.": [
+    "Uniquement les 100 derniers pointages de l’événement. Cette liste n’est pas un registre journalier complet.",
+    "آخر 100 عملية حضور للفعالية فقط. ليست هذه قائمة يومية كاملة."
+  ],
+  "Look up a participant, review the registration, then explicitly confirm attendance.": [
+    "Recherchez un participant, vérifiez l’inscription, puis confirmez explicitement sa présence.",
+    "ابحث عن المشارك وراجع تسجيله ثم أكّد حضوره صراحةً."
+  ],
+  "Look up participant": [
+    "Rechercher le participant",
+    "البحث عن المشارك"
+  ],
+  "Looking up participant…": [
+    "Recherche du participant…",
+    "جارٍ البحث عن المشارك…"
+  ],
+  "Manual registration UUID": [
+    "UUID d’inscription manuel",
+    "إدخال معرّف التسجيل UUID يدويًا"
+  ],
+  "No attendance is recorded for this day. Review the participant before explicitly confirming.": [
+    "Aucune présence n’est enregistrée pour cette date. Vérifiez le participant avant de confirmer explicitement.",
+    "لا يوجد حضور مسجّل لهذا اليوم. راجع المشارك قبل التأكيد الصريح."
+  ],
+  "No camera was found. Use manual UUID entry.": [
+    "Aucune caméra détectée. Saisissez l’UUID manuellement.",
+    "لم يتم العثور على كاميرا. أدخل UUID يدويًا."
+  ],
+  "No date selected": [
+    "Aucune date sélectionnée",
+    "لم يتم تحديد تاريخ"
+  ],
+  "No entries for this day in the recent list.": [
+    "Aucune entrée pour cette date dans la liste récente.",
+    "لا توجد إدخالات لهذا اليوم في القائمة الأخيرة."
+  ],
+  "Organizations": [
+    "Organisations",
+    "المنظمات"
+  ],
+  "Overview": [
+    "Vue d’ensemble",
+    "نظرة عامة"
+  ],
+  "Participant lookup failed. Try again without recording attendance.": [
+    "La recherche a échoué. Réessayez sans enregistrer de présence.",
+    "تعذّر البحث عن المشارك. حاول مجددًا دون تسجيل الحضور."
+  ],
+  "Participant lookup is incomplete. Use Participants search to continue.": [
+    "La recherche est incomplète. Utilisez la recherche de la rubrique Participants.",
+    "البحث غير مكتمل. استخدم البحث في قسم المشاركين للمتابعة."
+  ],
+  "Participant lookup returned incomplete data.": [
+    "La recherche a renvoyé des données incomplètes.",
+    "أعاد البحث بيانات غير مكتملة."
+  ],
+  "Participants": [
+    "Participants",
+    "المشاركون"
+  ],
+  "Point the camera at an AI-PRENEUR QR code.": [
+    "Visez un QR code AI-PRENEUR avec la caméra.",
+    "وجّه الكاميرا نحو رمز QR الخاص بفعالية AI-PRENEUR."
+  ],
+  "Portal token or administrator password": [
+    "Jeton du portail ou mot de passe administrateur",
+    "رمز البوابة أو كلمة مرور المسؤول"
+  ],
+  "QR camera preview": [
+    "Aperçu de la caméra QR",
+    "معاينة كاميرا QR"
+  ],
+  "QR scanning is unavailable. Use manual UUID entry.": [
+    "Le scan QR est indisponible. Saisissez l’UUID manuellement.",
+    "قراءة QR غير متاحة. أدخل UUID يدويًا."
+  ],
+  "Ready for the next participant": [
+    "Prêt pour le prochain participant",
+    "جاهز للمشارك التالي"
+  ],
+  "Rear camera preferred": [
+    "Caméra arrière de préférence",
+    "تفضيل الكاميرا الخلفية"
+  ],
+  "Recent attendance": [
+    "Pointages récents",
+    "عمليات الحضور الأخيرة"
+  ],
+  "Recent attendance is unavailable.": [
+    "Les pointages récents sont indisponibles.",
+    "عمليات الحضور الأخيرة غير متاحة."
+  ],
+  "Reception workspace": [
+    "Espace d’accueil",
+    "مساحة الاستقبال"
+  ],
+  "Recheck participant record": [
+    "Revérifier le dossier",
+    "إعادة التحقق من سجل المشارك"
+  ],
+  "Refresh attendance": [
+    "Actualiser les présences",
+    "تحديث الحضور"
+  ],
+  "Refreshing attendance…": [
+    "Actualisation des présences…",
+    "جارٍ تحديث الحضور…"
+  ],
+  "Register and check in": [
+    "Inscrire et confirmer la présence",
+    "التسجيل وتأكيد الحضور"
+  ],
+  "STAFF WORKSPACE": [
+    "ESPACE ÉQUIPE",
+    "مساحة الفريق"
+  ],
+  "Scan next participant": [
+    "Participant suivant",
+    "المشارك التالي"
+  ],
+  "Select an event date": [
+    "Choisir une date de l’événement",
+    "اختر تاريخًا للفعالية"
+  ],
+  "Selected attendance date": [
+    "Date de présence sélectionnée",
+    "تاريخ الحضور المحدد"
+  ],
+  "Settings": [
+    "Paramètres",
+    "الإعدادات"
+  ],
+  "Sign in": [
+    "Se connecter",
+    "تسجيل الدخول"
+  ],
+  "Sign out": [
+    "Se déconnecter",
+    "تسجيل الخروج"
+  ],
+  "Speakers": [
+    "Intervenants",
+    "المتحدثون"
+  ],
+  "Start camera": [
+    "Démarrer la caméra",
+    "تشغيل الكاميرا"
+  ],
+  "Stop camera": [
+    "Arrêter la caméra",
+    "إيقاف الكاميرا"
+  ],
+  "The camera could not be started. Close other camera apps or use manual UUID entry.": [
+    "Impossible de démarrer la caméra. Fermez les autres applications caméra ou saisissez l’UUID manuellement.",
+    "تعذّر تشغيل الكاميرا. أغلق التطبيقات الأخرى التي تستخدمها أو أدخل UUID يدويًا."
+  ],
+  "The outcome is still unverified. Recheck or use Participants search. Do not repeat walk-in registration.": [
+    "Le résultat reste incertain. Revérifiez ou recherchez dans Participants. Ne répétez pas l’inscription sur place.",
+    "لم يتم التحقق من النتيجة بعد. أعد التحقق أو استخدم البحث في المشاركين. لا تكرر التسجيل بعين المكان."
+  ],
+  "Today is not an event day. Intentionally select an event date before recording attendance.": [
+    "Aujourd’hui n’est pas un jour de l’événement. Choisissez volontairement une date avant de pointer.",
+    "اليوم ليس من أيام الفعالية. اختر تاريخًا مقصودًا للفعالية قبل تسجيل الحضور."
+  ],
+  "Unable to verify participant": [
+    "Impossible de vérifier le participant",
+    "تعذّر التحقق من المشارك"
+  ],
+  "Use Start camera or enter a registration UUID below.": [
+    "Démarrez la caméra ou saisissez un UUID d’inscription ci-dessous.",
+    "شغّل الكاميرا أو أدخل UUID التسجيل أدناه."
+  ],
+  "Username": [
+    "Nom d’utilisateur",
+    "اسم المستخدم"
+  ],
+  "Waiting for camera permission…": [
+    "En attente de l’autorisation caméra…",
+    "في انتظار إذن الكاميرا…"
+  ],
+  "Walk-in registration": [
+    "Inscription sur place",
+    "التسجيل بعين المكان"
+  ],
+  "You can stop waiting and enter the UUID manually.": [
+    "Vous pouvez arrêter l’attente et saisir l’UUID manuellement.",
+    "يمكنك إيقاف الانتظار وإدخال UUID يدويًا."
+  ],
+  "You selected a different event day. Confirm that this is intentional.": [
+    "Vous avez choisi un autre jour de l’événement. Vérifiez que ce choix est volontaire.",
+    "لقد اخترت يومًا آخر من الفعالية. تأكد أن هذا الاختيار مقصود."
+  ],
+  "Your account does not have permission to manage AI-PRENEUR.": [
+    "Votre compte n’a pas l’autorisation de gérer AI-PRENEUR.",
+    "ليس لحسابك صلاحية إدارة AI-PRENEUR."
+  ],
+  "Your session expired or reception access is unavailable. Sign in again.": [
+    "Votre session a expiré ou l’accès à l’accueil est indisponible. Reconnectez-vous.",
+    "انتهت جلستك أو لم تعد صلاحية الاستقبال متاحة. سجّل الدخول مجددًا."
+  ],
+  "Only confirmed registrations can check in.": [
+    "Seules les inscriptions confirmées peuvent être pointées.",
+    "يمكن تسجيل الحضور للتسجيلات المؤكدة فقط."
+  ],
+  "Check-in is available only for dates within the event.": [
+    "Le pointage est réservé aux dates de l’événement.",
+    "تسجيل الحضور متاح فقط لتواريخ الفعالية."
+  ],
+  "This email is already registered. Check in the existing pass.": [
+    "Cette adresse est déjà inscrite. Utilisez le pass existant pour le pointage.",
+    "هذا البريد مسجّل مسبقًا. سجّل الحضور باستخدام البطاقة الموجودة."
+  ],
+  "Attendance already exists for this date. No additional check-in was created.": [
+    "La présence est déjà enregistrée pour cette date. Aucun pointage supplémentaire n’a été créé.",
+    "الحضور مسجّل لهذا التاريخ. لم تُنشأ عملية حضور إضافية."
+  ],
+  "This registration is cancelled and cannot be checked in.": [
+    "Cette inscription est annulée. Le pointage est impossible.",
+    "هذا التسجيل ملغى ولا يمكن تسجيل حضوره."
+  ],
+  "Check another registration": [
+    "Vérifier une autre inscription",
+    "التحقق من تسجيل آخر"
+  ],
+  "Camera active": [
+    "Caméra active",
+    "الكاميرا نشطة"
+  ],
+  "Starting camera…": [
+    "Démarrage de la caméra…",
+    "جارٍ تشغيل الكاميرا…"
+  ],
+  "Camera unavailable": [
+    "Caméra indisponible",
+    "الكاميرا غير متاحة"
+  ],
+  "Use manual UUID entry below.": [
+    "Saisissez l’UUID manuellement ci-dessous.",
+    "أدخل معرّف UUID يدويًا أدناه."
+  ],
+  "Attendance verified": [
+    "Présence vérifiée",
+    "تم التحقق من الحضور"
   ]
 }

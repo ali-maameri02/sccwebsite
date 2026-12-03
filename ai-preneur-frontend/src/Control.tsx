@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { api } from './api'
 import { eventApi, eventDays, fields, formatDay } from './event'
 import type { Access, CheckInResult, EventInfo, Stats } from './event'
 import { EventContentEditor, OrganizationEditor } from './EventContentEditor'
+import { PreferenceControls, usePreferences } from './preferences'
+import { ReceptionWorkspace } from './components/reception/ReceptionWorkspace'
+import { algiersDate, isEventDay } from './components/reception/receptionData'
 import './control.css'
 
 type Participant = {
@@ -14,6 +17,9 @@ type ParticipantPage = { items: Participant[]; total: number }
 type Tab = 'Overview' | 'Participants' | 'Check-in' | 'Speakers' | 'Program' | 'Organizations' | 'Settings'
 
 export default function Control() {
+  const { t } = usePreferences()
+  const [loggingOut, setLoggingOut] = useState(false)
+  const [receptionBusy, setReceptionBusy] = useState(false)
   const [access, setAccess] = useState<Access>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -27,9 +33,11 @@ export default function Control() {
   }
   useEffect(() => { void authenticate().catch(reason => setError(reason.message)) }, [])
   async function refresh() {
-    const [details, counts] = await Promise.all([eventApi<EventInfo>('event/'), eventApi<Stats>('statistics/')])
-    setEvent(details)
-    setStats(counts)
+    const [details, counts] = await Promise.allSettled([eventApi<EventInfo>('event/'), eventApi<Stats>('statistics/')])
+    if (details.status === 'fulfilled') setEvent(details.value)
+    if (counts.status === 'fulfilled') setStats(counts.value)
+    if (details.status === 'rejected') throw details.reason
+    if (counts.status === 'rejected') throw counts.reason
   }
   useEffect(() => {
     if (access?.can_manage) void refresh().catch(reason => setError(reason.message))
@@ -44,33 +52,33 @@ export default function Control() {
     finally { setBusy(false) }
   }
   return <div className="flow-page control-page">
-    <header className="flow-header"><a className="text-button" href="/">← AI-PRENEUR</a>
-      {access?.authenticated && <button className="text-button" onClick={() => void run(async () => {
+    <header className="flow-header control-header"><a className="text-button" href="/">AI-PRENEUR</a><PreferenceControls />
+      {access?.authenticated && <button className="text-button" disabled={busy || receptionBusy || loggingOut} onClick={() => { setLoggingOut(true); void run(async () => {
         await api('auth/logout/', 'POST')
         setAccess({ authenticated: false, can_manage: false })
         setEvent(undefined)
         setStats(undefined)
         setTab('Overview')
-      })}>Sign out</button>}
+      }).finally(() => setLoggingOut(false)) }}>{t('Sign out')}</button>}
     </header>
     <main className="control-shell">
-      <span className="eyebrow violet">STAFF WORKSPACE</span><h1>Event control</h1>
-      {!access && !error && <p role="status">Checking session…</p>}
+      <span className="eyebrow violet">{t('STAFF WORKSPACE')}</span><h1>{t('Event control')}</h1>
+      {!access && !error && <p role="status">{t('Checking session…')}</p>}
       {access && !access.can_manage && <section className="flow-card control-panel">
-        {access.authenticated ? <p>Your account does not have permission to manage AI-PRENEUR.</p> : <form className="registration-form" onSubmit={e => {
+        {access.authenticated ? <p>{t('Your account does not have permission to manage AI-PRENEUR.')}</p> : <form className="registration-form" onSubmit={e => {
           e.preventDefault()
           const credentials = fields(e.currentTarget)
           void run(async () => { await api('auth/login/', 'POST', credentials); await authenticate() })
         }}>
-          <label>Username<input required autoComplete="username" name="username" /></label>
-          <label>Portal token or administrator password<input required type="password" autoComplete="current-password" name="password" /></label>
-          <button className="primary" disabled={busy}>Sign in</button>
+          <label>{t('Username')}<input required autoComplete="username" name="username" /></label>
+          <label>{t('Portal token or administrator password')}<input required type="password" autoComplete="current-password" name="password" /></label>
+          <button className="primary" disabled={busy}>{t('Sign in')}</button>
         </form>}
       </section>}
       {access?.can_manage && <>
-        <nav className="control-tabs" aria-label="Event management">
+        <nav className="control-tabs" aria-label={t('Event management')}>
           {(['Overview', 'Participants', 'Check-in', 'Speakers', 'Program', 'Organizations', 'Settings'] as Tab[]).map(item =>
-            <button key={item} className={tab === item ? 'primary' : 'secondary'} onClick={() => { setError(''); setMessage(''); setTab(item) }} aria-current={tab === item ? 'page' : undefined}>{item}</button>)}
+            <button key={item} disabled={receptionBusy} className={tab === item ? 'primary' : 'secondary'} onClick={() => { setError(''); setMessage(''); setTab(item) }} aria-current={tab === item ? 'page' : undefined}>{t(item)}</button>)}
         </nav>
         {tab === 'Overview' && stats && <section className="flow-card control-panel">
           <h2>Participation</h2>
@@ -83,7 +91,7 @@ export default function Control() {
           <p>{event?.registration_available ? 'Registration is open.' : 'Registration is closed.'}</p>
         </section>}
         {tab === 'Participants' && event && <Participants event={event} refresh={refresh} />}
-        {tab === 'Check-in' && event && <CheckInPanel event={event} refresh={refresh} />}
+        {tab === 'Check-in' && event && <ReceptionWorkspace event={event} active={!loggingOut && !!access.can_manage} onRefresh={refresh} onBusyChange={setReceptionBusy} onAccessLost={() => { setAccess({ authenticated: false, can_manage: false }); setEvent(undefined); setStats(undefined); setError(t('Your session expired or reception access is unavailable. Sign in again.')) }} />}
         {tab === 'Speakers' && <EventContentEditor key="speakers" section="speakers" />}
         {tab === 'Program' && event && <EventContentEditor section="program" startsOn={event.starts_on} />}
         {tab === 'Organizations' && <OrganizationEditor />}
@@ -126,7 +134,7 @@ function Participants({ event, refresh }: { event: EventInfo; refresh: () => Pro
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
-  const [day, setDay] = useState(event.starts_on)
+  const [day, setDay] = useState(() => isEventDay(algiersDate(), event) ? algiersDate() : '')
   const [rows, setRows] = useState<ParticipantPage>()
   const action = useAction()
   const path = `participants/?q=${encodeURIComponent(query)}&page=${page}`
@@ -157,7 +165,7 @@ function Participants({ event, refresh }: { event: EventInfo; refresh: () => Pro
             await refresh()
             return 'Registration updated.'
           })}>{row.status === 'confirmed' ? 'Cancel registration' : 'Restore registration'}</button>
-          <button className="secondary" disabled={action.busy || row.status !== 'confirmed' || row.checkins.includes(day)} onClick={() => void action.run(async () => {
+          <button className="secondary" disabled={!isEventDay(day, event) || action.busy || row.status !== 'confirmed' || row.checkins.includes(day)} onClick={() => void action.run(async () => {
             const result = await eventApi<CheckInResult>('attendance/', 'POST', { code: row.code, day })
             setRows(await eventApi<ParticipantPage>(path))
             await refresh()
@@ -175,46 +183,10 @@ function Participants({ event, refresh }: { event: EventInfo; refresh: () => Pro
 }
 
 function DaySelect({ event, value, onChange }: { event: EventInfo; value: string; onChange: (day: string) => void }) {
-  return <select value={value} onChange={e => onChange(e.target.value)}>{eventDays(event).map(date => <option key={date} value={date}>{formatDay(date)}</option>)}</select>
+  const { t, language } = usePreferences()
+  return <select value={value} onChange={e => onChange(e.target.value)}><option value="">{t('Select an event date')}</option>{eventDays(event).map(date => <option key={date} value={date}>{formatDay(date, language)}</option>)}</select>
 }
 
-type Attendance = { registration__name: string; registration__code: string; day: string; checked_at: string }
-
-function CheckInPanel({ event, refresh }: { event: EventInfo; refresh: () => Promise<void> }) {
-  const [day, setDay] = useState(event.starts_on)
-  const [attendance, setAttendance] = useState<Attendance[]>([])
-  const action = useAction()
-  async function load() { setAttendance(await eventApi<Attendance[]>('attendance/')) }
-  useEffect(() => { void load().catch(reason => action.setError(reason.message)) }, [])
-  function submit(e: FormEvent<HTMLFormElement>, endpoint: string) {
-    e.preventDefault()
-    const form = e.currentTarget
-    const values = fields(form)
-    void action.run(async () => {
-      const result = await eventApi<CheckInResult>(endpoint, 'POST', { ...values, day })
-      form.reset()
-      await Promise.all([load(), refresh()])
-      return result.duplicate ? 'Attendance was already recorded for this day.' : 'Attendance recorded.'
-    })
-  }
-  return <Panel title="Reception check-in">
-    <label>Attendance day <DaySelect event={event} value={day} onChange={setDay} /></label>
-    <div className="control-grid">
-      <form className="registration-form" onSubmit={e => submit(e, 'attendance/')}>
-        <h3>Existing registration</h3><label>Pass code<input name="code" required /></label><button className="primary" disabled={action.busy}>Confirm attendance</button>
-      </form>
-      <form className="registration-form" onSubmit={e => submit(e, 'walk-in/')}>
-        <h3>Walk-in registration</h3>
-        <label>Full name<input name="name" required /></label><label>Email<input type="email" name="email" required /></label>
-        <label>University / Organization<input name="organization" required /></label>
-        <button className="primary" disabled={action.busy}>Register and check in</button>
-      </form>
-    </div>
-    <Notice {...action} />
-    <h3>Recent attendance</h3>
-    <ul>{attendance.map(row => <li key={row.registration__code + row.day}>{row.registration__name} · {formatDay(row.day)} · {new Date(row.checked_at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Algiers', timeStyle: 'short' })}</li>)}</ul>
-  </Panel>
-}
 
 type Field = [key: string, label: string, type?: string]
 
