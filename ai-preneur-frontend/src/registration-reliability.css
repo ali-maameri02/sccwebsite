@@ -1,0 +1,14 @@
+/* Reliability feedback only; retain the existing registration layout and brand tokens. */
+.registration-form[hidden] { display: none; }
+.registration-form > .registration-reliability-fields { margin: 0; border: 0; min-width: 0; gap: 18px; }
+.registration-error-summary { margin-block: var(--space-5); padding: var(--space-4); border: var(--border-width) solid var(--color-error); border-radius: var(--radius-sm); color: var(--color-error); background: var(--color-error-surface); overflow-wrap: anywhere; }
+.registration-error-summary h2 { margin: 0 0 var(--space-2); font-size: var(--text-base); font-weight: var(--weight-bold); }
+.registration-error-summary p, .registration-error-summary ul { margin-block: var(--space-2); }
+.registration-error-summary ul { padding-inline-start: var(--space-5); }
+.registration-error-summary button { border: 0; padding: var(--space-2) 0; min-height: 44px; background: transparent; color: inherit; font-size: var(--text-sm); line-height: 1.5; text-align: start; text-decoration: underline; text-underline-offset: .2em; }
+.registration-field-error { color: var(--color-error); font-size: var(--text-sm); line-height: 1.5; font-weight: var(--weight-regular); }
+.registration-field-help { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
+.registration-form [aria-invalid="true"] { border-color: var(--color-error); }
+
+.registration-data-notices { max-height: 45vh; overflow-y: auto; }
+.registration-data-notices > div + div { margin-block-start: var(--space-4); }

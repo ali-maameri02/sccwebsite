@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import QR from 'qrcode'
+import { ApiError, type FieldErrors } from './api'
+import { useEventResource } from './hooks/useEventResource'
+import { activities, profiles, hackathon, registrationLabels, registrationLimits, validateRegistration, registrationErrorText, RegistrationAttempt } from './registration'
+import './registration-reliability.css'
 import { PreferenceControls, usePreferences } from './preferences'
 import { eventApi, eventDates, eventDays, fields, formatDay } from './event'
 import type { Access, CheckInResult, EventInfo, Pass, ProgramItem, Speaker, Stats } from './event'
@@ -50,14 +54,17 @@ function Modal({ children, onClose, title, wide = false, className = '' }: { chi
   </dialog>
 }
 
-const activities = ['Full Event Pass', 'Conference & Exhibition', 'Expert Workshops', 'BankTech AI & Deep Tech Hackathon']
-const profiles = ['Student visitor', 'Club delegate', 'Hackathon participant', 'Speaker / guest']
-const hackathon = activities[3]
-
-function Registration({ event, initialActivity, onExit, onRegistered }: {
-  event: EventInfo; initialActivity: string; onExit: () => void; onRegistered: () => void
+function Registration({ event: initialEvent, initialActivity, onExit, onRegistered, attempt }: {
+  event: EventInfo; initialActivity: string; onExit: () => void; onRegistered: () => void; attempt: RegistrationAttempt
 }) {
   const { t, language } = usePreferences()
+  const availability = useEventResource<EventInfo>('event/')
+  const event = availability.data ?? initialEvent
+  const canSubmit = availability.status === 'ready' && !!availability.data?.registration_available
+  const closed = availability.status === 'ready' && !availability.data?.registration_available
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [uncertain, setUncertain] = useState(attempt.state === 'uncertain')
+  const summary = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState([initialActivity])
   const [profile, setProfile] = useState(profiles[0])
   const [club, setClub] = useState('')
@@ -72,17 +79,41 @@ function Registration({ event, initialActivity, onExit, onRegistered }: {
     if (pass) confirmation.current?.focus()
   }, [pass])
 
+  useEffect(() => {
+    if (!pass && (error || Object.keys(fieldErrors).length || uncertain)) summary.current?.focus()
+  }, [error, fieldErrors, uncertain, pass])
+
+  function fieldProps(name: string) {
+    return { id: `registration-${name}`, 'aria-invalid': !!fieldErrors[name] || undefined, 'aria-describedby': [fieldErrors[name] ? `registration-error-${name}` : '', name === 'phone' ? 'registration-phone-help' : ''].filter(Boolean).join(' ') || undefined }
+  }
+  function fieldError(name: string) {
+    return fieldErrors[name] && <span className="registration-field-error" id={`registration-error-${name}`}>{fieldErrors[name].map(message => t(registrationErrorText(message))).join(' ')}</span>
+  }
+  function focusField(name: string) {
+    const element = document.getElementById(`registration-${name}`)
+    const details = element?.closest('details')
+    if (details) details.open = true
+    element?.focus()
+  }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!selected.length) {
-      setError('Choose at least one activity.')
+    if (!canSubmit || !attempt.begin()) return
+    const values = fields(e.currentTarget)
+    for (const key of Object.keys(values)) values[key] = values[key].trim()
+    const email = e.currentTarget.elements.namedItem('email') as HTMLInputElement
+    const errors = validateRegistration(values, selected, email.validity.typeMismatch)
+    setFieldErrors(errors)
+    setError('')
+    if (Object.keys(errors).length) {
+      attempt.finish()
       return
     }
-    const values = fields(e.currentTarget)
     setBusy(true)
-    setError('')
     try {
       const result = await eventApi<Pass>('registrations/', 'POST', { ...values, consent: values.consent === 'on', activities: selected })
+      if (!result || typeof result.code !== 'string' || typeof result.name !== 'string' || result.status !== 'confirmed') {
+        throw new ApiError('The server response could not be read.', 'uncertain')
+      }
       setPass(result)
       onRegistered()
       try {
@@ -90,36 +121,60 @@ function Registration({ event, initialActivity, onExit, onRegistered }: {
       } catch {
         setError('Could not generate the QR code. Use the pass code below.')
       }
+      attempt.finish()
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Could not complete registration.')
+      const unknownOutcome = !(reason instanceof ApiError) || reason.outcome === 'uncertain'
+      attempt.finish(unknownOutcome)
+      if (unknownOutcome) {
+        setUncertain(true)
+      } else {
+        if (reason.status === 400 && Object.keys(reason.fieldErrors).length) setFieldErrors(reason.fieldErrors)
+        else setError(reason.message)
+        if (reason.status === 409 || reason.status === 403) void availability.reload()
+      }
     } finally {
       setBusy(false)
     }
   }
 
   return <div className="flow-page">
-    <header className="flow-header"><Logo dark /><div className="flow-actions"><PreferenceControls /><button className="text-button" onClick={onExit}><Icon name="close" />{t('Exit registration')}</button></div></header>
+    <header className="flow-header"><Logo dark /><div className="flow-actions"><PreferenceControls /><button className="text-button" disabled={busy} onClick={onExit}><Icon name="close" />{t('Exit registration')}</button></div></header>
     <main className="registration-shell">
       <div className={`flow-card ${pass ? 'success-card' : ''}`}>
         {!pass && <>
           <h1>{t('Register for AI-PRENEUR')}</h1>
           <p className="registration-deadline"><Icon name="clock" size={17} /> {t('Registration deadline')} · {formatDay(event.registration_deadline, language)}</p>
-          {!event.registration_available ? <p role="status">{t('Registration is currently closed.')}</p> : <form className="registration-form" onSubmit={submit}>
+          {availability.status === 'loading' && <p role="status">{t('Checking registration availability…')}</p>}
+          {availability.status === 'error' && <div role="alert"><p>{t('Registration availability could not be verified. Your details have been kept on this page.')}</p><button className="secondary" type="button" onClick={() => void availability.reload()}>{t('Retry event data')}</button></div>}
+          {closed && <p role="status">{t('Registration is currently closed.')}</p>}
+          {closed && <button className="secondary" type="button" onClick={() => void availability.reload()}>{t('Check availability again')}</button>}
+          {(error || Object.keys(fieldErrors).length > 0 || uncertain) && <div className="registration-error-summary" tabIndex={-1} ref={summary} role="alert" aria-labelledby="registration-errors-title">
+            <h2 id="registration-errors-title">{t(uncertain ? 'Registration outcome unknown' : 'Please review your registration')}</h2>
+            {uncertain ? <p>{t('Your registration may have been saved. Do not submit again. Contact the event organizers with the email address you used so they can check your registration. This page cannot recover a lost pass.')}</p> : <>
+              {error && <p>{t(error)}</p>}
+              <ul>{Object.entries(fieldErrors).map(([name, messages]) => <li key={name}>
+                {registrationLabels[name] ? <button type="button" onClick={() => focusField(name)}>{t(registrationLabels[name])}: {messages.map(message => t(registrationErrorText(message))).join(' ')}</button> : messages.map(message => t(registrationErrorText(message))).join(' ')}
+              </li>)}</ul>
+            </>}
+          </div>}
+          {availability.data && <form className="registration-form" onSubmit={submit} noValidate aria-busy={busy} hidden={closed}>
+            <fieldset disabled={!canSubmit || busy || uncertain} className="registration-reliability-fields">
             <fieldset>
               <legend>{t('Your details')}</legend>
-              <div className="form-row"><label>{t('Full name')}<input required name="name" maxLength={120} autoComplete="name" /></label><label>{t('Email address')}<input required name="email" type="email" autoComplete="email" dir="ltr" /></label></div>
-              <div className="form-row"><label>{t('Phone number')}<input required name="phone" type="tel" maxLength={30} autoComplete="tel" dir="ltr" /></label><label>{t('University / Organization')}<input required name="organization" maxLength={160} autoComplete="organization" /></label></div>
-              <label>{t('Participation profile')}<select name="profile" value={profile} onChange={e => {
+              <div className="form-row"><label>{t('Full name')}<input required name="name" {...fieldProps('name')} maxLength={120} autoComplete="name" />{fieldError('name')}</label><label>{t('Email address')}<input required name="email" {...fieldProps('email')} type="email" maxLength={registrationLimits.email} autoComplete="email" dir="ltr" />{fieldError('email')}</label></div>
+              <div className="form-row"><label>{t('Phone number')}<input required name="phone" {...fieldProps('phone')} type="tel" maxLength={30} autoComplete="tel" dir="ltr" />{fieldError('phone')}</label><label>{t('University / Organization')}<input required name="organization" {...fieldProps('organization')} maxLength={160} autoComplete="organization" />{fieldError('organization')}</label></div>
+              <p className="registration-field-help" id="registration-phone-help">{t('Phone: 7–15 digits; spaces, +, parentheses, dots and hyphens are accepted.')}</p>
+              <label>{t('Participation profile')}<select name="profile" {...fieldProps('profile')} value={profile} onChange={e => {
                 setProfile(e.target.value)
                 if (e.target.value === profiles[2]) setSelected(current => current.includes(hackathon) ? current : [...current, hackathon])
-              }}>{profiles.map(value => <option key={value} value={value}>{t(value)}</option>)}</select></label>
-              {clubRequired && <label>{t('Computer science club')}<input required name="club" value={club} onChange={e => setClub(e.target.value)} maxLength={120} /></label>}
+              }}>{profiles.map(value => <option key={value} value={value}>{t(value)}</option>)}</select>{fieldError('profile')}</label>
+              {clubRequired && <label>{t('Computer science club')}<input required name="club" {...fieldProps('club')} value={club} onChange={e => setClub(e.target.value)} maxLength={120} />{fieldError('club')}</label>}
               <details className="registration-options"><summary>{t('Optional information')}</summary><div className="form-row">
-                {!clubRequired && <label>{t('Computer science club')}<input name="club" value={club} onChange={e => setClub(e.target.value)} maxLength={120} /></label>}
-                <label>{t('National student ID')}<input name="student_id" maxLength={80} /></label>
+                {!clubRequired && <label>{t('Computer science club')}<input name="club" {...fieldProps('club')} value={club} onChange={e => setClub(e.target.value)} maxLength={120} />{fieldError('club')}</label>}
+                <label>{t('National student ID')}<input name="student_id" {...fieldProps('student_id')} maxLength={80} />{fieldError('student_id')}</label>
               </div></details>
             </fieldset>
-            <fieldset>
+            <fieldset id="registration-activities" tabIndex={-1} aria-invalid={!!fieldErrors.activities || undefined} aria-describedby={fieldErrors.activities ? 'registration-error-activities' : undefined}>
               <legend>{t('Choose activities')}</legend>
               <div className="registration-activities">{activities.map(activity => <label key={activity}>
                 <input type="checkbox" checked={selected.includes(activity)} disabled={profile === profiles[2] && activity === hackathon} onChange={e => {
@@ -128,11 +183,12 @@ function Registration({ event, initialActivity, onExit, onRegistered }: {
                   setError('')
                 }} />
                 {t(activity)}
-              </label>)}</div>
+              </label>)}</div>{fieldError('activities')}
             </fieldset>
-            <label className="consent"><input required name="consent" type="checkbox" /><span>{t('I agree to receive event updates and accept the participant terms.')}</span></label>
-            {error && <p className="registration-error" role="alert">{t(error)}</p>}
-            <button className="primary full" type="submit" disabled={busy}>{t(busy ? 'Registering…' : 'Confirm my registration')} <Icon name="arrow" /></button>
+            <label className="consent"><input required name="consent" {...fieldProps('consent')} type="checkbox" /><span>{t('I agree to receive event updates and accept the participant terms.')}</span></label>{fieldError('consent')}
+            <button className="primary full" type="submit" disabled={!canSubmit || busy || uncertain}>{t(busy ? 'Registering…' : 'Confirm my registration')} <Icon name="arrow" /></button>
+            </fieldset>
+            {busy && <p role="status">{t('Submitting your registration. Please wait and keep this page open.')}</p>}
           </form>}
         </>}
         {pass && <>
@@ -250,20 +306,21 @@ export default function App() {
   const [registrationActivity, setRegistrationActivity] = useState(activities[0])
   const [session, setSession] = useState<ProgramItem | null>(null)
   const [speaker, setSpeaker] = useState<Speaker | null>(null)
-  const [event, setEvent] = useState<EventInfo>()
-  const [program, setProgram] = useState<ProgramItem[]>([])
-  const [speakers, setSpeakers] = useState<Speaker[]>([])
+  const eventResource = useEventResource<EventInfo>('event/')
+  const programResource = useEventResource<ProgramItem[]>('program/')
+  const speakersResource = useEventResource<Speaker[]>('speakers/')
+  const event = eventResource.data
+  const program = programResource.data ?? []
+  const speakers = speakersResource.data ?? []
+  const registrationAttempt = useRef(new RegistrationAttempt())
   const [statistics, setStatistics] = useState<StatisticsState>({ status: 'loading' })
-  const [loadError, setLoadError] = useState('')
+  const loadError = eventResource.status === 'error' ? eventResource.error?.message || 'Event data unavailable.' : ''
   const [now, setNow] = useState(new Date())
   function refreshStats() {
     setStatistics(previous => previous.status === 'error' ? { status: 'loading' } : previous)
     eventApi<Stats>('statistics/').then(data => setStatistics({ status: 'ready', data, updatedAt: new Date() })).catch(() => setStatistics({ status: 'error' }))
   }
   useEffect(() => {
-    Promise.all([eventApi<EventInfo>('event/'), eventApi<ProgramItem[]>('program/'), eventApi<Speaker[]>('speakers/')])
-      .then(([details, agenda, guests]) => { setEvent(details); setProgram(agenda); setSpeakers(guests) })
-      .catch(reason => setLoadError(reason.message))
     refreshStats()
     const timer = window.setInterval(() => { refreshStats(); setNow(new Date()) }, 60_000)
     return () => window.clearInterval(timer)
@@ -302,10 +359,15 @@ export default function App() {
     setRegistrationActivity(activity)
     setView('register')
   }
-  if (view === 'register' && event) return <Registration event={event} initialActivity={registrationActivity} onExit={() => setView('home')} onRegistered={refreshStats} />
+  if (view === 'register' && event) return <Registration event={event} initialActivity={registrationActivity} onExit={() => setView('home')} onRegistered={refreshStats} attempt={registrationAttempt.current} />
   if (view === 'checkin') return <CheckIn onExit={() => setView('home')} onCheckedIn={refreshStats} />
   return <div className="site">
-    {loadError && <p role="alert" className="load-error">{t("Event data unavailable.")} {loadError}</p>}
+    {(eventResource.status !== 'ready' || programResource.status !== 'ready') && <div className="load-error registration-data-notices">
+    {eventResource.status === 'loading' && <p role="status">{t('Loading event data…')}</p>}
+    {loadError && <div role="alert"><p>{t('Event data unavailable.')}</p><button className="secondary" onClick={() => void eventResource.reload()}>{t('Retry event data')}</button></div>}
+    {programResource.status === 'loading' && <p role="status">{t('Loading program…')}</p>}
+    {programResource.status === 'error' && <div role="alert"><p>{t('The program is currently unavailable. Registration is independent of the program.')}</p><button className="secondary" onClick={() => void programResource.reload()}>{t('Retry program')}</button></div>}
+    </div>}
     <EventHeader canRegister={!!event} onNavigate={go} onRegister={() => openRegistration()} onCheckIn={() => setView('checkin')} />
     <EventHero event={event} onRegister={() => openRegistration()} onExplore={() => go('program')} />
 
@@ -319,7 +381,7 @@ export default function App() {
 
     <EventDashboard event={event} days={days} program={program} speakers={speakerById} now={now} statistics={statistics} eventLoadError={!!loadError} onSelect={setSession} onRetry={refreshStats} />
 
-    <SpeakersSection speakers={speakers} sessions={speakerSessions} onSelect={setSpeaker} loading={!event && !loadError} error={!!loadError} />
+    <SpeakersSection speakers={speakers} sessions={speakerSessions} onSelect={setSpeaker} loading={speakersResource.status === 'loading'} error={speakersResource.status === 'error'} />
 
     {event && hasOrganizations && <PartnersSection event={event} />}
 

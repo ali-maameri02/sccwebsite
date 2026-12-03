@@ -1090,5 +1090,97 @@
   "Meet the institutions and clubs connected through AI-PRENEUR.": [
     "Découvrez les institutions et les clubs réunis autour d’AI-PRENEUR.",
     "تعرّف على المؤسسات والنوادي التي يجمعها AI-PRENEUR."
+  ],
+  "Loading event data…": [
+    "Chargement des informations de l’événement…",
+    "جارٍ تحميل معلومات الفعالية…"
+  ],
+  "Retry event data": [
+    "Réessayer le chargement",
+    "إعادة تحميل معلومات الفعالية"
+  ],
+  "Retry program": [
+    "Réessayer le programme",
+    "إعادة تحميل البرنامج"
+  ],
+  "The program is currently unavailable. Registration is independent of the program.": [
+    "Le programme est actuellement indisponible. L’inscription reste indépendante du programme.",
+    "البرنامج غير متاح حاليًا. التسجيل مستقل عن تحميل البرنامج."
+  ],
+  "Checking registration availability…": [
+    "Vérification de la disponibilité des inscriptions…",
+    "جارٍ التحقق من إتاحة التسجيل…"
+  ],
+  "Registration availability could not be verified. Your details have been kept on this page.": [
+    "La disponibilité des inscriptions n’a pas pu être vérifiée. Vos informations ont été conservées sur cette page.",
+    "تعذّر التحقق من إتاحة التسجيل. تم الاحتفاظ ببياناتك في هذه الصفحة."
+  ],
+  "Check availability again": [
+    "Vérifier à nouveau la disponibilité",
+    "التحقق من الإتاحة مجددًا"
+  ],
+  "Registration outcome unknown": [
+    "Résultat de l’inscription incertain",
+    "نتيجة التسجيل غير مؤكدة"
+  ],
+  "Please review your registration": [
+    "Veuillez vérifier votre inscription",
+    "يرجى مراجعة بيانات التسجيل"
+  ],
+  "Your registration may have been saved. Do not submit again. Contact the event organizers with the email address you used so they can check your registration. This page cannot recover a lost pass.": [
+    "Votre inscription a peut-être été enregistrée. Ne la soumettez pas à nouveau. Contactez les organisateurs en indiquant l’adresse e-mail utilisée afin qu’ils vérifient votre inscription. Cette page ne permet pas de récupérer un pass perdu.",
+    "ربما تم حفظ تسجيلك. لا ترسله مرة أخرى. تواصل مع منظمي الفعالية واذكر البريد الإلكتروني الذي استخدمته ليتمكنوا من التحقق من تسجيلك. لا يمكن لهذه الصفحة استرجاع بطاقة مفقودة."
+  ],
+  "Submitting your registration. Please wait and keep this page open.": [
+    "Envoi de votre inscription. Veuillez patienter et garder cette page ouverte.",
+    "جارٍ إرسال تسجيلك. يرجى الانتظار وإبقاء هذه الصفحة مفتوحة."
+  ],
+  "Phone: 7–15 digits; spaces, +, parentheses, dots and hyphens are accepted.": [
+    "Téléphone : 7 à 15 chiffres ; espaces, +, parenthèses, points et tirets acceptés.",
+    "الهاتف: من 7 إلى 15 رقمًا؛ يُسمح بالمسافات وعلامة + والأقواس والنقاط والشرطات."
+  ],
+  "This field is required.": [
+    "Ce champ est obligatoire.",
+    "هذا الحقل مطلوب."
+  ],
+  "This value is too long.": [
+    "Cette valeur est trop longue.",
+    "هذه القيمة أطول من الحد المسموح."
+  ],
+  "Select a valid participation profile.": [
+    "Sélectionnez un profil de participation valide.",
+    "اختر صفة مشاركة صحيحة."
+  ],
+  "Choose each activity once.": [
+    "Sélectionnez chaque activité une seule fois.",
+    "اختر كل نشاط مرة واحدة فقط."
+  ],
+  "Select the Hackathon activity for this participation profile.": [
+    "Sélectionnez l’activité Hackathon pour ce profil de participation.",
+    "اختر نشاط الهاكاثون لصفة المشاركة هذه."
+  ],
+  "Consent": [
+    "Consentement",
+    "الموافقة"
+  ],
+  "The request could not be completed.": [
+    "La requête n’a pas pu aboutir.",
+    "تعذّر إكمال الطلب."
+  ],
+  "The server response could not be read.": [
+    "La réponse du serveur n’a pas pu être lue.",
+    "تعذّرت قراءة استجابة الخادم."
+  ],
+  "Could not initialize secure session.": [
+    "Impossible d’initialiser la session sécurisée. Aucune inscription n’a été envoyée. Vous pouvez réessayer.",
+    "تعذّر تهيئة الجلسة الآمنة. لم يتم إرسال التسجيل. يمكنك المحاولة مجددًا."
+  ],
+  "CSRF verification failed.": [
+    "La vérification de sécurité a échoué. Veuillez réessayer manuellement.",
+    "فشل التحقق الأمني. يرجى المحاولة مجددًا يدويًا."
+  ],
+  "Enter a valid email address.": [
+    "Saisissez une adresse e-mail valide.",
+    "أدخل عنوان بريد إلكتروني صحيحًا."
   ]
 }
