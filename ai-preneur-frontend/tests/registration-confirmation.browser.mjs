@@ -27,6 +27,7 @@ async function setup({ width = 1440, language = 'en', theme = 'light', status = 
   }, { language, theme, deferred, failQR })
   const apiCalls = []
   await context.route('**/api/**', route => { apiCalls.push(route.request().url()); return route.fulfill({ status: 500, json: { error: 'No operational API calls allowed in confirmation tests' } }) })
+  if (process.env.NETWORK_ISOLATED_SCREENSHOTS === '1') await context.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/, route => route.abort())
   // Wrap the real QR generator in the browser only to observe calls and defer completion.
   await context.route('**/src/components/registration/passQRCode.ts*', async route => {
     const response = await route.fetch()
@@ -52,6 +53,7 @@ async function setup({ width = 1440, language = 'en', theme = 'light', status = 
   page.on('pageerror', error => { errors.push(error.message); console.error('Confirmation harness error:', error.message) })
   await page.goto(new URL('__confirmation-test', base).href, { waitUntil: 'domcontentloaded' })
   await page.locator('.confirmation-intro h1').waitFor()
+  await page.waitForFunction(language => document.documentElement.lang === language && document.documentElement.dir === (language === 'ar' ? 'rtl' : 'ltr'), language)
   return { page, context, apiCalls, errors, width, language, theme }
 }
 async function ready(run) { await run.page.locator('.participant-pass-qr').waitFor() }

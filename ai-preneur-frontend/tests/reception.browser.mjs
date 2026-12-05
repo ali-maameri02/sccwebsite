@@ -61,10 +61,11 @@ async function setup({ width = 1440, language = 'en', theme = 'light', today = '
     if (path.endsWith('/logout/')) return route.fulfill({ json: { ok: true } })
     return route.fulfill({ status: 404, json: { error: 'Unconfigured mock endpoint' } })
   })
+  if (process.env.NETWORK_ISOLATED_SCREENSHOTS === '1') await context.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/, route => route.abort())
   const page = await context.newPage(); await page.clock.setFixedTime(new Date(today))
   const errors = []; page.on('pageerror', error => errors.push(error.message))
   await page.goto(new URL('control', base).href)
-  if (access.can_manage) { await openDashboardSection(page, language, 'Reception'); await page.locator('.reception-workspace').waitFor() }
+  if (access.can_manage) { await page.locator('.dashboard-header-title h1').waitFor(); await openDashboardSection(page, language, 'Reception'); await page.locator('.reception-workspace').waitFor() }
   return { page, context, state, language, errors }
 }
 async function lookup(run) { await run.page.locator('#reception-code').fill(code); await run.page.locator('.reception-manual button').click(); await run.page.locator('.reception-status[data-phase="preview"]').waitFor(); await run.page.waitForFunction(() => { const el = document.querySelector('.reception-status'); const box = el.getBoundingClientRect(); return document.activeElement === el && box.top >= -1 && box.bottom <= innerHeight + 1 }) }

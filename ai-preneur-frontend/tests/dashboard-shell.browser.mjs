@@ -51,6 +51,7 @@ async function setup({ width = 1440, language = 'en', theme = 'light', startView
     if (path.endsWith('/logout/')) return route.fulfill({ json: { ok: true } })
     return route.fulfill({ status: 404, json: { error: `Unexpected mocked request: ${path}` } })
   })
+  if (process.env.NETWORK_ISOLATED_SCREENSHOTS === '1') await context.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/, route => route.abort())
   const page = await context.newPage()
   page.on('pageerror', error => errors.push(error.message))
   await page.clock.setFixedTime(new Date('2026-12-14T08:00:00Z'))

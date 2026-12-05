@@ -1762,5 +1762,149 @@
   "Discard unsaved organization changes?": [
     "Abandonner les modifications non enregistrées des organisations ?",
     "هل تريد التخلّص من تغييرات الجهات غير المحفوظة؟"
+  ],
+  "AI-PRENEUR · EVENT OPERATIONS": [
+    "AI-PRENEUR · OPÉRATIONS DE L’ÉVÉNEMENT",
+    "AI-PRENEUR · إدارة الملتقى"
+  ],
+  "Event overview": [
+    "Vue d’ensemble de l’événement",
+    "نظرة عامة على الملتقى"
+  ],
+  "Operational snapshot from event data": [
+    "État opérationnel à partir des données de l’événement",
+    "ملخص تشغيلي استناداً إلى بيانات الملتقى"
+  ],
+  "Refresh overview": [
+    "Actualiser la vue d’ensemble",
+    "تحديث النظرة العامة"
+  ],
+  "Refreshing overview…": [
+    "Actualisation en cours…",
+    "جارٍ تحديث النظرة العامة…"
+  ],
+  "Event details": [
+    "Détails de l’événement",
+    "تفاصيل الملتقى"
+  ],
+  "Event status unavailable": [
+    "Statut de l’événement indisponible",
+    "حالة الملتقى غير متاحة"
+  ],
+  "Event in progress": [
+    "Événement en cours",
+    "الملتقى جارٍ"
+  ],
+  "Event dates unavailable": [
+    "Dates de l’événement indisponibles",
+    "تواريخ الملتقى غير متاحة"
+  ],
+  "Registration availability": [
+    "Disponibilité des inscriptions",
+    "إمكانية التسجيل"
+  ],
+  "Configured capacity": [
+    "Capacité configurée",
+    "السعة المحددة"
+  ],
+  "Capacity utilization": [
+    "Utilisation de la capacité",
+    "نسبة استخدام السعة"
+  ],
+  "Available now": [
+    "Disponible actuellement",
+    "متاح حالياً"
+  ],
+  "Unavailable": [
+    "Indisponible",
+    "غير متاح"
+  ],
+  "Unlimited": [
+    "Illimitée",
+    "غير محدودة"
+  ],
+  "Not applicable": [
+    "Non applicable",
+    "لا ينطبق"
+  ],
+  "Some overview data could not be refreshed. Available values are preserved.": [
+    "Certaines données de la vue d’ensemble n’ont pas pu être actualisées. Les valeurs disponibles sont conservées.",
+    "تعذر تحديث بعض بيانات النظرة العامة. تم الاحتفاظ بالقيم المتاحة."
+  ],
+  "Showing the last successfully loaded values for the affected data.": [
+    "Affichage des dernières valeurs chargées avec succès pour les données concernées.",
+    "يتم عرض آخر قيم تم تحميلها بنجاح للبيانات المتأثرة."
+  ],
+  "Retry overview": [
+    "Réessayer la vue d’ensemble",
+    "إعادة محاولة تحميل النظرة العامة"
+  ],
+  "Participation at a glance": [
+    "La participation en bref",
+    "المشاركة باختصار"
+  ],
+  "Last successful refresh": [
+    "Dernière actualisation réussie",
+    "آخر تحديث ناجح"
+  ],
+  "Loading overview data…": [
+    "Chargement des données de la vue d’ensemble…",
+    "جارٍ تحميل بيانات النظرة العامة…"
+  ],
+  "The API returned inconsistent values. Review the source data before relying on these figures.": [
+    "L’API a renvoyé des valeurs incohérentes. Vérifiez les données sources avant de vous fier à ces chiffres.",
+    "أعادت واجهة API قيماً غير متسقة. راجع البيانات المصدر قبل الاعتماد على هذه الأرقام."
+  ],
+  "Recorded check-ins by event date": [
+    "Présences enregistrées par date de l’événement",
+    "عمليات تسجيل الحضور حسب تاريخ الملتقى"
+  ],
+  "Daily attendance data unavailable.": [
+    "Données de présence quotidienne indisponibles.",
+    "بيانات الحضور اليومي غير متاحة."
+  ],
+  "check-ins": [
+    "présences",
+    "عمليات حضور"
+  ],
+  "No attendance has been recorded yet.": [
+    "Aucune présence n’a encore été enregistrée.",
+    "لم يتم تسجيل أي حضور بعد."
+  ],
+  "Daily attendance may be out of date.": [
+    "Les données de présence quotidienne peuvent être obsolètes.",
+    "قد تكون بيانات الحضور اليومي قديمة."
+  ],
+  "Quick actions": [
+    "Actions rapides",
+    "إجراءات سريعة"
+  ],
+  "N/A": [
+    "N/A",
+    "N/A"
+  ],
+  "Unique attendees": [
+    "Participants uniques présents",
+    "الحضور الفريد"
+  ],
+  "Total check-ins": [
+    "Total des présences enregistrées",
+    "إجمالي تسجيلات الحضور"
+  ],
+  "Cancelled registrations": [
+    "Inscriptions annulées",
+    "التسجيلات الملغاة"
+  ],
+  "Confirmed participant attendance rate": [
+    "Taux de présence des participants confirmés",
+    "نسبة حضور المشاركين المؤكدين"
+  ],
+  "Loading…": [
+    "Chargement…",
+    "جارٍ التحميل…"
+  ],
+  "No successful refresh yet": [
+    "Aucune actualisation réussie pour le moment",
+    "لم يتم التحديث بنجاح بعد"
   ]
 }

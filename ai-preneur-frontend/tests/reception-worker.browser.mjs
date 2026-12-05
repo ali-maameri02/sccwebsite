@@ -23,6 +23,7 @@ try {
     else throw new Error(`Unexpected API ${url}`)
     return route.fulfill({ json })
   })
+  if (process.env.NETWORK_ISOLATED_SCREENSHOTS === '1') await context.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/, route => route.abort())
   const page = await context.newPage(), chunks = []
   page.on('response', response => { if (/qr-scanner.*\.js/.test(response.url())) chunks.push([response.url(), response.status()]) })
   await page.clock.setFixedTime(new Date('2026-12-14T08:00:00Z'))

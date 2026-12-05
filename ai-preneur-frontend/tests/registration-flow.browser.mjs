@@ -35,6 +35,7 @@ async function setup({ width = 1280, language = 'en', theme = 'light', contentFa
     if (path.endsWith('/statistics/')) return route.fulfill({ json: { registered: 0, attendees: 0, confirmed_attendees: 0, by_day: [] } })
     return route.fulfill({ status: 404, json: { error: 'Unconfigured mock endpoint' } })
   })
+  if (process.env.NETWORK_ISOLATED_SCREENSHOTS === '1') await context.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/, route => route.abort())
   const page = await context.newPage()
   const runtimeErrors = []
   page.on('pageerror', error => runtimeErrors.push(error.message))

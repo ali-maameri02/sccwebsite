@@ -6,6 +6,7 @@ import type { Access, CheckInResult, EventInfo, Stats } from './event'
 import { EventContentEditor, OrganizationEditor } from './EventContentEditor'
 import { PreferenceControls, usePreferences } from './preferences'
 import { ReceptionWorkspace } from './components/reception/ReceptionWorkspace'
+import { EventOverview } from './components/dashboard/EventOverview'
 import { algiersDate, isEventDay } from './components/reception/receptionData'
 import './control.css'
 
@@ -17,7 +18,7 @@ type ParticipantPage = { items: Participant[]; total: number }
 type Tab = 'Overview' | 'Participants' | 'Check-in' | 'Speakers' | 'Program' | 'Organizations' | 'Settings'
 
 export default function Control() {
-  const { t } = usePreferences()
+  const { t, language } = usePreferences()
   const [loggingOut, setLoggingOut] = useState(false)
   const [receptionBusy, setReceptionBusy] = useState(false)
   const receptionBusyRef = useRef(false)
@@ -34,6 +35,12 @@ export default function Control() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const [stats, setStats] = useState<Stats>()
   const [event, setEvent] = useState<EventInfo>()
+  const [overviewLoading, setOverviewLoading] = useState(true)
+  const [eventLoading, setEventLoading] = useState(true)
+  const [statsLoading, setStatsLoading] = useState(true)
+  const [eventLoadError, setEventLoadError] = useState(false)
+  const [statsLoadError, setStatsLoadError] = useState(false)
+  const [lastSuccessfulRefresh, setLastSuccessfulRefresh] = useState<Date>()
   const [message, setMessage] = useState('')
 
   const expireSession = useCallback((reason?: unknown) => {
@@ -122,15 +129,29 @@ export default function Control() {
   function tabToView(value: Tab) { return ({ Overview: 'overview', Participants: 'participants', 'Check-in': 'reception', Speakers: 'speakers', Program: 'program', Organizations: 'organizations', Settings: 'settings' } as const)[value] }
 
   async function refresh() {
-    const [details, counts] = await Promise.allSettled([eventApi<EventInfo>('event/'), eventApi<Stats>('statistics/')])
-    if (details.status === 'fulfilled') setEvent(details.value)
-    if (counts.status === 'fulfilled') setStats(counts.value)
-    if (details.status === 'rejected') { if (!expireSession(details.reason)) throw details.reason; return }
-    if (counts.status === 'rejected') { if (!expireSession(counts.reason)) throw counts.reason; return }
+    setOverviewLoading(true)
+    setEventLoading(true)
+    setStatsLoading(true)
+    try {
+      const detailsPromise = eventApi<EventInfo>('event/').then(value => {
+        setEvent(value); setEventLoadError(false); setEventLoading(false)
+        return value
+      }, reason => { setEventLoadError(true); setEventLoading(false); throw reason })
+      const countsPromise = eventApi<Stats>('statistics/').then(value => {
+        setStats(value); setStatsLoadError(false); setStatsLoading(false)
+        return value
+      }, reason => { setStatsLoadError(true); setStatsLoading(false); throw reason })
+      const [details, counts] = await Promise.allSettled([detailsPromise, countsPromise])
+      const sessionFailure = [details, counts].find(result => result.status === 'rejected' && isSessionFailure(result.reason))
+      if (sessionFailure?.status === 'rejected') { expireSession(sessionFailure.reason); throw sessionFailure.reason }
+      if (details.status === 'fulfilled' && counts.status === 'fulfilled') setLastSuccessfulRefresh(new Date())
+      if (details.status === 'rejected') throw details.reason
+      if (counts.status === 'rejected') throw counts.reason
+    } finally { setOverviewLoading(false); setEventLoading(false); setStatsLoading(false) }
   }
   useEffect(() => {
-    if (access?.can_manage) void refresh().catch(reportError)
-  }, [access, reportError])
+    if (access?.can_manage) void refresh().catch(() => undefined)
+  }, [access?.can_manage])
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -188,16 +209,7 @@ export default function Control() {
         </form>}
       </section>}
       {access?.can_manage && <>
-        {tab === 'Overview' && stats && <section className="flow-card control-panel">
-          <h2>Participation</h2>
-          <div className="control-counts">
-            {([['Confirmed registrations', stats.registered], ['Unique attendees', stats.attendees],
-              ['Total check-ins', stats.checkins], ['Cancelled registrations', stats.cancelled]] as const).map(([label, count]) => <div key={label}><b>{count ?? 0}</b><small>{label}</small></div>)}
-          </div>
-          <h3>Attendance by day</h3>
-          {stats.by_day.length ? <ul>{stats.by_day.map(row => <li key={row.day}>{formatDay(row.day)} · {row.total}</li>)}</ul> : <p>No attendance recorded yet.</p>}
-          <p>{event?.registration_available ? 'Registration is open.' : 'Registration is closed.'}</p>
-        </section>}
+        {tab === 'Overview' && <EventOverview event={event} stats={stats} loading={overviewLoading} eventLoading={eventLoading} statsLoading={statsLoading} eventError={eventLoadError} statsError={statsLoadError} lastSuccessfulRefresh={lastSuccessfulRefresh} language={language} t={t} onRefresh={() => { void refresh().catch(() => undefined) }} onNavigate={navigate} />}
         {tab === 'Participants' && event && <Participants event={event} refresh={refresh} onDirtyChange={participantsDirty} onSessionExpired={onSessionExpired} />}
         {tab === 'Check-in' && event && <ReceptionWorkspace event={event} active={!loggingOut && !!access.can_manage} onRefresh={refresh} onBusyChange={onReceptionBusyChange} onDirtyChange={receptionDirty} onAccessLost={onReceptionAccessLost} />}
         {tab === 'Speakers' && <EventContentEditor key="speakers" section="speakers" onDirtyChange={contentDirty} onSessionExpired={onSessionExpired} />}
