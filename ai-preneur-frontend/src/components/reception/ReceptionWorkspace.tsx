@@ -10,9 +10,9 @@ import './reception.css'
 
 type Phase = 'idle' | 'lookup' | 'preview' | 'pending' | 'recorded' | 'uncertain' | 'error' | 'expired'
 type Capture = { code: string; day: string; name: string; email?: string }
-type Props = { event: EventInfo; active: boolean; onAccessLost: () => void; onBusyChange: (busy: boolean) => void; onDirtyChange: (dirty: boolean) => void; onRefresh: () => Promise<void> }
+type Props = { event: EventInfo; active: boolean; initialCode?: string; onInitialCodeConsumed?: () => void; onAccessLost: () => void; onBusyChange: (busy: boolean) => void; onDirtyChange: (dirty: boolean) => void; onRefresh: () => Promise<void> }
 
-export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, onDirtyChange, onRefresh }: Props) {
+export function ReceptionWorkspace({ event, active, initialCode = '', onInitialCodeConsumed, onAccessLost, onBusyChange, onDirtyChange, onRefresh }: Props) {
   const { t, language } = usePreferences()
   const [today, setToday] = useState(algiersDate)
   const [day, setDay] = useState(() => isEventDay(algiersDate(), event) ? algiersDate() : '')
@@ -32,6 +32,7 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
   const lock = useRef(new ReceptionLock())
   const lookupBusy = useRef(false)
   const status = useRef<HTMLDivElement>(null)
+  const handoffApplied = useRef(false)
   const accessLost = useRef(onAccessLost); accessLost.current = onAccessLost
   const busyChanged = useRef(onBusyChange); busyChanged.current = onBusyChange
   const activeRef = useRef(active); activeRef.current = active
@@ -41,6 +42,18 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
   const already = !!participant?.checkins.includes(day)
   const hasUnresolvedOperation = phase === 'pending' || phase === 'uncertain' || phase === 'lookup' && !!capture
   useEffect(() => { onDirtyChange(hasUnresolvedOperation) }, [hasUnresolvedOperation, onDirtyChange])
+
+  useEffect(() => {
+    if (!initialCode || handoffApplied.current) return
+    handoffApplied.current = true
+    reset(initialCode)
+    onInitialCodeConsumed?.()
+    window.requestAnimationFrame(() => {
+      const input = document.getElementById('reception-code')
+      input?.scrollIntoView({ block: 'center', behavior: 'instant' })
+      input?.focus({ preventScroll: true })
+    })
+  }, [initialCode, onInitialCodeConsumed])
 
   function authFailure(reason: unknown) {
     if (reason instanceof ApiError && (reason.status === 401 || reason.status === 403) && !reason.fieldErrors.code?.includes('csrf_failed')) {

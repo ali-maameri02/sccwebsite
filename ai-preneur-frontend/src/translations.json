@@ -1906,5 +1906,225 @@
   "No successful refresh yet": [
     "Aucune actualisation réussie pour le moment",
     "لم يتم التحديث بنجاح بعد"
+  ],
+  "OPERATIONS": [
+    "OPÉRATIONS",
+    "العمليات"
+  ],
+  "Search registrations and review participant details or status.": [
+    "Recherchez des inscriptions et consultez les informations ou le statut des participants.",
+    "ابحث عن التسجيلات وراجع بيانات المشاركين أو حالتهم."
+  ],
+  "{{count}} registrations": [
+    "{{count}} inscriptions",
+    "{{count}} تسجيلات"
+  ],
+  "Participant directory": [
+    "Annuaire des participants",
+    "دليل المشاركين"
+  ],
+  "Search participants": [
+    "Rechercher des participants",
+    "ابحث عن المشاركين"
+  ],
+  "Search by name, email, organization, club, or exact registration code.": [
+    "Recherchez par nom, e-mail, organisation, club ou code d’inscription exact.",
+    "ابحث بالاسم أو البريد الإلكتروني أو المؤسسة أو النادي أو رمز التسجيل الكامل."
+  ],
+  "Enter a name or registration code": [
+    "Saisissez un nom ou un code d’inscription",
+    "أدخل اسمًا أو رمز تسجيل"
+  ],
+  "Clear": [
+    "Effacer",
+    "مسح"
+  ],
+  "Search": [
+    "Rechercher",
+    "بحث"
+  ],
+  "Participant": [
+    "Participant",
+    "المشارك"
+  ],
+  "Organization": [
+    "Organisation",
+    "المؤسسة"
+  ],
+  "Attendance": [
+    "Présence",
+    "الحضور"
+  ],
+  "Actions": [
+    "Actions",
+    "الإجراءات"
+  ],
+  "{{count}} days": [
+    "{{count}} jours",
+    "{{count}} أيام"
+  ],
+  "1 day": [
+    "1 jour",
+    "يوم واحد"
+  ],
+  "View details": [
+    "Voir les détails",
+    "عرض التفاصيل"
+  ],
+  "Participant pages": [
+    "Pages des participants",
+    "صفحات المشاركين"
+  ],
+  "Pagination before participant list": [
+    "Pagination avant la liste des participants",
+    "التنقل قبل قائمة المشاركين"
+  ],
+  "Pagination after participant list": [
+    "Pagination après la liste des participants",
+    "التنقل بعد قائمة المشاركين"
+  ],
+  "Page {{page}} of {{pages}}": [
+    "Page {{page}} sur {{pages}}",
+    "الصفحة {{page}} من {{pages}}"
+  ],
+  "Participant registrations, page {{page}} of {{pages}}": [
+    "Inscriptions des participants, page {{page}} sur {{pages}}",
+    "تسجيلات المشاركين، الصفحة {{page}} من {{pages}}"
+  ],
+  "Loading participants…": [
+    "Chargement des participants…",
+    "جارٍ تحميل المشاركين…"
+  ],
+  "No participants found": [
+    "Aucun participant trouvé",
+    "لم يتم العثور على مشاركين"
+  ],
+  "No registrations yet": [
+    "Aucune inscription pour le moment",
+    "لا توجد تسجيلات حتى الآن"
+  ],
+  "Try another search term.": [
+    "Essayez un autre terme de recherche.",
+    "جرّب عبارة بحث أخرى."
+  ],
+  "New registrations will appear here.": [
+    "Les nouvelles inscriptions apparaîtront ici.",
+    "ستظهر التسجيلات الجديدة هنا."
+  ],
+  "No organization provided": [
+    "Aucune organisation renseignée",
+    "لم تُحدّد مؤسسة"
+  ],
+  "Not provided": [
+    "Non renseigné",
+    "غير محدد"
+  ],
+  "PARTICIPANT RECORD": [
+    "DOSSIER DU PARTICIPANT",
+    "ملف المشارك"
+  ],
+  "Close details": [
+    "Fermer les détails",
+    "إغلاق التفاصيل"
+  ],
+  "Email": [
+    "E-mail",
+    "البريد الإلكتروني"
+  ],
+  "Club": [
+    "Club",
+    "النادي"
+  ],
+  "Registration code": [
+    "Code d’inscription",
+    "رمز التسجيل"
+  ],
+  "Activities": [
+    "Activités",
+    "الأنشطة"
+  ],
+  "Recorded attendance": [
+    "Présences enregistrées",
+    "الحضور المسجل"
+  ],
+  "No attendance recorded": [
+    "Aucune présence enregistrée",
+    "لا يوجد حضور مسجل"
+  ],
+  "Open in Reception": [
+    "Ouvrir dans l’accueil",
+    "فتح في الاستقبال"
+  ],
+  "Close": [
+    "Fermer",
+    "إغلاق"
+  ],
+  "Cancel this registration?": [
+    "Annuler cette inscription ?",
+    "هل تريد إلغاء هذا التسجيل؟"
+  ],
+  "Restore this registration?": [
+    "Restaurer cette inscription ?",
+    "هل تريد استعادة هذا التسجيل؟"
+  ],
+  "This will change the registration status. Historical attendance will remain recorded.": [
+    "Le statut de l’inscription sera modifié. Les présences passées resteront enregistrées.",
+    "ستتغير حالة التسجيل، وسيظل الحضور السابق محفوظًا."
+  ],
+  "This will request restoration under the current event capacity and participation limits.": [
+    "La restauration sera soumise à la capacité actuelle de l’événement et aux limites de participation.",
+    "ستخضع الاستعادة لسعة الفعالية الحالية وحدود المشاركة."
+  ],
+  "Keep registration": [
+    "Garder l’inscription",
+    "إبقاء التسجيل"
+  ],
+  "Confirm cancellation": [
+    "Confirmer l’annulation",
+    "تأكيد الإلغاء"
+  ],
+  "Confirm restoration": [
+    "Confirmer la restauration",
+    "تأكيد الاستعادة"
+  ],
+  "Registration cancelled. Historical attendance is preserved.": [
+    "Inscription annulée. Les présences passées sont conservées.",
+    "أُلغي التسجيل مع الحفاظ على سجل الحضور السابق."
+  ],
+  "Registration restored.": [
+    "Inscription restaurée.",
+    "تمت استعادة التسجيل."
+  ],
+  "The registration change was saved, but dashboard data could not be refreshed. Retry refresh.": [
+    "La modification est enregistrée, mais les données du tableau de bord n’ont pas pu être actualisées. Réessayez.",
+    "حُفظ التغيير، لكن تعذر تحديث بيانات لوحة التحكم. أعد المحاولة."
+  ],
+  "The result of this change is uncertain. Check the participant status before taking another action.": [
+    "Le résultat de cette modification est incertain. Vérifiez le statut du participant avant toute autre action.",
+    "نتيجة هذا التغيير غير مؤكدة. تحقق من حالة المشارك قبل تنفيذ أي إجراء آخر."
+  ],
+  "The participant status could not be verified. Search again before taking another action.": [
+    "Le statut du participant n’a pas pu être vérifié. Relancez la recherche avant toute autre action.",
+    "تعذر التحقق من حالة المشارك. أعد البحث قبل تنفيذ أي إجراء آخر."
+  ],
+  "Check participant status": [
+    "Vérifier le statut du participant",
+    "تحقق من حالة المشارك"
+  ],
+  "The latest participant status has been checked.": [
+    "Le dernier statut du participant a été vérifié.",
+    "تم التحقق من أحدث حالة للمشارك."
+  ],
+  "Retry refresh": [
+    "Réessayer l’actualisation",
+    "إعادة محاولة التحديث"
+  ],
+  "Dashboard data refreshed.": [
+    "Les données du tableau de bord ont été actualisées.",
+    "تم تحديث بيانات لوحة التحكم."
+  ],
+  "Dashboard data could not be refreshed. Try again.": [
+    "Les données du tableau de bord n’ont pas pu être actualisées. Réessayez.",
+    "تعذر تحديث بيانات لوحة التحكم. حاول مرة أخرى."
   ]
 }

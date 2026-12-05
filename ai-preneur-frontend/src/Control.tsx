@@ -1,20 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { api, isSessionFailure } from './api'
-import { eventApi, eventDays, fields, formatDay } from './event'
-import type { Access, CheckInResult, EventInfo, Stats } from './event'
+import { eventApi, fields } from './event'
+import type { Access, EventInfo, Stats } from './event'
 import { EventContentEditor, OrganizationEditor } from './EventContentEditor'
 import { PreferenceControls, usePreferences } from './preferences'
 import { ReceptionWorkspace } from './components/reception/ReceptionWorkspace'
 import { EventOverview } from './components/dashboard/EventOverview'
-import { algiersDate, isEventDay } from './components/reception/receptionData'
+import { ParticipantsDirectory } from './components/dashboard/ParticipantsDirectory'
 import './control.css'
 
-type Participant = {
-  id: number; name: string; email: string; organization: string; club: string; phone: string
-  code: string; status: 'confirmed' | 'cancelled'; checkins: string[]; activities: string[]
-}
-type ParticipantPage = { items: Participant[]; total: number }
 type Tab = 'Overview' | 'Participants' | 'Check-in' | 'Speakers' | 'Program' | 'Organizations' | 'Settings'
 
 export default function Control() {
@@ -42,6 +37,7 @@ export default function Control() {
   const [statsLoadError, setStatsLoadError] = useState(false)
   const [lastSuccessfulRefresh, setLastSuccessfulRefresh] = useState<Date>()
   const [message, setMessage] = useState('')
+  const [receptionHandoffCode, setReceptionHandoffCode] = useState('')
 
   const expireSession = useCallback((reason?: unknown) => {
     if (!isSessionFailure(reason)) return false
@@ -106,16 +102,19 @@ export default function Control() {
     window.addEventListener('popstate', sync)
     return () => window.removeEventListener('popstate', sync)
   }, [receptionBusy, dirty, tab, t])
-  function navigate(next: Tab) {
-    if (next === tab || busy) return
+  function navigate(next: Tab): boolean {
+    if (next === tab) return true
+    if (busy) return false
     const hasDirtyPanel = Object.values(dirtyPanelsRef.current).some(Boolean)
-    if (receptionBusyRef.current || receptionBusy || hasDirtyPanel || dirty) { setMessage(t(receptionBusyRef.current || receptionBusy ? 'Finish or reconcile the current reception operation before leaving.' : 'Save or discard your changes before leaving this section.')); setMobileNav(false); return }
+    if (receptionBusyRef.current || receptionBusy || hasDirtyPanel || dirty) { setMessage(t(receptionBusyRef.current || receptionBusy ? 'Finish or reconcile the current reception operation before leaving.' : 'Save or discard your changes before leaving this section.')); setMobileNav(false); return false }
     setError(''); setMessage(''); setMobileNav(false)
     const url = new URL(window.location.href); url.searchParams.set('view', tabToView(next))
     window.history.pushState({ view: tabToView(next) }, '', url)
     setTab(next)
     document.querySelector('main.control-shell h1')?.scrollIntoView({ block: 'start' })
+    return true
   }
+  function handoffToReception(code: string) { if (navigate('Check-in')) setReceptionHandoffCode(code) }
   function guardPublicNavigation(event: React.MouseEvent<HTMLAnchorElement>) {
     const operationBusy = receptionBusyRef.current || receptionBusy
     if (!operationBusy && !Object.values(dirtyPanelsRef.current).some(Boolean) && !dirty) return
@@ -210,8 +209,8 @@ export default function Control() {
       </section>}
       {access?.can_manage && <>
         {tab === 'Overview' && <EventOverview event={event} stats={stats} loading={overviewLoading} eventLoading={eventLoading} statsLoading={statsLoading} eventError={eventLoadError} statsError={statsLoadError} lastSuccessfulRefresh={lastSuccessfulRefresh} language={language} t={t} onRefresh={() => { void refresh().catch(() => undefined) }} onNavigate={navigate} />}
-        {tab === 'Participants' && event && <Participants event={event} refresh={refresh} onDirtyChange={participantsDirty} onSessionExpired={onSessionExpired} />}
-        {tab === 'Check-in' && event && <ReceptionWorkspace event={event} active={!loggingOut && !!access.can_manage} onRefresh={refresh} onBusyChange={onReceptionBusyChange} onDirtyChange={receptionDirty} onAccessLost={onReceptionAccessLost} />}
+        {tab === 'Participants' && event && <ParticipantsDirectory refresh={refresh} onDirtyChange={participantsDirty} onSessionExpired={onSessionExpired} onReceptionHandoff={handoffToReception} />}
+        {tab === 'Check-in' && event && <ReceptionWorkspace event={event} active={!loggingOut && !!access.can_manage} initialCode={receptionHandoffCode} onInitialCodeConsumed={() => setReceptionHandoffCode('')} onRefresh={refresh} onBusyChange={onReceptionBusyChange} onDirtyChange={receptionDirty} onAccessLost={onReceptionAccessLost} />}
         {tab === 'Speakers' && <EventContentEditor key="speakers" section="speakers" onDirtyChange={contentDirty} onSessionExpired={onSessionExpired} />}
         {tab === 'Program' && event && <EventContentEditor section="program" startsOn={event.starts_on} onDirtyChange={contentDirty} onSessionExpired={onSessionExpired} />}
         {tab === 'Organizations' && <OrganizationEditor onDirtyChange={organizationsDirty} onSessionExpired={onSessionExpired} />}
@@ -249,89 +248,8 @@ function DrawerGuard({children, drawerRef, returnFocus, onClose}: {children: Rea
   return <>{children}</>
 }
 
-function useAction(onSessionExpired?: (reason: unknown) => boolean) {
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  async function run(action: () => Promise<string>) {
-    setError('')
-    setMessage('')
-    setBusy(true)
-    try { setMessage(await action()) }
-    catch (reason) { if (!onSessionExpired?.(reason)) setError(reason instanceof Error ? reason.message : 'The request failed.') }
-    finally { setBusy(false) }
-  }
-  return { busy, run, error, message, setError }
-}
-
-function Notice({ error, message }: { error: string; message: string }) {
-  return <>{error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}</>
-}
-
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="flow-card control-panel"><h2>{title}</h2>{children}</section>
-}
-
-function Participants({ event, refresh, onDirtyChange, onSessionExpired }: { event: EventInfo; refresh: () => Promise<void>; onDirtyChange: (dirty: boolean) => void; onSessionExpired: (reason: unknown) => boolean }) {
-  const [search, setSearch] = useState('')
-  const [query, setQuery] = useState('')
-  const [page, setPage] = useState(1)
-  const [day, setDay] = useState(() => isEventDay(algiersDate(), event) ? algiersDate() : '')
-  const [rows, setRows] = useState<ParticipantPage>()
-  const action = useAction(onSessionExpired)
-  useEffect(() => { onDirtyChange(search.trim() !== query || action.busy) }, [search, query, action.busy, onDirtyChange])
-  function runAction(work: () => Promise<string>) {
-    onDirtyChange(true)
-    return action.run(work).finally(() => onDirtyChange(search.trim() !== query))
-  }
-  const path = `participants/?q=${encodeURIComponent(query)}&page=${page}`
-  useEffect(() => {
-    let active = true
-    eventApi<ParticipantPage>(path).then(result => { if (active) setRows(result) })
-      .catch(reason => { if (active && !onSessionExpired(reason)) action.setError(reason.message) })
-    return () => { active = false }
-  }, [path])
-  return <Panel title="Participants">
-    <form className="registration-form" onSubmit={e => { e.preventDefault(); setPage(1); setQuery(search.trim()); onDirtyChange(false) }}>
-      <label>Search by name, email, club, organization, or pass code<input value={search} onChange={e => { setSearch(e.target.value); onDirtyChange(e.target.value.trim() !== query || action.busy) }} /></label>
-      <button className="secondary">Search</button>
-    </form>
-    <label>Attendance day <DaySelect event={event} value={day} onChange={setDay} /></label>
-    <Notice {...action} />
-    <p>{rows ? `${rows.total} matching registrations` : 'Loading participants…'}</p>
-    {rows?.items.length ? <div className="control-table"><table>
-      <thead><tr><th>Participant</th><th>Organization</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody>{rows.items.map(row => <tr key={row.id}>
-        <td><strong>{row.name}</strong><br />{row.email}{row.phone && <><br />{row.phone}</>}</td>
-        <td>{row.organization}<br />{row.club}</td>
-        <td>{row.status}<br />{row.checkins.length} event days</td>
-        <td><div className="control-actions">
-          <button className="secondary" disabled={action.busy} onClick={() => void runAction(async () => {
-            await eventApi(`participants/${row.id}/`, 'PATCH', { status: row.status === 'confirmed' ? 'cancelled' : 'confirmed' })
-            setRows(await eventApi<ParticipantPage>(path))
-            await refresh()
-            return 'Registration updated.'
-          })}>{row.status === 'confirmed' ? 'Cancel registration' : 'Restore registration'}</button>
-          <button className="secondary" disabled={!isEventDay(day, event) || action.busy || row.status !== 'confirmed' || row.checkins.includes(day)} onClick={() => void runAction(async () => {
-            const result = await eventApi<CheckInResult>('attendance/', 'POST', { code: row.code, day })
-            setRows(await eventApi<ParticipantPage>(path))
-            await refresh()
-            return result.duplicate ? 'Attendance was already recorded.' : 'Attendance recorded.'
-          })}>{row.checkins.includes(day) ? 'Checked in' : 'Check in'}</button>
-        </div></td>
-      </tr>)}</tbody>
-    </table></div> : rows && <p>No participants match this search.</p>}
-    <div className="control-actions">
-      <button className="secondary" disabled={page === 1 || action.busy} onClick={() => setPage(page - 1)}>Previous</button>
-      <span>Page {page}</span>
-      <button className="secondary" disabled={!rows || rows.total <= page * 50 || action.busy} onClick={() => setPage(page + 1)}>Next</button>
-    </div>
-  </Panel>
-}
-
-function DaySelect({ event, value, onChange }: { event: EventInfo; value: string; onChange: (day: string) => void }) {
-  const { t, language } = usePreferences()
-  return <select value={value} onChange={e => onChange(e.target.value)}><option value="">{t('Select an event date')}</option>{eventDays(event).map(date => <option key={date} value={date}>{formatDay(date, language)}</option>)}</select>
 }
 
 
