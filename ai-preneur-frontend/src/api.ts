@@ -15,6 +15,10 @@ export class ApiError extends Error {
   }
 }
 
+export function isSessionFailure(reason: unknown): reason is ApiError {
+  return reason instanceof ApiError && (reason.status === 401 || reason.status === 403) && !reason.fieldErrors.code?.includes('csrf_failed')
+}
+
 function messages(value: unknown): string[] {
   if (typeof value === 'string') return [value]
   if (Array.isArray(value)) return value.flatMap(messages)

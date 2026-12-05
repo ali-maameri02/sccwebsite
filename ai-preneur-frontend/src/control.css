@@ -16,3 +16,59 @@
 .control-panel input, .control-panel select, .control-panel textarea { color: var(--blue-900); }
 .control-panel textarea { width: 100%; border: 1px solid var(--blue-100); border-radius: .75rem; padding: .7rem; }
 .control-shell .event-content-editor + .control-panel { margin-top: var(--space-4); }
+
+/* Phase 6.2 dashboard shell */
+.control-page { min-height: 100vh; background: var(--color-page); color: var(--color-text); }
+.dashboard-sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; width: 264px; z-index: 30; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6) var(--space-4); color: white; background: var(--brand-navy); }
+.dashboard-brand { display: grid; gap: var(--space-2); padding: var(--space-3); color: white; font-weight: var(--weight-bold); font-size: 1.25rem; text-decoration: none; }
+.dashboard-brand span, .dashboard-nav-group h2 { color: #A9C5FF; font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: .08em; text-transform: uppercase; }
+.dashboard-nav { display: grid; gap: var(--space-5); }
+.dashboard-nav-group { display: grid; gap: var(--space-1); }
+.dashboard-nav-group h2 { margin: 0; padding: var(--space-2) var(--space-3); }
+.dashboard-nav button, .dashboard-signout { min-height: 46px; width: 100%; border: 1px solid transparent; border-radius: var(--radius-sm); padding: var(--space-3); text-align: start; background: transparent; color: #fff; font: var(--text-sm) var(--font-ui); }
+.dashboard-nav button:hover, .dashboard-signout:hover { background: #142B60; }
+.dashboard-nav button.active { background: var(--brand-blue); color: #fff; font-weight: var(--weight-medium); }
+.dashboard-signout { margin-block-start: auto; border-color: #405987; }
+.dashboard-main { min-height: 100vh; margin-inline-start: 264px; }
+.dashboard-main .control-header { position: sticky; top: 0; z-index: 20; min-height: 78px; padding: var(--space-3) var(--space-8); background: var(--color-chrome); border-bottom: 1px solid var(--color-border); backdrop-filter: blur(12px); }
+.dashboard-header-title span { color: var(--color-link); font-size: var(--text-xs); letter-spacing: .08em; }
+.dashboard-header-title h1 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.dashboard-menu-toggle { display: none; min-height: 44px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-link); background: var(--color-surface); }
+.dashboard-sidebar :focus-visible, .dashboard-mobile-drawer :focus-visible, .dashboard-main :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.dashboard-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: #0009; }
+.dashboard-mobile-drawer { width: min(86vw, 320px); height: 100%; padding: var(--space-5); overflow-y: auto; color: var(--color-text); background: var(--color-surface); }
+.dashboard-drawer-close { min-height: 44px; margin-block-end: var(--space-4); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-link); }
+.dashboard-mobile-drawer .dashboard-nav button { color: var(--color-text); }
+.dashboard-mobile-drawer .dashboard-nav button.active { color: #fff; }
+.dashboard-mobile-drawer .dashboard-nav-group h2 { color: var(--color-link); }
+.dashboard-mobile-drawer .dashboard-signout { color: var(--color-text); border-color: var(--color-border); }
+.dashboard-mobile-drawer .dashboard-signout:hover { background: var(--color-chrome); }
+@media (max-width: 900px) {
+ .dashboard-sidebar { display: none; }
+ .dashboard-main { margin-inline-start: 0; }
+ .dashboard-menu-toggle { display: inline-flex; align-items: center; }
+ .dashboard-main .control-header { padding-inline: var(--space-4); }
+ .control-shell { width: min(100% - 1.5rem, 1120px); padding-block-start: var(--space-5); }
+}
+@media (prefers-reduced-transparency: reduce) { .dashboard-main .control-header { backdrop-filter: none; } }
+/* Final Phase 6.2 refinements */
+.control-tabs[hidden] { display: none !important; }
+.dashboard-brand { grid-template-columns: 42px 1fr; align-items: center; column-gap: var(--space-3); }
+.dashboard-brand img { grid-row: span 2; display: block; width: 42px; height: 42px; object-fit: contain; }
+.dashboard-brand span { color: white; letter-spacing: .01em; font-size: 1rem; }
+.dashboard-brand small { color: #A9C5FF; font-size: var(--text-xs); }
+.dashboard-menu-toggle { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 1.25rem; }
+.dashboard-header-actions { display: flex; align-items: center; gap: var(--space-5); }
+.dashboard-return-link { color: var(--color-link); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: .2em; }
+.dashboard-return-link:hover { color: var(--color-text); }
+.dashboard-mobile-drawer .dashboard-return-link { display: inline-flex; min-height: 44px; align-items: center; margin-block-start: var(--space-4); padding-inline: var(--space-3); }
+@media (max-width: 900px) {
+ .dashboard-main .control-header { min-height: 64px; display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: var(--space-3); }
+ .dashboard-return-header { display: none; }
+ .dashboard-header-title { min-width: 0; }
+ .dashboard-header-title h1 { font-size: var(--text-base); }
+ .dashboard-header-title span { font-size: .65rem; }
+ .dashboard-main .preference-controls { gap: var(--space-1); }
+ .dashboard-main .preference-controls select, .dashboard-main .preference-controls button { min-height: 40px; }
+ .dashboard-shell .control-shell { padding-block-start: var(--space-3); }
+}

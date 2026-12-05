@@ -872,12 +872,12 @@
     "التنقل على الهاتف"
   ],
   "Open navigation": [
-    "Ouvrir le menu",
-    "فتح قائمة التنقل"
+    "Ouvrir la navigation",
+    "فتح التنقل"
   ],
   "Close navigation": [
-    "Fermer le menu",
-    "إغلاق قائمة التنقل"
+    "Fermer la navigation",
+    "إغلاق التنقل"
   ],
   "Explore AI-PRENEUR": [
     "Découvrir AI-PRENEUR",
@@ -1722,5 +1722,45 @@
   "Attendance verified": [
     "Présence vérifiée",
     "تم التحقق من الحضور"
+  ],
+  "Operations": [
+    "Opérations",
+    "العمليات"
+  ],
+  "Content": [
+    "Contenu",
+    "المحتوى"
+  ],
+  "Configuration": [
+    "Configuration",
+    "الإعدادات"
+  ],
+  "Reception": [
+    "Accueil",
+    "الاستقبال"
+  ],
+  "Retry session": [
+    "Réessayer la session",
+    "إعادة محاولة الجلسة"
+  ],
+  "Retry": [
+    "Réessayer",
+    "إعادة المحاولة"
+  ],
+  "The request failed.": [
+    "La requête a échoué.",
+    "فشل الطلب."
+  ],
+  "Save or discard your changes before leaving this section.": [
+    "Enregistrez ou annulez vos modifications avant de quitter cette section.",
+    "احفظ تغييراتك أو تخلّص منها قبل مغادرة هذا القسم."
+  ],
+  "Finish or reconcile the current reception operation before leaving.": [
+    "Terminez ou vérifiez l’opération d’accueil en cours avant de quitter.",
+    "أكمل عملية الاستقبال الحالية أو تحقّق منها قبل المغادرة."
+  ],
+  "Discard unsaved organization changes?": [
+    "Abandonner les modifications non enregistrées des organisations ?",
+    "هل تريد التخلّص من تغييرات الجهات غير المحفوظة؟"
   ]
 }

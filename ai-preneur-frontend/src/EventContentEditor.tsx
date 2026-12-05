@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { eventApi, fields } from './event'
 import type { EventInfo, OrganizationLogo, ProgramItem, Speaker } from './event'
+import { isSessionFailure } from './api'
+import { usePreferences } from './preferences'
 import './event-editor.css'
 
 type Field = [key: string, label: string, type?: string, optional?: boolean]
@@ -43,18 +45,21 @@ function PictureInput({ value, onChange, label, maxKiB = 1024 }: {
   </fieldset>
 }
 
-export function EventContentEditor({ section, startsOn }: { section: 'program' | 'speakers' | 'cover'; startsOn?: string }) {
+export function EventContentEditor({ section, startsOn, onDirtyChange, onSessionExpired }: { section: 'program' | 'speakers' | 'cover'; startsOn?: string; onDirtyChange?: (dirty: boolean) => void; onSessionExpired?: (reason: unknown) => boolean }) {
   const [rows, setRows] = useState<(ProgramItem | Speaker)[]>([])
   const [speakers, setSpeakers] = useState<Speaker[]>([])
   const [event, setEvent] = useState<EventInfo>()
   const [editing, setEditing] = useState<ProgramItem | Speaker | 'new' | null>(null)
   const [picture, setPicture] = useState('')
+  const [baselinePicture, setBaselinePicture] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const endpoint = section + '/'
   const isProgram = section === 'program'
+  const dirty = section === 'cover' ? picture !== baselinePicture : editing !== null
+  useEffect(() => { onDirtyChange?.(dirty); return () => onDirtyChange?.(false) }, [dirty, onDirtyChange])
 
   useEffect(() => {
     let active = true
@@ -62,7 +67,7 @@ export function EventContentEditor({ section, startsOn }: { section: 'program' |
       try {
         if (section === 'cover') {
           const settings = await eventApi<EventInfo>('event/')
-          if (active) { setEvent(settings); setPicture(settings.hackathon_cover) }
+          if (active) { setEvent(settings); setPicture(settings.hackathon_cover); setBaselinePicture(settings.hackathon_cover) }
         } else {
           const [content, profiles, settings] = await Promise.all([
             eventApi<(ProgramItem | Speaker)[]>(endpoint + '?manage=1'),
@@ -73,23 +78,24 @@ export function EventContentEditor({ section, startsOn }: { section: 'program' |
         }
         if (active) setLoaded(true)
       } catch (reason) {
-        if (active) setError(reason instanceof Error ? reason.message : 'Could not load event content.')
+        if (active && !onSessionExpired?.(reason)) setError(reason instanceof Error ? reason.message : 'Could not load event content.')
       }
     }
     void load()
     return () => { active = false }
-  }, [section, endpoint, isProgram, startsOn])
+  }, [section, endpoint, isProgram, startsOn, onSessionExpired])
 
   async function save(work: () => Promise<void>) {
     setBusy(true)
     setError('')
     setMessage('')
     try { await work(); setMessage('Changes saved.') }
-    catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not save changes.') }
+    catch (reason) { if (!onSessionExpired?.(reason)) setError(reason instanceof Error ? reason.message : 'Could not save changes.') }
     finally { setBusy(false) }
   }
 
   function edit(row: typeof editing) {
+    onDirtyChange?.(row !== null)
     setEditing(row)
     setPicture(row && row !== 'new' && 'photo' in row ? row.photo : '')
     setError('')
@@ -104,10 +110,12 @@ export function EventContentEditor({ section, startsOn }: { section: 'program' |
       void save(async () => {
         const next = await eventApi<EventInfo>('event/', 'PATCH', { hackathon_cover: picture })
         setPicture(next.hackathon_cover)
+        setBaselinePicture(next.hackathon_cover)
+        onDirtyChange?.(false)
       })
     }}>
       <fieldset disabled={busy}>
-        <PictureInput label="Hackathon cover image" value={picture} onChange={setPicture} />
+        <PictureInput label="Hackathon cover image" value={picture} onChange={value => { setPicture(value); onDirtyChange?.(value !== baselinePicture) }} />
         <button>Save cover</button>
       </fieldset>
     </form> : <>
@@ -162,37 +170,49 @@ const organizationGroups = {
 
 type OrganizationGroup = keyof typeof organizationGroups
 
-export function OrganizationEditor() {
+export function OrganizationEditor({ onDirtyChange, onSessionExpired }: { onDirtyChange?: (dirty: boolean) => void; onSessionExpired?: (reason: unknown) => boolean }) {
+  const { t } = usePreferences()
   const [group, setGroup] = useState<OrganizationGroup>('partner_logos')
+  const [groupDirty, setGroupDirty] = useState(false)
+  const updateDirty = useCallback((dirty: boolean) => { setGroupDirty(dirty); onDirtyChange?.(dirty) }, [onDirtyChange])
   return <section className="event-content-editor">
     <h2>Organizations</h2>
     <p>Manage the names and logos published on the event website.</p>
     <div className="organization-editor-tabs" role="group" aria-label="Organization group">
       {(Object.keys(organizationGroups) as OrganizationGroup[]).map(key => <button
-        key={key} type="button" aria-pressed={key === group} onClick={() => setGroup(key)}
+        key={key} type="button" aria-pressed={key === group} onClick={() => {
+          if (groupDirty && !window.confirm(t('Discard unsaved organization changes?'))) return
+          updateDirty(false)
+          setGroup(key)
+        }}
       >{organizationGroups[key]}</button>)}
     </div>
-    <OrganizationGroupEditor key={group} group={group} />
+    <OrganizationGroupEditor key={group} group={group} onDirtyChange={updateDirty} onSessionExpired={onSessionExpired} />
   </section>
 }
 
-function OrganizationGroupEditor({ group }: { group: OrganizationGroup }) {
+function OrganizationGroupEditor({ group, onDirtyChange, onSessionExpired }: { group: OrganizationGroup; onDirtyChange?: (dirty: boolean) => void; onSessionExpired?: (reason: unknown) => boolean }) {
   const [logos, setLogos] = useState<(OrganizationLogo & { id: number })[]>()
+  const updateDirty = useCallback((dirty: boolean) => onDirtyChange?.(dirty), [onDirtyChange])
   const nextId = useRef(0)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [baseline, setBaseline] = useState('')
+  const serialized = JSON.stringify(logos?.map(({name,logo})=>({name,logo})) ?? [])
+  useEffect(() => { updateDirty(!!logos && !!baseline && serialized !== baseline); return () => updateDirty(false) }, [serialized, baseline, logos, updateDirty])
 
   useEffect(() => {
     let active = true
     eventApi<EventInfo>('event/').then(event => {
-      if (active) setLogos((event[group] ?? []).map(entry => ({ ...entry, id: nextId.current++ })))
-    }).catch(reason => { if (active) setError(reason.message) })
+      if (active) { const rows=(event[group] ?? []).map(entry => ({ ...entry, id: nextId.current++ })); setLogos(rows); setBaseline(JSON.stringify(rows.map(({name,logo})=>({name,logo})))) }
+    }).catch(reason => { if (active && !onSessionExpired?.(reason)) setError(reason.message) })
     return () => { active = false }
-  }, [group])
+  }, [group, onSessionExpired])
 
   function change(next: NonNullable<typeof logos>) {
     setLogos(next)
+    updateDirty(true)
     setMessage('')
     setError('')
   }
@@ -207,10 +227,10 @@ function OrganizationGroupEditor({ group }: { group: OrganizationGroup }) {
       try {
         const entries = logos.map(({ name, logo }) => ({ name, logo }))
         const event = await eventApi<EventInfo>('event/', 'PATCH', { [group]: entries })
-        setLogos(event[group].map((entry, index) => ({ ...entry, id: logos[index].id })))
+        const saved=event[group].map((entry, index) => ({ ...entry, id: logos[index].id })); setLogos(saved); setBaseline(JSON.stringify(saved.map(({name,logo})=>({name,logo})))); updateDirty(false)
         setMessage('Organizations saved.')
       } catch (reason) {
-        setError(reason instanceof Error ? reason.message : 'Could not save organizations.')
+        if (!onSessionExpired?.(reason)) setError(reason instanceof Error ? reason.message : 'Could not save organizations.')
       } finally {
         setBusy(false)
       }
@@ -220,6 +240,7 @@ function OrganizationGroupEditor({ group }: { group: OrganizationGroup }) {
         {logos.map((entry, index) => {
           function edit(patch: Partial<OrganizationLogo>) {
             setLogos(current => current?.map(item => item.id === entry.id ? { ...item, ...patch } : item))
+            updateDirty(true)
             setMessage('')
             setError('')
           }

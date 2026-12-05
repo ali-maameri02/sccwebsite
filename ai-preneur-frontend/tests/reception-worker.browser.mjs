@@ -27,7 +27,7 @@ try {
   page.on('response', response => { if (/qr-scanner.*\.js/.test(response.url())) chunks.push([response.url(), response.status()]) })
   await page.clock.setFixedTime(new Date('2026-12-14T08:00:00Z'))
   await page.goto(new URL('control', process.env.RECEPTION_BASE_URL || 'http://127.0.0.1:5175/').href)
-  await page.locator('.control-tabs button').nth(2).click(); await page.locator('.reception-workspace').waitFor()
+  await page.locator('.dashboard-sidebar').getByRole('navigation', { name: 'Event management' }).getByRole('button', { name: 'Reception', exact: true }).click(); await page.locator('.reception-workspace').waitFor()
   assert.equal(chunks.length, 0, 'scanner must remain lazy before camera use')
   await page.evaluate(async image => {
     const canvas = document.createElement('canvas'); canvas.width = 640; canvas.height = 480

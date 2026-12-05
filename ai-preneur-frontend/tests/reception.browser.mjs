@@ -13,6 +13,14 @@ const code = '12345678-1234-4234-8234-123456789abc'
 const row = { id: 1, code, name: 'Test Participant', organization: 'Test University', club: '', status: 'confirmed', checkins: [], email: 'private@example.test', phone: 'PRIVATE_PHONE', student_id: 'PRIVATE_ID' }
 const event = { name: 'AI-PRENEUR', venue: 'Université Constantine 2', starts_on: '2026-12-13', ends_on: '2026-12-16', registration_open: true, registration_available: true, capacity: 0, max_clubs: 20, members_per_club: 3, hackathon_per_club: 2, partner_logos: [], guest_clubs: [], participating_clubs: [] }
 let groups = 0
+async function openDashboardSection(page, language, label) {
+  if (await page.locator('.dashboard-menu-toggle').isVisible()) {
+    await page.getByRole('button', { name: tr('Open navigation', language), exact: true }).click()
+    await page.getByRole('dialog').getByRole('navigation', { name: tr('Event management', language) }).getByRole('button', { name: tr(label, language), exact: true }).click()
+  } else {
+    await page.locator('.dashboard-sidebar').getByRole('navigation', { name: tr('Event management', language) }).getByRole('button', { name: tr(label, language), exact: true }).click()
+  }
+}
 async function setup({ width = 1440, language = 'en', theme = 'light', today = '2026-12-14T08:00:00Z', access = { authenticated: true, can_manage: true } } = {}) {
   const context = await browser.newContext({ viewport: { width, height: width <= 430 ? 844 : 1000 }, reducedMotion: 'reduce' })
   await context.addInitScript(({ language, theme }) => { localStorage.setItem('ai-preneur-language', language); localStorage.setItem('ai-preneur-theme', theme) }, { language, theme })
@@ -56,7 +64,7 @@ async function setup({ width = 1440, language = 'en', theme = 'light', today = '
   const page = await context.newPage(); await page.clock.setFixedTime(new Date(today))
   const errors = []; page.on('pageerror', error => errors.push(error.message))
   await page.goto(new URL('control', base).href)
-  if (access.can_manage) { await page.locator('.control-tabs button').nth(2).click(); await page.locator('.reception-workspace').waitFor() }
+  if (access.can_manage) { await openDashboardSection(page, language, 'Reception'); await page.locator('.reception-workspace').waitFor() }
   return { page, context, state, language, errors }
 }
 async function lookup(run) { await run.page.locator('#reception-code').fill(code); await run.page.locator('.reception-manual button').click(); await run.page.locator('.reception-status[data-phase="preview"]').waitFor(); await run.page.waitForFunction(() => { const el = document.querySelector('.reception-status'); const box = el.getBoundingClientRect(); return document.activeElement === el && box.top >= -1 && box.bottom <= innerHeight + 1 }) }
@@ -95,8 +103,11 @@ try {
     if (exit === 'stop') await shot(run, '390-fr-camera-loading')
     if (exit === 'stop') await run.page.getByRole('button', { name: tr('Stop camera', run.language), exact: true }).click()
     if (exit === 'hidden') await run.page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')) })
-    if (exit === 'tab') await run.page.locator('.control-tabs button').first().click()
-    if (exit === 'logout') await run.page.getByRole('button', { name: tr('Sign out', run.language), exact: true }).click()
+    if (exit === 'tab') await openDashboardSection(run.page, run.language, 'Overview')
+    if (exit === 'logout') {
+      if (await run.page.locator('.dashboard-menu-toggle').isVisible()) await run.page.getByRole('button', { name: tr('Open navigation', run.language), exact: true }).click()
+      await run.page.getByRole('button', { name: tr('Sign out', run.language), exact: true }).click()
+    }
     await run.page.evaluate(() => window.grantCamera()); await run.page.waitForFunction(() => window.lateCamera.getTracks().every(track => track.readyState === 'ended')); assert.equal(run.state.posts.length, 0); await close(run)
   }
   console.log(`PASS ${groups} reception browser scenario groups`)

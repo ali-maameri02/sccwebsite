@@ -10,9 +10,9 @@ import './reception.css'
 
 type Phase = 'idle' | 'lookup' | 'preview' | 'pending' | 'recorded' | 'uncertain' | 'error' | 'expired'
 type Capture = { code: string; day: string; name: string; email?: string }
-type Props = { event: EventInfo; active: boolean; onAccessLost: () => void; onBusyChange: (busy: boolean) => void; onRefresh: () => Promise<void> }
+type Props = { event: EventInfo; active: boolean; onAccessLost: () => void; onBusyChange: (busy: boolean) => void; onDirtyChange: (dirty: boolean) => void; onRefresh: () => Promise<void> }
 
-export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, onRefresh }: Props) {
+export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, onDirtyChange, onRefresh }: Props) {
   const { t, language } = usePreferences()
   const [today, setToday] = useState(algiersDate)
   const [day, setDay] = useState(() => isEventDay(algiersDate(), event) ? algiersDate() : '')
@@ -39,6 +39,8 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
   const validDay = isEventDay(day, event)
   const blocked = !active || lock.current.busy || phase === 'pending' || phase === 'uncertain' || phase === 'expired' || phase === 'lookup' && !!capture
   const already = !!participant?.checkins.includes(day)
+  const hasUnresolvedOperation = phase === 'pending' || phase === 'uncertain' || phase === 'lookup' && !!capture
+  useEffect(() => { onDirtyChange(hasUnresolvedOperation) }, [hasUnresolvedOperation, onDirtyChange])
 
   function authFailure(reason: unknown) {
     if (reason instanceof ApiError && (reason.status === 401 || reason.status === 403) && !reason.fieldErrors.code?.includes('csrf_failed')) {
@@ -78,6 +80,7 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
 
   function reset(nextCode = '') {
     fence.current.next(); lookupBusy.current = false
+    onDirtyChange(false)
     setCode(nextCode); setParticipant(undefined); setCapture(undefined); setResult(undefined); setMessage(''); setPhase('idle')
   }
   async function fetchParticipant(query: string, version: number, email = false) {
@@ -102,8 +105,9 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
   async function write(snapshot: Capture, walkin?: WalkInDetails) {
     if (!validDay || blocked || !lock.current.acquire()) return false
     const version = fence.current.next()
+    onDirtyChange(true)
     setCapture(snapshot); setResult(undefined); setMessage(''); setPhase('pending'); busyChanged.current(true)
-    let saved = false
+    let saved = false, unresolved = false
     try {
       const response = await eventApi<CheckInResult>(walkin ? 'walk-in/' : 'attendance/', 'POST', walkin ? { ...walkin, day: snapshot.day } : { code: snapshot.code, day: snapshot.day })
       if (!current(version)) return false
@@ -113,9 +117,9 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
       await afterSaved()
     } catch (reason) {
       if (!current(version) || authFailure(reason)) return false
-      if (!(reason instanceof ApiError) || reason.outcome === 'uncertain') { setPhase('uncertain'); setMessage('Attendance outcome unknown. Check the latest participant record before another attempt.') }
+      if (!(reason instanceof ApiError) || reason.outcome === 'uncertain') { unresolved = true; setPhase('uncertain'); setMessage('Attendance outcome unknown. Check the latest participant record before another attempt.') }
       else { setPhase('error'); setMessage(reason.message) }
-    } finally { lock.current.release(); if (mounted.current) busyChanged.current(false) }
+    } finally { lock.current.release(); if (mounted.current) { busyChanged.current(false); onDirtyChange(unresolved) } }
     return saved
   }
   async function confirm() {
@@ -125,17 +129,19 @@ export function ReceptionWorkspace({ event, active, onAccessLost, onBusyChange, 
   async function reconcile() {
     if (!capture || lookupBusy.current || lock.current.busy || !active) return
     const snapshot = capture
+    onDirtyChange(true)
     const version = fence.current.next(); lookupBusy.current = true
     setPhase('lookup'); setMessage('')
     try {
       const found = await fetchParticipant(snapshot.email || snapshot.code, version, !!snapshot.email)
       if (!current(version)) return
       if (!found) { setPhase('uncertain'); setMessage('The outcome is still unverified. Recheck or use Participants search. Do not repeat walk-in registration.'); return }
+      onDirtyChange(false)
       setCode(snapshot.code || found.code); setParticipant(found); setDay(snapshot.day)
       if (found.checkins.includes(snapshot.day)) { setPhase('recorded'); setMessage('Attendance for this day is verified in the latest participant record.'); void refreshOverview() }
       else { setPhase('preview'); setMessage('No attendance is recorded for this day. Review the participant before explicitly confirming.') }
     } catch (reason) { if (current(version) && !authFailure(reason)) { setPhase('uncertain'); setMessage('The outcome is still unverified. Recheck or use Participants search. Do not repeat walk-in registration.') } }
-    finally { if (current(version)) lookupBusy.current = false }
+    finally { if (current(version)) { lookupBusy.current = false; if (phase !== 'uncertain') onDirtyChange(false) } }
   }
   const title = phase === 'lookup' ? 'Looking up participant…' : phase === 'pending' ? 'Confirming attendance…' : phase === 'uncertain' ? 'Attendance outcome unknown.' : phase === 'recorded' ? result?.duplicate ? 'Already checked in' : !result && already ? 'Attendance verified' : 'Attendance recorded' : phase === 'error' ? 'Unable to verify participant' : participant?.status === 'cancelled' ? 'Registration cancelled' : already ? 'Already checked in' : participant ? 'Confirmed registration found' : 'Ready for the next participant'
 
