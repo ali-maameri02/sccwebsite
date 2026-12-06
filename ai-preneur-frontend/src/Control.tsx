@@ -8,6 +8,7 @@ import { PreferenceControls, usePreferences } from './preferences'
 import { ReceptionWorkspace } from './components/reception/ReceptionWorkspace'
 import { EventOverview } from './components/dashboard/EventOverview'
 import { ParticipantsDirectory } from './components/dashboard/ParticipantsDirectory'
+import { SpeakerManagement } from './components/dashboard/SpeakerManagement'
 import './control.css'
 
 type Tab = 'Overview' | 'Participants' | 'Check-in' | 'Speakers' | 'Program' | 'Organizations' | 'Settings'
@@ -211,7 +212,7 @@ export default function Control() {
         {tab === 'Overview' && <EventOverview event={event} stats={stats} loading={overviewLoading} eventLoading={eventLoading} statsLoading={statsLoading} eventError={eventLoadError} statsError={statsLoadError} lastSuccessfulRefresh={lastSuccessfulRefresh} language={language} t={t} onRefresh={() => { void refresh().catch(() => undefined) }} onNavigate={navigate} />}
         {tab === 'Participants' && event && <ParticipantsDirectory refresh={refresh} onDirtyChange={participantsDirty} onSessionExpired={onSessionExpired} onReceptionHandoff={handoffToReception} />}
         {tab === 'Check-in' && event && <ReceptionWorkspace event={event} active={!loggingOut && !!access.can_manage} initialCode={receptionHandoffCode} onInitialCodeConsumed={() => setReceptionHandoffCode('')} onRefresh={refresh} onBusyChange={onReceptionBusyChange} onDirtyChange={receptionDirty} onAccessLost={onReceptionAccessLost} />}
-        {tab === 'Speakers' && <EventContentEditor key="speakers" section="speakers" onDirtyChange={contentDirty} onSessionExpired={onSessionExpired} />}
+        {tab === 'Speakers' && <SpeakerManagement onDirtyChange={contentDirty} onSessionExpired={onSessionExpired} />}
         {tab === 'Program' && event && <EventContentEditor section="program" startsOn={event.starts_on} onDirtyChange={contentDirty} onSessionExpired={onSessionExpired} />}
         {tab === 'Organizations' && <OrganizationEditor onDirtyChange={organizationsDirty} onSessionExpired={onSessionExpired} />}
         {tab === 'Settings' && event && <><EventContentEditor section="cover" onDirtyChange={coverDirty} onSessionExpired={onSessionExpired} /><EventSettings event={event} busy={busy} onDirtyChange={settingsDirty} onSave={values => run(async () => {
